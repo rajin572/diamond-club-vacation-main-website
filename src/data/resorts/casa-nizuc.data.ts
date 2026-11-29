@@ -1,8 +1,8 @@
 import { AllImages } from "../../../public/images/AllImages";
-import type { ResortData } from "@/components/resorts/resorts.types";
+import type { ResortData, ResortDetailItem } from "@/components/resorts/resorts.types";
 
-/** Casa Nizuc — content from the client's HTML design (diamond-club-main-design). */
-export const CASA_NIZUC_DATA: ResortData = {
+/** Casa Nizuc — content from the client's HTML design (diamond-club-main-design). The rooms are adjusted at the bottom of this file. */
+const CASA_NIZUC_RAW: ResortData = {
   programId: "blue",
   programTitle: "Casa Nizuc by DCV",
   resortId: "casa-nizuc",
@@ -1078,4 +1078,36 @@ export const CASA_NIZUC_DATA: ResortData = {
       AllImages.casaNizucGallery43,
     ],
   },
+};
+
+/**
+ * The rooms of the Passover page and of the year-round pages are the same (client 2026-11-29): two Deluxe rooms that share one title and
+ * differ by their beds (the Passover list had four, one for each view and bed), and no mention of paid internet (client 2026-11-25).
+ */
+const DELUXE_TITLE = "Deluxe Room Ocean View or Partial Ocean View";
+
+const DELUXE_ROOMS: Record<string, { title: string; subtitle: string }> = {
+  "deluxe-1-king-partial-ocean-view": { title: DELUXE_TITLE, subtitle: "1 King · Balcony" },
+  "deluxe-2-double-partial-ocean-view": { title: DELUXE_TITLE, subtitle: "2 Double · Balcony" },
+};
+
+const HIDDEN_ROOMS = new Set(["deluxe-1-king-ocean-view", "deluxe-2-double-ocean-view"]);
+
+const PAID_INTERNET = /wireless internet access \(charges apply\)/i;
+
+function adjustRoom(room: ResortDetailItem): ResortDetailItem {
+  return {
+    ...room,
+    ...DELUXE_ROOMS[room.id],
+    description: room.description
+      .split(", ")
+      .filter((part) => !PAID_INTERNET.test(part))
+      .join(", "),
+    groups: room.groups?.map((group) => ({ ...group, items: group.items.filter((item) => !PAID_INTERNET.test(item)) })),
+  };
+}
+
+export const CASA_NIZUC_DATA: ResortData = {
+  ...CASA_NIZUC_RAW,
+  rooms: { ...CASA_NIZUC_RAW.rooms, items: CASA_NIZUC_RAW.rooms.items.filter((room) => !HIDDEN_ROOMS.has(room.id)).map(adjustRoom) },
 };
