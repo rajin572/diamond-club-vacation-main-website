@@ -8,13 +8,15 @@ import { CasaNizucCalendarView } from "./CasaNizucCalendarView";
 import { CasaNizucAboutPage } from "./CasaNizucAboutPage";
 import { CasaNizucDiningPage } from "./CasaNizucDiningPage";
 import { CasaNizucEventsPage } from "./CasaNizucEventsPage";
-import { CasaNizucOverviewPage } from "./CasaNizucOverviewPage";
+import { CasaNizucExperiencesPage } from "./CasaNizucExperiencesPage";
+import { CasaNizucResortPage } from "./CasaNizucResortPage";
 import { CasaNizucGkdePage } from "./CasaNizucGkdePage";
 import { CasaNizucShabbatPage } from "./CasaNizucShabbatPage";
 import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
 /** The pages that open from the year-round Casa Nizuc page. */
-export const CASA_NIZUC_SECTION_SLUGS = ["overview", "about", "shabbat", "dining", "gkde", "ofek", "calendar", "events"] as const;
+/** "overview" only redirects to About (the Overview page was replaced by The Resort, client 2026-11-29). */
+export const CASA_NIZUC_SECTION_SLUGS = ["overview", "about", "resort", "experiences", "shabbat", "dining", "gkde", "ofek", "calendar", "events"] as const;
 export type CasaNizucSectionSlug = (typeof CASA_NIZUC_SECTION_SLUGS)[number];
 
 export function isCasaNizucSectionSlug(slug: string): slug is CasaNizucSectionSlug {
@@ -117,10 +119,6 @@ export function CasaNizucSectionView({ slug }: { slug: CasaNizucSectionSlug }) {
     return <CasaNizucCalendarView />;
   }
 
-  if (slug === "overview") {
-    return <CasaNizucOverviewPage />;
-  }
-
   if (slug === "about") {
     return <CasaNizucAboutPage />;
   }
@@ -136,6 +134,10 @@ export function CasaNizucSectionView({ slug }: { slug: CasaNizucSectionSlug }) {
       return <OfekSection />;
     case "events":
       return <CasaNizucEventsPage />;
+    case "resort":
+      return <CasaNizucResortPage />;
+    case "experiences":
+      return <CasaNizucExperiencesPage />;
     default:
       return null;
   }

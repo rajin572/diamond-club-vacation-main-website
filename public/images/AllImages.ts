@@ -734,6 +734,10 @@ import casaNizucGallery32 from "./mainDesign/casa-nizuc-gallery-32.webp";
 import casaNizucGallery33 from "./mainDesign/casa-nizuc-gallery-33.webp";
 import casaNizucGallery38 from "./mainDesign/casa-nizuc-gallery-38.webp";
 import casaNizucGallery39 from "./mainDesign/casa-nizuc-gallery-39.webp";
+import casaNizucSportsFitness from "./mainDesign/casa-nizuc-sports-fitness.webp";
+import casaNizucSportsTennis from "./mainDesign/casa-nizuc-sports-tennis.webp";
+import casaNizucSportsPickleball from "./mainDesign/casa-nizuc-sports-pickleball.webp";
+import casaNizucSportsBasketball from "./mainDesign/casa-nizuc-sports-basketball.webp";
 import casaNizucGallery40 from "./mainDesign/casa-nizuc-gallery-40.webp";
 import casaNizucGallery42 from "./mainDesign/casa-nizuc-gallery-42.webp";
 import casaNizucGallery43 from "./mainDesign/casa-nizuc-gallery-43.webp";
@@ -1633,6 +1637,10 @@ export const AllImages = {
   casaNizucGallery33,
   casaNizucGallery38,
   casaNizucGallery39,
+  casaNizucSportsFitness,
+  casaNizucSportsTennis,
+  casaNizucSportsPickleball,
+  casaNizucSportsBasketball,
   casaNizucGallery40,
   casaNizucGallery42,
   casaNizucGallery43,

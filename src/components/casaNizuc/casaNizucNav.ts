@@ -9,23 +9,25 @@ export const BOOK_STAY_HREF = "https://www.marriott.com/en-us/hotels/cunan-casa-
  * only the "Book" buttons open Marriott).
  */
 export const CASA_NIZUC_ROOMS_HREF = `${CASA_NIZUC_HREF}/rooms`;
+export const CASA_NIZUC_RESORT_HREF = `${CASA_NIZUC_HREF}/resort`;
+export const CASA_NIZUC_EXPERIENCES_HREF = `${CASA_NIZUC_HREF}/experiences`;
 
 export function casaNizucRoomHref(roomId: string): string {
   return `${CASA_NIZUC_ROOMS_HREF}/${roomId}`;
 }
 
 /**
- * The pill navigation under the banner of every year-round Casa Nizuc page, main page included (client 2026-11-22, from the website
- * design package: About, Rooms & Resort, Kosher Dining, Shabbat, Experiences, Events, keeping Overview). Rooms & Resort opens the
- * rooms page of this site; Experiences is the "More to Discover" block of the main page and Events the Events & Celebrations page.
+ * The pill navigation under the banner of every year-round Casa Nizuc page, from the client's page mockups and Zoom call (2026-11-29):
+ * About, The Resort (instead of Overview), Rooms & Suites, Dining, Shabbat, Experiences & Packages (GKDE is opened from there, it is not
+ * a tab of its own) and Events.
  */
 export const CASA_NIZUC_SUB_NAV: DesignLink[] = [
   { label: "About", href: `${CASA_NIZUC_HREF}/about` },
-  { label: "Overview", href: `${CASA_NIZUC_HREF}/overview` },
-  { label: "Rooms & Resort", href: CASA_NIZUC_ROOMS_HREF },
-  { label: "Kosher Dining", href: `${CASA_NIZUC_HREF}/dining` },
+  { label: "The Resort", href: CASA_NIZUC_RESORT_HREF },
+  { label: "Rooms & Suites", href: CASA_NIZUC_ROOMS_HREF },
+  { label: "Dining", href: `${CASA_NIZUC_HREF}/dining` },
   { label: "Shabbat", href: `${CASA_NIZUC_HREF}/shabbat` },
-  { label: "Experiences", href: `${CASA_NIZUC_HREF}#experiences` },
+  { label: "Experiences & Packages", href: CASA_NIZUC_EXPERIENCES_HREF },
   { label: "Events", href: `${CASA_NIZUC_HREF}/events` },
 ];
 

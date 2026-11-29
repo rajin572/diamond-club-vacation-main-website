@@ -1,191 +1,186 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpDown, KeyRound, Landmark, Star } from "lucide-react";
 import { SubNav } from "@/components/shared/design";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
-import { AllImages } from "../../../public/images/AllImages";
+import { CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
+import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucIcon, CasaNizucTiles } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
+import { CasaNizucShabbatTimes } from "./CasaNizucShabbatTimes";
+import { restaurantHref } from "./casaNizucDining";
 import { CASA_NIZUC_SUB_NAV, SHABBAT_INQUIRE_HREF } from "./casaNizucNav";
 
-const HIGHLIGHT_ICONS: Record<string, ReactNode> = {
-  "Shul in the building": <Landmark size={22} aria-hidden="true" />,
-  "Shabbat elevators": <ArrowUpDown size={22} aria-hidden="true" />,
-  "Physical room keys": <KeyRound size={22} aria-hidden="true" />,
-  "Everything is kosher": <Star size={22} aria-hidden="true" />,
-};
-
 /**
- * Shabbat page, laid out like the client's "Shabbat at Casa Nizuc – website page" PDF (2026-11-15): hero, why Shabbat works here,
- * the eight steps, the Shabbat meals, Shabbat-ready by design, a quote band, good to know and a closing call.
- * The colours, fonts and buttons are the site's own (dcv-lp-* classes in design.css), not the PDF's.
+ * Shabbat Experience page, as in the client's mockup (2026-11-29): the meals, the six steps of the weekend as a timeline, Shabbat-ready by
+ * design, the synagogue, the package prices, Motzei Shabbat and the questions. The booking tab stays on the right edge of the screen.
+ * The text is the mockup's; the photos and colours are the site's own.
  */
 export function CasaNizucShabbatPage() {
-  const { shabbat } = CASA_NIZUC_PAGE;
-  const { gastronomy } = shabbat;
-  // The eight steps in two ruled rows of four, as in the PDF.
-  const stepRows = [shabbat.steps.slice(0, 4), shabbat.steps.slice(4)];
+  const page = CASA_NIZUC_SHABBAT_PAGE;
+  // Seudah Shlishit is a Grab & Go box from Noam Coffee Shop, so it gets its own section below the four sit-down meals.
+  const seudah = page.meals[page.meals.length - 1];
+  const meals = page.meals.slice(0, -1);
 
   return (
     <>
       <CasaNizucHero
-        image={shabbat.image}
-        kicker="Shabbat at Casa Nizuc"
-        title={shabbat.heading}
-        subtitle={shabbat.lead}
+        image={CASA_NIZUC_PAGE.shabbat.image}
+        kicker={page.eyebrow}
+        title={page.title}
+        subtitle={page.lead}
         actions={
-          <>
-            <Link className="dcv-btn" href={SHABBAT_INQUIRE_HREF}>
-              Reserve your Shabbat Experience
-            </Link>
-            <a className="dcv-btn dcv-btn--light" href="#how-shabbat-works">
-              How Shabbat works here
-            </a>
-          </>
+          <Link className="dcv-btn" href={SHABBAT_INQUIRE_HREF}>
+            {page.cta}
+          </Link>
         }
+        note={page.note}
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
+      <CasaNizucBookFloat href={SHABBAT_INQUIRE_HREF} label="Book your Shabbat package" />
 
-      {/* Why Shabbat works here */}
-      <section className="dcv-lp-band" style={{ paddingTop: 96 }}>
-        <div className="dcv-lp-inner dcv-lp-split">
-          <h2 className="dcv-lp-title">{shabbat.introHeading}</h2>
-          <div>
-            <p className="dcv-lp-body">{shabbat.introText}</p>
-            <p className="dcv-lp-accent">{shabbat.keepLine}</p>
-          </div>
-        </div>
-        <div className="dcv-lp-inner dcv-lp-cards4">
-          {shabbat.highlights.map((item) => (
-            <div key={item.title} className="dcv-lp-card">
-              <span className="dcv-cn-icon">{HIGHLIGHT_ICONS[item.title]}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* How Shabbat works here */}
-      <section id="how-shabbat-works" className="dcv-lp-band dcv-lp-band--dark">
-        <div className="dcv-lp-inner">
-          <p className="dcv-lp-eyebrow">How Shabbat works here</p>
-          <h2 className="dcv-lp-title">{shabbat.stepsTitle}</h2>
-          {stepRows.map((row, rowIndex) => (
-            <ol key={rowIndex} className={rowIndex === 0 ? "dcv-lp-steps dcv-lp-steps--first" : "dcv-lp-steps"} start={rowIndex * 4 + 1}>
-              {row.map((step, index) => (
-                <li key={step.title}>
-                  <span className="dcv-lp-step-n">{rowIndex * 4 + index + 1}</span>
-                  <div>
-                    <small>{step.when}</small>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ))}
-          <p className="dcv-lp-note">{shabbat.scheduleNote}</p>
-        </div>
-      </section>
-
-      {/* The Shabbat experience */}
+      {/* The Shabbat meals, grouped by time */}
       <section className="dcv-lp-band">
-        <div className="dcv-lp-inner dcv-lp-split" style={{ alignItems: "center" }}>
-          <div className="dcv-lp-collage">
-            <div>
-              <Image src={AllImages.casaNizucEventsChandeliers} alt="Zait" fill sizes="(max-width: 1000px) 100vw, 30vw" />
-            </div>
-            <div>
-              <Image src={AllImages.casaNizucGkdeDining} alt="Casa Nizuc dining room" fill sizes="(max-width: 1000px) 100vw, 22vw" />
-            </div>
-            <div>
-              <Image src={AllImages.casaNizucAshanRender} alt="Âshân" fill sizes="(max-width: 1000px) 100vw, 22vw" />
-            </div>
+        <div className="dcv-lp-inner">
+          <div className="dcv-lp-center" style={{ marginBottom: 44 }}>
+            <p className="dcv-lp-eyebrow">{page.eyebrow}</p>
+            <h2 className="dcv-lp-title">{page.mealsTitle}</h2>
+          </div>
+          <div className="dcv-lp-mealgrid">
+            {meals.map((meal) => (
+              <article key={meal.title} className="dcv-lp-mealcard">
+                <div className="dcv-lp-mealphoto">
+                  <Image src={meal.image} alt={meal.title} fill sizes="(max-width: 900px) 100vw, 50vw" />
+                </div>
+                <small>{meal.when}</small>
+                <h3>{meal.title}</h3>
+                <p>{meal.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Seudah Shlishit: its own section */}
+      <section className="dcv-lp-band dcv-lp-band--white">
+        <div className="dcv-lp-inner dcv-lp-row">
+          <div className="dcv-lp-photo">
+            <Image src={seudah.image} alt={seudah.title} fill sizes="(max-width: 1000px) 100vw, 50vw" />
           </div>
           <div>
-            <p className="dcv-lp-eyebrow">The Shabbat experience</p>
-            <h2 className="dcv-lp-title" style={{ fontSize: "clamp(30px, 3.4vw, 44px)" }}>
-              {gastronomy.title}
+            <p className="dcv-lp-eyebrow">{seudah.when}</p>
+            <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
+              {seudah.title}
             </h2>
-            <p className="dcv-lp-body" style={{ marginTop: 18 }}>
-              {gastronomy.text}
-            </p>
-            <div className="dcv-lp-meals">
-              {gastronomy.meals.map((meal) => (
-                <div key={meal.title} className="dcv-lp-meal">
-                  <small>{meal.when}</small>
-                  <div>
-                    <h3>{meal.title}</h3>
-                    <p>{meal.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="dcv-lp-body" style={{ fontSize: 15 }}>
-              {gastronomy.note}
-            </p>
-            <div className="dcv-lp-reserve">
-              <div>
-                <p className="dcv-lp-eyebrow">{gastronomy.reserveTitle}</p>
-                <p>{gastronomy.reserveText}</p>
-              </div>
-              <Link className="dcv-btn" href={SHABBAT_INQUIRE_HREF}>
-                Reserve now
-              </Link>
-            </div>
+            <p className="dcv-lp-body">{seudah.text}</p>
+            <Link className="dcv-link" href={restaurantHref("noam")}>
+              {page.noamLink} →
+            </Link>
           </div>
+        </div>
+      </section>
+
+      {/* This week's Shabbos times, live from Hebcal */}
+      <CasaNizucShabbatTimes />
+
+      {/* Your Shabbat at Casa Nizuc: the weekend as a timeline */}
+      <section className="dcv-lp-band dcv-lp-band--cream">
+        <div className="dcv-lp-inner dcv-lp-center">
+          <p className="dcv-lp-eyebrow">{page.timelineEyebrow}</p>
+          <h2 className="dcv-lp-title">{page.timelineTitle}</h2>
+          <ol className="dcv-lp-timeline">
+            {page.timeline.map((step) => (
+              <li key={step.title}>
+                <span className="dcv-lp-tl-n">
+                  <CasaNizucIcon name={step.icon} />
+                </span>
+                <small>{step.when}</small>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       {/* Shabbat-ready by design */}
-      <section className="dcv-lp-band dcv-lp-band--cream">
-        <div className="dcv-lp-inner">
-          <p className="dcv-lp-eyebrow">Shabbat-ready by design</p>
-          <h2 className="dcv-lp-title">{shabbat.readyTitle}</h2>
-          <div className="dcv-lp-cards4 dcv-lp-cards4--ready">
-            {shabbat.ready.map((item) => (
-              <div key={item.title} className={item.soon ? "dcv-lp-card dcv-lp-card--soon" : "dcv-lp-card"}>
-                {item.soon && <em className="dcv-lp-pill">Coming soon</em>}
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Quote band */}
-      <section className="dcv-lp-photoband">
-        <Image src={AllImages.casaNizucTowerNight} alt="" fill sizes="100vw" />
-        <div className="dcv-lp-inner">
-          <p className="dcv-lp-quote">“{shabbat.quote}”</p>
-          <p className="dcv-lp-eyebrow" style={{ color: "#e4bd60", margin: "0 auto" }}>
-            Shabbat at Casa Nizuc
-          </p>
-        </div>
-      </section>
-
-      {/* Good to know */}
-      <section className="dcv-lp-band">
-        <div className="dcv-lp-inner">
-          <h2 className="dcv-lp-title" style={{ fontSize: "clamp(30px, 3.4vw, 44px)" }}>
-            Good to know
+      <section className="dcv-lp-band dcv-lp-band--white">
+        <div className="dcv-lp-inner dcv-lp-center">
+          <p className="dcv-lp-eyebrow">{page.readyEyebrow}</p>
+          <h2 className="dcv-lp-title" style={{ marginBottom: 44 }}>
+            {page.readyTitle}
           </h2>
-          <div className="dcv-lp-know">
-            {shabbat.goodToKnow.map((item) => (
-              <div key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
+          <CasaNizucTiles items={page.ready} />
+        </div>
+      </section>
+
+      {/* Synagogue */}
+      <section className="dcv-lp-band dcv-lp-band--cream">
+        <div className="dcv-lp-inner dcv-lp-row">
+          <div className="dcv-lp-photo">
+            <Image src={page.synagogue.image} alt={page.synagogue.title} fill sizes="(max-width: 1000px) 100vw, 50vw" />
+          </div>
+          <div>
+            <p className="dcv-lp-eyebrow">{page.synagogue.eyebrow}</p>
+            <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
+              {page.synagogue.title}
+            </h2>
+            <p className="dcv-lp-body">{page.synagogue.text}</p>
+            <p className="dcv-lp-body">{page.synagogue.text2}</p>
           </div>
         </div>
       </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="dcv-lp-band dcv-lp-band--white">
+        <div className="dcv-lp-inner dcv-lp-center">
+          <p className="dcv-lp-eyebrow">{page.pricingEyebrow}</p>
+          <h2 className="dcv-lp-title">{page.pricingTitle}</h2>
+          <div className="dcv-lp-prices dcv-lp-prices--3">
+            {page.prices.map((rate) => (
+              <div key={rate.label} className="dcv-lp-price">
+                <p className="dcv-lp-eyebrow">{rate.label}</p>
+                <b>{rate.price}</b>
+                <span>{rate.unit}</span>
+              </div>
+            ))}
+          </div>
+          <Link className="dcv-btn" href={SHABBAT_INQUIRE_HREF}>
+            {page.pricingCta}
+          </Link>
+          {page.pricingNotes.map((note) => (
+            <p key={note} className="dcv-lp-sub" style={{ marginTop: 18 }}>
+              {note}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* Motzei Shabbat */}
+      <section className="dcv-lp-band dcv-lp-band--dark">
+        <div className="dcv-lp-inner dcv-lp-row">
+          <div>
+            <p className="dcv-lp-eyebrow">{page.motzei.eyebrow}</p>
+            <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
+              {page.motzei.title}
+            </h2>
+            <p className="dcv-lp-body">{page.motzei.text}</p>
+            <Link className="dcv-btn" href={restaurantHref("mayim")} style={{ marginTop: 12 }}>
+              {page.motzei.cta} →
+            </Link>
+            <p className="dcv-lp-fine" style={{ marginTop: 18 }}>
+              {page.motzei.note}
+            </p>
+          </div>
+          <div className="dcv-lp-photo">
+            <Image src={page.motzei.image} alt={page.motzei.title} fill sizes="(max-width: 1000px) 100vw, 50vw" />
+          </div>
+        </div>
+      </section>
+
+      <CasaNizucFaq items={page.faq} />
 
       <p style={{ textAlign: "center", margin: "18px 0 28px" }}>
-        <Link className="dcv-link" href={`${CASA_NIZUC_HREF}#shabbat`}>
+        <Link className="dcv-link" href={CASA_NIZUC_HREF}>
           ← Back to Casa Nizuc
         </Link>
       </p>
