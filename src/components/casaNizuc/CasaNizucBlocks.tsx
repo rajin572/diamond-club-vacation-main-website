@@ -11,11 +11,7 @@ import {
   KeyRound,
   Lamp,
   MapPin,
-  Moon,
   ShoppingBag,
-  Star,
-  Sun,
-  Sunrise,
   Trophy,
   Users,
 } from "lucide-react";
@@ -25,10 +21,6 @@ import { AllImages } from "../../../public/images/AllImages";
 const ICONS: Record<string, ReactNode> = {
   key: <KeyRound size={26} aria-hidden="true" />,
   flame: <Flame size={26} aria-hidden="true" />,
-  moon: <Moon size={26} aria-hidden="true" />,
-  sunrise: <Sunrise size={26} aria-hidden="true" />,
-  sun: <Sun size={26} aria-hidden="true" />,
-  star: <Star size={26} aria-hidden="true" />,
   elevator: <ArrowUpDown size={26} aria-hidden="true" />,
   bed: <BedDouble size={26} aria-hidden="true" />,
   lamp: <Lamp size={26} aria-hidden="true" />,

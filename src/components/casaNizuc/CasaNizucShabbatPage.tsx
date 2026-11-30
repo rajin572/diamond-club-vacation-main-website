@@ -4,14 +4,15 @@ import { SubNav } from "@/components/shared/design";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
-import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucIcon, CasaNizucTiles } from "./CasaNizucBlocks";
+import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucTiles } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
+import { CasaNizucShabbatIcon } from "./CasaNizucShabbatIcons";
 import { CasaNizucShabbatTimes } from "./CasaNizucShabbatTimes";
 import { restaurantHref } from "./casaNizucDining";
 import { CASA_NIZUC_SUB_NAV, SHABBAT_INQUIRE_HREF } from "./casaNizucNav";
 
 /**
- * Shabbat Experience page, as in the client's mockup (2026-11-29): the meals, the six steps of the weekend as a timeline, Shabbat-ready by
+ * Shabbat Experience page, as in the client's mockup (2026-11-29): the meals, the six steps of the weekend as a three-column grid, Shabbat-ready by
  * design, the synagogue, the package prices, Motzei Shabbat and the questions. The booking tab stays on the right edge of the screen.
  * The text is the mockup's; the photos and colours are the site's own.
  */
@@ -82,16 +83,15 @@ export function CasaNizucShabbatPage() {
       {/* This week's Shabbos times, live from Hebcal */}
       <CasaNizucShabbatTimes />
 
-      {/* Your Shabbat at Casa Nizuc: the weekend as a timeline */}
-      <section className="dcv-lp-band dcv-lp-band--cream">
+      {/* Your Shabbat at Casa Nizuc: the six moments of the weekend, three to a row */}
+      <section className="dcv-lp-band dcv-lp-band--ivory">
         <div className="dcv-lp-inner dcv-lp-center">
-          <p className="dcv-lp-eyebrow">{page.timelineEyebrow}</p>
           <h2 className="dcv-lp-title">{page.timelineTitle}</h2>
-          <ol className="dcv-lp-timeline">
+          <ol className="dcv-lp-weekend">
             {page.timeline.map((step) => (
               <li key={step.title}>
-                <span className="dcv-lp-tl-n">
-                  <CasaNizucIcon name={step.icon} />
+                <span className="dcv-lp-weekend-icon">
+                  <CasaNizucShabbatIcon name={step.icon} />
                 </span>
                 <small>{step.when}</small>
                 <h3>{step.title}</h3>
