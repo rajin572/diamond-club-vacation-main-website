@@ -34,13 +34,14 @@ export function CasaNizucRoomsPage() {
       <Wrap id="rooms" className="dcv-wrap--stack">
         {/* No description beside the heading (client 2026-11-25). */}
         <SectionTitle title={ROOMS.title} />
-        <div className="dcv-roomlist">
+        <div className="dcv-roomlist dcv-roomlist--two">
           {ROOMS.items.map((room) => (
             <RoomCard
               key={room.id}
               image={room.image}
               alt={room.title}
               title={room.title}
+              titleNote={room.titleNote}
               meta={room.subtitle}
               href={casaNizucRoomHref(room.id)}
               action={<BookRoomButton href={BOOK_STAY_HREF} title={room.title} />}

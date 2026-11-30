@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!isCasaNizucSectionSlug(section)) return { title: "Page Not Found" };
 
   const { eventsPage, shabbat, dining, gkde, seasons } = CASA_NIZUC_PAGE;
-  const description = { overview: CASA_NIZUC_ABOUT_PAGE.intro[0], about: CASA_NIZUC_ABOUT_PAGE.intro[0], resort: CASA_NIZUC_RESORT_PAGE.lead, experiences: CASA_NIZUC_EXPERIENCES_PAGE.lead, shabbat: shabbat.lead, dining: dining.lead, gkde: gkde.lead, ofek: gkde.ofek.lead, calendar: seasons.lead, events: eventsPage.intro }[section];
+  const description = { overview: CASA_NIZUC_ABOUT_PAGE.intro[0], about: CASA_NIZUC_ABOUT_PAGE.intro[0], resort: CASA_NIZUC_RESORT_PAGE.description, experiences: CASA_NIZUC_EXPERIENCES_PAGE.lead, shabbat: shabbat.lead, dining: dining.lead, gkde: gkde.lead, ofek: gkde.ofek.lead, calendar: seasons.lead, events: eventsPage.intro }[section];
 
   return { title: `${TITLES[section]} | Casa Nizuc`, description };
 }

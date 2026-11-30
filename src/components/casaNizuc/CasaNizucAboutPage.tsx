@@ -6,11 +6,11 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { AllImages } from "../../../public/images/AllImages";
 import { CasaNizucKashrutBand } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
-import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
+import { BOOK_STAY_HREF, CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
 /**
- * About page, as in the client's mockup (2026-11-29): purely informational, with no packages and no booking buttons. The introduction, the
- * concept and the vision behind the experience (Diamond Club Vacations). The text is the mockup's; the photos and colours are the site's own.
+ * About page with the client's words (2026-11-30): the introduction, "Our vision", "The people behind the experience" (Diamond Club Vacations)
+ * and the closing line with Book Your Stay (Marriott) and Discover GKDE. The photos and the design are the site's own.
  */
 export function CasaNizucAboutPage() {
   const page = CASA_NIZUC_ABOUT_PAGE;
@@ -24,9 +24,12 @@ export function CasaNizucAboutPage() {
       <section className="dcv-lp-band" style={{ paddingTop: 96 }}>
         <div className="dcv-lp-inner dcv-lp-intro">
           <p className="dcv-lp-eyebrow">{page.eyebrow}</p>
-          <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
-            {page.subtitle}
+          <h2 className="dcv-lp-title" style={{ marginBottom: 12 }}>
+            {page.introTitle}
           </h2>
+          <p className="dcv-lp-accent" style={{ marginBottom: 22 }}>
+            {page.subtitle}
+          </p>
           {page.intro.map((paragraph) => (
             <p key={paragraph} className="dcv-lp-body">
               {paragraph}
@@ -35,29 +38,9 @@ export function CasaNizucAboutPage() {
         </div>
       </section>
 
-      {/* Our concept */}
+      {/* Our vision */}
       <section className="dcv-lp-band dcv-lp-band--white">
         <div className="dcv-lp-inner dcv-lp-row">
-          <div className="dcv-lp-photo">
-            <Image src={page.concept.image} alt={page.concept.title} fill sizes="(max-width: 1000px) 100vw, 50vw" />
-          </div>
-          <div>
-            <p className="dcv-lp-eyebrow">{page.concept.eyebrow}</p>
-            <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
-              {page.concept.title}
-            </h2>
-            {page.concept.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="dcv-lp-body">
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* The vision behind the experience */}
-      <section className="dcv-lp-band dcv-lp-band--cream">
-        <div className="dcv-lp-inner dcv-lp-row dcv-lp-row--flip">
           <div className="dcv-lp-photo">
             <Image src={page.vision.image} alt={page.vision.title} fill sizes="(max-width: 1000px) 100vw, 50vw" />
           </div>
@@ -71,21 +54,48 @@ export function CasaNizucAboutPage() {
                 {paragraph}
               </p>
             ))}
+            <p className="dcv-lp-eyebrow" style={{ marginTop: 22 }}>
+              {page.vision.line}
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="dcv-lp-photoband">
-        <Image src={page.closingImage} alt="" fill sizes="100vw" />
-        <div className="dcv-lp-inner">
-          <p className="dcv-lp-eyebrow" style={{ color: "#e4bd60", margin: "0 auto 12px" }}>
-            Diamond Club Vacations
+      {/* The people behind the experience */}
+      <section className="dcv-lp-band dcv-lp-band--cream">
+        <div className="dcv-lp-inner dcv-lp-intro">
+          <p className="dcv-lp-eyebrow">{page.people.eyebrow}</p>
+          <h2 className="dcv-lp-title" style={{ marginBottom: 12 }}>
+            {page.people.title}
+          </h2>
+          <p className="dcv-lp-accent" style={{ marginBottom: 22 }}>
+            {page.people.subtitle}
           </p>
-          <h2>Exceptional destinations, gourmet kosher cuisine, personalized hospitality</h2>
+          {page.people.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="dcv-lp-body">
+              {paragraph}
+            </p>
+          ))}
         </div>
       </section>
 
-      <CasaNizucKashrutBand title="Exceptional Hospitality, Exceptional Kashrut" line="Glatt Kosher Beit Yosef · Chalav Yisrael" />
+      {/* Closing line: stay on Marriott, or the dining package */}
+      <section className="dcv-lp-photoband">
+        <Image src={page.closing.image} alt="" fill sizes="100vw" />
+        <div className="dcv-lp-inner">
+          <h2>{page.closing.title}</h2>
+          <div className="dcv-lp-cta-buttons">
+            <a className="dcv-btn" href={BOOK_STAY_HREF} target="_blank" rel="noopener noreferrer" aria-label={`${page.closing.book} on Marriott (opens in a new tab)`}>
+              {page.closing.book}
+            </a>
+            <Link className="dcv-btn dcv-btn--light" href={`${CASA_NIZUC_HREF}/gkde`}>
+              {page.closing.gkde}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CasaNizucKashrutBand />
       <p style={{ textAlign: "center", margin: "18px 0 28px" }}>
         <Link className="dcv-link" href={CASA_NIZUC_HREF}>
           ← Back to Casa Nizuc

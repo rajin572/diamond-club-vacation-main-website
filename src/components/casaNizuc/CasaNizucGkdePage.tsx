@@ -147,7 +147,7 @@ export function CasaNizucGkdePage() {
         </div>
       </section>
 
-      <CasaNizucKashrutBand title={page.kashrut.title} line={page.kashrut.line} />
+      <CasaNizucKashrutBand />
       <CasaNizucFaq items={page.faq} />
 
       <p style={{ textAlign: "center", margin: "18px 0 28px" }}>

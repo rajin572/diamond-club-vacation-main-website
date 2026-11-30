@@ -1,5 +1,8 @@
 import type { DesignLink } from "@/components/shared/design";
-import { CASA_NIZUC_HREF } from "@/lib/routes";
+import { CASA_NIZUC_HREF, WEDDINGS_HREF } from "@/lib/routes";
+
+/** The About page of the year-round Casa Nizuc: the "About" links of the header and footer lead here on the Casa Nizuc pages (client 2026-11-30). */
+export const CASA_NIZUC_ABOUT_HREF = `${CASA_NIZUC_HREF}/about`;
 
 /** "Book Your Stay" opens Casa Nizuc's official Marriott page (URL from the client, 2026-11-22). */
 export const BOOK_STAY_HREF = "https://www.marriott.com/en-us/hotels/cunan-casa-nizuc-a-tribute-portfolio-resort/overview/";
@@ -17,18 +20,18 @@ export function casaNizucRoomHref(roomId: string): string {
 }
 
 /**
- * The pill navigation under the banner of every year-round Casa Nizuc page, from the client's page mockups and Zoom call (2026-11-29):
- * About, The Resort (instead of Overview), Rooms & Suites, Dining, Shabbat, Experiences & Packages (GKDE is opened from there, it is not
+ * The pill navigation under the banner of every year-round Casa Nizuc page (no "About" pill since 2026-11-30: the header's About leads to the Casa Nizuc About page), from the client's page mockups and Zoom call (2026-11-29):
+ * The Resort (instead of Overview), Rooms & Suites, Dining, Shabbat, Experiences & Packages (GKDE is opened from there, it is not
  * a tab of its own) and Events.
  */
 export const CASA_NIZUC_SUB_NAV: DesignLink[] = [
-  { label: "About", href: `${CASA_NIZUC_HREF}/about` },
   { label: "The Resort", href: CASA_NIZUC_RESORT_HREF },
   { label: "Rooms & Suites", href: CASA_NIZUC_ROOMS_HREF },
   { label: "Dining", href: `${CASA_NIZUC_HREF}/dining` },
   { label: "Shabbat", href: `${CASA_NIZUC_HREF}/shabbat` },
   { label: "Experiences & Packages", href: CASA_NIZUC_EXPERIENCES_HREF },
-  { label: "Events", href: `${CASA_NIZUC_HREF}/events` },
+  // "Events" opens the main Weddings & Events page (client 2026-11-30).
+  { label: "Events", href: WEDDINGS_HREF },
 ];
 
 /** The Reserve / Book buttons of the Shabbat and GKDE pages open the Inquire form for the year-round Casa Nizuc. */

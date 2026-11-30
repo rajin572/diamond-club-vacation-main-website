@@ -71,6 +71,8 @@ export function DesignCard({
 interface RoomCardProps {
   image: DesignImage;
   title: string;
+  /** Small print right under the title (e.g. "Ocean View or Partial Ocean View" under "Deluxe Room"). */
+  titleNote?: string;
   meta?: string;
   href?: string;
   linkLabel?: string;
@@ -80,12 +82,13 @@ interface RoomCardProps {
 }
 
 /** Compact card for room / venue lists (client design: `.room`). */
-export function RoomCard({ image, title, meta, href, linkLabel = "View room details →", alt = "", action }: RoomCardProps) {
+export function RoomCard({ image, title, titleNote, meta, href, linkLabel = "View room details →", alt = "", action }: RoomCardProps) {
   return (
     <article className="dcv-room">
       <Image src={image} alt={alt} sizes={CARD_SIZES} />
       <div className="dcv-body">
         <h3>{title}</h3>
+        {titleNote && <div className="dcv-title-note">{titleNote}</div>}
         {meta && <div className="dcv-meta">{meta}</div>}
         {href && (
           <p>

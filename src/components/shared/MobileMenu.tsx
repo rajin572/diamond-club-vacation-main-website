@@ -9,7 +9,8 @@ import type { DesignLink } from "./design/types";
 
 interface MobileMenuProps {
   links: DesignLink[];
-  inquire: DesignLink;
+  /** `external`: the button opens another site (Marriott) in a new tab. */
+  inquire: DesignLink & { external?: boolean };
   isPassoverPage?: boolean;
   /** No Inquire / Contact button (the Inquire page itself). */
   hideAction?: boolean;
@@ -48,11 +49,16 @@ export function MobileMenu({ links, inquire, isPassoverPage, hideAction, login }
           {links.map((link) => (
             <NavLinkItem key={`${link.label}-${link.href}`} link={link} />
           ))}
-          {!hideAction && (
-            <Link className="dcv-btn" href={buttonHref}>
-              {buttonLabel}
-            </Link>
-          )}
+          {!hideAction &&
+            (inquire?.external ? (
+              <a className="dcv-btn" href={buttonHref} target="_blank" rel="noopener noreferrer" aria-label={`${buttonLabel} on Marriott (opens in a new tab)`}>
+                {buttonLabel}
+              </a>
+            ) : (
+              <Link className="dcv-btn" href={buttonHref}>
+                {buttonLabel}
+              </Link>
+            ))}
           {login && (
             <Link className="dcv-btn dcv-btn--ghost" href={login.href}>
               {login.label}

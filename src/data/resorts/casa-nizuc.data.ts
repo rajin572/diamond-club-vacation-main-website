@@ -1083,17 +1083,20 @@ const CASA_NIZUC_RAW: ResortData = {
 /**
  * The rooms of the Passover page and of the year-round pages are the same (client 2026-11-29): two Deluxe rooms that share one title and
  * differ by their beds (the Passover list had four, one for each view and bed), and no mention of paid internet (client 2026-11-25).
+ * "Deluxe Room" is the title; "Ocean View or Partial Ocean View" is small print under it (client 2026-11-30).
  */
-const DELUXE_TITLE = "Deluxe Room Ocean View or Partial Ocean View";
+const DELUXE_TITLE = "Deluxe Room";
+const DELUXE_NOTE = "Ocean View or Partial Ocean View";
 
-const DELUXE_ROOMS: Record<string, { title: string; subtitle: string }> = {
-  "deluxe-1-king-partial-ocean-view": { title: DELUXE_TITLE, subtitle: "1 King · Balcony" },
-  "deluxe-2-double-partial-ocean-view": { title: DELUXE_TITLE, subtitle: "2 Double · Balcony" },
+const DELUXE_ROOMS: Record<string, { title: string; titleNote: string; subtitle: string }> = {
+  "deluxe-1-king-partial-ocean-view": { title: DELUXE_TITLE, titleNote: DELUXE_NOTE, subtitle: "1 King · Balcony" },
+  "deluxe-2-double-partial-ocean-view": { title: DELUXE_TITLE, titleNote: DELUXE_NOTE, subtitle: "2 Double · Balcony" },
 };
 
 const HIDDEN_ROOMS = new Set(["deluxe-1-king-ocean-view", "deluxe-2-double-ocean-view"]);
 
-const PAID_INTERNET = /wireless internet access \(charges apply\)/i;
+/** Left out of every room (client 2026-11-25: paid internet; 2026-11-30: the cot and quilt lines). */
+const LEFT_OUT = /wireless internet access \(charges apply\)|^cots are allowed|^quilt$/i;
 
 function adjustRoom(room: ResortDetailItem): ResortDetailItem {
   return {
@@ -1101,9 +1104,9 @@ function adjustRoom(room: ResortDetailItem): ResortDetailItem {
     ...DELUXE_ROOMS[room.id],
     description: room.description
       .split(", ")
-      .filter((part) => !PAID_INTERNET.test(part))
+      .filter((part) => !LEFT_OUT.test(part.trim()))
       .join(", "),
-    groups: room.groups?.map((group) => ({ ...group, items: group.items.filter((item) => !PAID_INTERNET.test(item)) })),
+    groups: room.groups?.map((group) => ({ ...group, items: group.items.filter((item) => !LEFT_OUT.test(item.trim())) })),
   };
 }
 

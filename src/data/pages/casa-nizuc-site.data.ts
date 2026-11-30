@@ -11,24 +11,16 @@ import { AllImages } from "../../../public/images/AllImages";
  */
 
 export const CASA_NIZUC_LANDING = {
+  intro: {
+    title: "Discover Casa Nizuc",
+    text: "A first-of-its-kind resort experience in the Mexican Caribbean, designed with the kosher traveler in mind. Offering multiple gourmet kosher dining options, dedicated Shabbat facilities and exceptional resort amenities, Casa Nizuc welcomes couples, families and friends year-round, just 10 minutes from Cancún International Airport.",
+  },
   rooms: { title: "Rooms & Suites", image: AllImages.casaNizucRoomKingBalcony },
   dining: { title: "Kosher Dining", image: AllImages.casaNizucGkdeDining },
   shabbat: { title: "Shabbat", image: AllImages.casaNizucAshanRender },
   beachClub: { title: "Beach Club", note: "Coming March 2027", image: AllImages.casaNizucBeachClubMap },
   laAldea: { title: "La Aldea", note: "Coming April 2027", image: AllImages.casaNizucGallery00 },
   events: { title: "Events", image: AllImages.casaNizucEventsChandeliers },
-  resort: {
-    eyebrow: "More than a hotel",
-    title: "Discover The Resort",
-    text: "Three swimming pools, sports facilities, family entertainment and spaces designed for every generation.",
-    cta: "Explore resort facilities",
-    image: AllImages.casaNizucGallery30,
-  },
-  kashrut: {
-    title: "Exceptional Hospitality, Exceptional Kashrut",
-    line: "Glatt Kosher Beit Yosef · Chalav Yisrael",
-  },
-  brand: "Kosher Hospitality by Diamond Club Vacations",
 };
 
 /** 02 Shabbat Experience */
@@ -168,7 +160,6 @@ export const CASA_NIZUC_GKDE_PAGE = {
     { n: "Step 01", title: "Reserve Your Stay", text: "Book your preferred accommodations through Marriott.", cta: "Book Your Stay" },
     { n: "Step 02", title: "Reserve Your GKDE", text: "Complete your vacation by reserving your dining package directly with Casa Nizuc.", cta: "Book Your Dining Package" },
   ],
-  kashrut: { title: "Exceptional Cuisine, Exceptional Kashrut", line: "Glatt Kosher Beit Yosef · Chalav Yisrael" },
   faq: [
     { q: "What does GKDE stand for?", a: "Gourmet Kosher Dining Experience, our signature kosher dining package." },
     { q: "Is GKDE included in my Marriott reservation?", a: "No. Hotel accommodations are reserved separately through Marriott. GKDE is reserved directly with Casa Nizuc." },
@@ -223,31 +214,35 @@ export const CASA_NIZUC_EXPERIENCES_PAGE = {
 export const CASA_NIZUC_RESORT_PAGE = {
   eyebrow: "Discover Casa Nizuc",
   title: "The Resort",
-  lead: "Something for every generation. From tranquil rooftop escapes to family adventures, sports and recreation, discover a resort designed around the way you love to vacation.",
+  /** The lines above Pools & Beach (client 2026-11-30; the heading without the full stop, the client does not want them). */
+  introTitle: "Something for Every Generation",
+  intro: "From tranquil rooftop escapes to family adventures, sports and recreation, discover a resort designed around the way you love to vacation.",
+  /** Search-engine description. */
+  description:
+    "Something for every generation. From tranquil rooftop escapes to family adventures, sports and recreation, discover a resort designed around the way you love to vacation.",
   poolsTitle: "Pools & Beach",
   pools: [
-    { title: "Rooftop Pool", text: "An elevated retreat with breathtaking panoramic views.", tag: "Adults only", image: AllImages.casaNizucGallery28 },
-    { title: "Main Family Pool", text: "Relax, swim and spend quality time together.", image: AllImages.casaNizucGallery30 },
-    { title: "Kids' Pool", text: "A dedicated swimming area for our youngest guests.", image: AllImages.casaNizucWaterSlidePool },
-    { title: "Beach Club", text: "An exclusive beachside retreat across the street.", tag: "Coming March 2027", image: AllImages.casaNizucBeachClubMap, link: "Discover the Beach Club" },
+    { title: "Rooftop Pool", text: "Take a dip above the resort or settle into a shaded lounger with panoramic views of the lagoon and the Caribbean Sea.", tag: "Adults only", image: AllImages.casaNizucGallery28 },
+    { title: "Main Family Pool", text: "Spend the afternoon swimming with the kids or relaxing on a lounger by our spacious, palm-lined pool.", image: AllImages.casaNizucGallery30 },
+    { title: "Kids’ Pool", text: "Little ones have a pool of their own, with a waterslide and room to splash and play.", image: AllImages.casaNizucWaterSlidePool },
+    { title: "Casa Nizuc Beach Club", text: "Just across the street from the resort, our private beach club gives Casa Nizuc guests a place to unwind by the Caribbean Sea.", tag: "Coming March 2027", image: AllImages.casaNizucBeachClubMap, link: "Discover the Beach Club" },
   ],
   sportsTitle: "Sports & Fitness",
   // The photos are the mockup's own (cropped from the client's design), as the client asked.
   sports: [
-    { title: "Fitness Center", text: "Maintain your daily fitness routine.", image: AllImages.casaNizucSportsFitness },
-    { title: "Tennis", text: "Enjoy a match in a beautiful tropical setting.", image: AllImages.casaNizucSportsTennis },
-    { title: "Pickleball", text: "Active and social recreation for all skill levels.", image: AllImages.casaNizucSportsPickleball },
-    { title: "Basketball", text: "Get together for a friendly game.", image: AllImages.casaNizucSportsBasketball },
+    { title: "Fitness Center", text: "Keep up with your workout routine with cardio and strength-training equipment.", image: AllImages.casaNizucSportsFitness },
+    // Two boxes only (client 2026-11-30): the Sky Court is the tennis, pickleball and basketball courts in one. Their photos stay registered in AllImages.
+    { title: "Sky Court", text: "Play a match on the tennis court, pick up a game of pickleball, or shoot hoops on the basketball court.", image: AllImages.casaNizucSportsTennis },
   ],
   familyTitle: "Family & Entertainment",
   family: [
-    { title: "Kids' Club", text: "A dedicated space for play, creativity and childhood adventures.", image: AllImages.casaNizucGallery33 },
-    { title: "The Cave Game Room", text: "Gaming, entertainment and friendly competition.", image: AllImages.casaNizucGallery32 },
+    { title: "Dribblers Kids’ Club", text: "A bright, playful space where younger kids can explore, play pretend, and get creative.", image: AllImages.casaNizucGallery33 },
+    { title: "The Cave Zone", text: "A game lounge for older kids and teens to play video games, challenge friends, or kick back in a beanbag and hang out.", image: AllImages.casaNizucGallery32 },
   ],
   laAldea: {
     eyebrow: "Coming April 2027",
     title: "La Aldea Village",
-    text: "A vibrant lifestyle destination bringing together shopping, dining, entertainment and social spaces, just across the street from Casa Nizuc.",
+    text: "An exciting lifestyle destination just across the street from Casa Nizuc, bringing together dining, shopping, entertainment and vibrant social spaces.",
     cta: "Discover La Aldea",
     image: AllImages.casaNizucGallery00,
   },
@@ -259,32 +254,42 @@ export const CASA_NIZUC_RESORT_PAGE = {
   ],
 };
 
-/** 06 About Casa Nizuc: purely informational, no booking buttons. */
+/**
+ * 06 About Casa Nizuc. The words are the client's three About pieces (2026-11-30: the introduction, "Our vision", "The people behind the
+ * experience" and the closing line); the design and the photos are the site's own. No full stops after headings, no dashes (client).
+ */
 export const CASA_NIZUC_ABOUT_PAGE = {
   eyebrow: "Welcome to Casa Nizuc",
   title: "About Casa Nizuc",
   subtitle: "A Tribute Portfolio Resort by Marriott",
+  introTitle: "A New Standard in Kosher Hospitality",
   intro: [
-    "Nestled between the turquoise waters of the Caribbean and the tranquil Nichupté Lagoon, Casa Nizuc brings together contemporary resort living and authentic kosher hospitality in one extraordinary destination.",
-    "Conveniently located just 10 minutes from Cancún International Airport, Casa Nizuc offers a welcoming Caribbean retreat for couples, families and friends throughout the year.",
+    "Casa Nizuc brings together the comfort of an upscale Marriott resort and the warmth of authentic kosher hospitality in the heart of the Mexican Caribbean.",
+    "Located just 10 minutes from Cancún International Airport, with breathtaking views of the lagoon and the Caribbean, Casa Nizuc offers a distinctive year-round destination for couples, families and friends.",
   ],
-  concept: {
-    eyebrow: "Our concept",
-    title: "Designed Around Your Lifestyle",
-    paragraphs: [
-      "Casa Nizuc was conceived with a simple vision: to create a year-round destination where kosher travelers can enjoy an exceptional resort vacation with comfort, convenience and peace of mind.",
-      "Every detail reflects our commitment to providing authentic kosher hospitality without compromising the quality of the resort experience.",
-    ],
-    image: AllImages.casaNizucTowerNight,
-  },
   vision: {
-    eyebrow: "The vision behind the experience",
-    title: "Kosher Hospitality by DCV",
+    eyebrow: "Our vision",
+    title: "Kosher Hospitality, Without Compromise",
     paragraphs: [
-      "For years, Diamond Club Vacations has brought together exceptional destinations, gourmet kosher cuisine and personalized hospitality to create memorable vacation experiences.",
-      "Casa Nizuc represents the next chapter in that vision, bringing the signature Diamond Club experience to a permanent, year-round resort destination in the Mexican Caribbean.",
+      "Our vision is simple: to create a destination where kosher travelers can enjoy an exceptional resort vacation without compromising their traditions, lifestyle or expectations.",
+      "From exceptional kosher gastronomy to thoughtfully designed Shabbat facilities, every detail is considered with the kosher traveler in mind.",
     ],
+    line: "Glatt Kosher Beit Yosef · Chalav Yisrael",
     image: AllImages.casaNizucGkdeDining,
   },
-  closingImage: AllImages.casaNizucHeroWide,
+  people: {
+    eyebrow: "The people behind the experience",
+    title: "Kosher Hospitality by DCV",
+    subtitle: "Diamond Club Vacations",
+    paragraphs: [
+      "With years of experience creating exceptional kosher vacations and destination programs, Diamond Club Vacations brings its signature approach to hospitality to Casa Nizuc.",
+      "Casa Nizuc represents the next chapter in our journey, bringing the Diamond Club experience to a permanent, year-round destination in Cancún.",
+    ],
+  },
+  closing: {
+    title: "Your Caribbean Home Away From Home",
+    book: "Book Your Stay",
+    gkde: "Discover GKDE",
+    image: AllImages.casaNizucHeroWide,
+  },
 };

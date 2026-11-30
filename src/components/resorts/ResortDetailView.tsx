@@ -68,7 +68,7 @@ export function ResortDetailView({ offeringId, programId, data, item, kind, navI
 
   return (
     <>
-      <DetailHero image={heroImage} kicker={data.resortName} title={item.title} subtitle={item.subtitle || undefined} actions={heroActions} />
+      <DetailHero image={heroImage} kicker={data.resortName} title={item.title} subtitle={[item.titleNote, item.subtitle].filter(Boolean).join(" · ") || undefined} actions={heroActions} />
       <SubNav items={navItems} label={`${data.resortName} sections`} />
 
       <Wrap>

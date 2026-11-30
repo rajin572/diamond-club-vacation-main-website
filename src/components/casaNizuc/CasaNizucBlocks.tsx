@@ -81,24 +81,17 @@ export function CasaNizucBookFloat({ href, label }: { href: string; label: strin
   );
 }
 
-/** "Exceptional Hospitality, Exceptional Kashrut" band. */
-export function CasaNizucKashrutBand({ title, line }: { title: string; line: string }) {
+/** The black band with the client's kashrut image (OU, Glatt Kosher, Chalav Yisrael, 2026-11-30) in place of the old text. */
+export function CasaNizucKashrutBand() {
   return (
     <section className="dcv-lp-band dcv-lp-band--dark dcv-lp-kashrut">
-      <div className="dcv-lp-inner dcv-lp-center">
-        <h2 className="dcv-lp-title">{title}</h2>
-        <p className="dcv-lp-eyebrow">{line}</p>
+      <div className="dcv-lp-inner">
+        <Image
+          src={AllImages.casaNizucKashrutBanner}
+          alt="Exceptional Hospitality, Exceptional Kashrut. Under the strict supervision of the Orthodox Union. Glatt Kosher, Chalav Yisrael"
+          sizes="(max-width: 1000px) 100vw, 940px"
+        />
       </div>
-    </section>
-  );
-}
-
-/** Closing line of the landing page, with the Diamond Club mark. */
-export function CasaNizucBrandBand({ text }: { text: string }) {
-  return (
-    <section className="dcv-lp-brandband">
-      <Image src={AllImages.logo} alt="Diamond Club Vacations" width={64} height={64} />
-      <p>{text}</p>
     </section>
   );
 }

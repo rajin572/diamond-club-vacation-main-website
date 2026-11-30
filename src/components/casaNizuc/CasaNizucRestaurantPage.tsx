@@ -29,7 +29,7 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
           <>
             {venue.reservations ? (
               <a className="dcv-btn" href="#reserve">
-                Reserve a table
+                Book your table
               </a>
             ) : (
               <a className="dcv-btn" href="#hours">
@@ -176,7 +176,7 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
           <div className="dcv-lp-inner dcv-lp-split">
             <div>
               <p className="dcv-lp-eyebrow">Reservations</p>
-              <h2 className="dcv-lp-title">Reserve a table at {venue.name}</h2>
+              <h2 className="dcv-lp-title">Book your table at {venue.name}</h2>
               <p className="dcv-lp-body" style={{ marginTop: 22 }}>
                 Choose your date, time and number of guests, add any special requests, and our team will confirm your table by email.
               </p>
@@ -188,7 +188,7 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
             <div>
               {venue.reservationUrl ? (
                 <a className="dcv-btn" href={venue.reservationUrl} target="_blank" rel="noopener noreferrer">
-                  Reserve a table
+                  Book your table
                 </a>
               ) : (
                 <CasaNizucReservationForm restaurant={venue.title} />

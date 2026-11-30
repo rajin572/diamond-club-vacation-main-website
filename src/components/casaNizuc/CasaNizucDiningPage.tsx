@@ -7,7 +7,7 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucDiningVenues } from "./CasaNizucDiningVenues";
 import { DINING_VENUES } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
-import { BOOK_STAY_HREF, CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
+import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
 /**
  * Dining page, laid out like the client's "CASA NIZUC DINING PAGE" brief (2026-11-15) in the same pattern as the GKDE and Shabbat pages:
@@ -25,14 +25,9 @@ export function CasaNizucDiningPage() {
         title={dining.heading}
         subtitle={dining.tagline}
         actions={
-          <>
-            <a className="dcv-btn" href="#restaurants">
-              Explore our restaurants
-            </a>
-            <Link className="dcv-btn dcv-btn--light" href={BOOK_STAY_HREF}>
-              Book your stay
-            </Link>
-          </>
+          <a className="dcv-btn" href="#restaurants">
+            Book your table
+          </a>
         }
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
@@ -64,9 +59,9 @@ export function CasaNizucDiningPage() {
         <Image src={AllImages.casaNizucDiningZaitTerrace} alt="" fill sizes="100vw" />
         <div className="dcv-lp-inner">
           <h2>Casa Nizuc A World of Flavors Awaits</h2>
-          <Link className="dcv-btn" href={BOOK_STAY_HREF}>
-            Book your stay
-          </Link>
+          <a className="dcv-btn" href="#restaurants">
+            Book your table
+          </a>
         </div>
       </section>
       <p style={{ textAlign: "center", margin: "18px 0 28px" }}>

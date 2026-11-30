@@ -4,6 +4,8 @@ import type { DesignFeatureGroup, DesignImage, DesignStat } from "@/components/s
 export interface ResortDetailItem {
   id: string;
   title: string;
+  /** Small print right under the title, in small letters (e.g. "Ocean View or Partial Ocean View" under "Deluxe Room"). */
+  titleNote?: string;
   /** One line shown under the title on list cards and in the detail hero (e.g. "1 King Bed · Ocean View"). */
   subtitle: string;
   /** Card thumbnail. */

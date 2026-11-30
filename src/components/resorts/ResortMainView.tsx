@@ -151,12 +151,14 @@ export function ResortMainView({ offeringId, programId, data, program }: ResortM
       {/* Details 1: Rooms & Suites */}
       <Wrap id="rooms" className="dcv-wrap--stack">
         <SectionTitle title={rooms.title} />
-        <div className="dcv-roomlist">
+        {/* Casa Nizuc shows its rooms two to a row (client 2026-11-30) */}
+        <div className={data.resortId === "casa-nizuc" ? "dcv-roomlist dcv-roomlist--two" : "dcv-roomlist"}>
           {rooms.items.map((room) => (
             <RoomCard
               key={room.id}
               image={room.image}
               title={room.title}
+              titleNote={room.titleNote}
               meta={room.subtitle}
               href={rooms.linkToDetails ? roomHref(offeringId, programId, data.resortId, room.id) : undefined}
             />

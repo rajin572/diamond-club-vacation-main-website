@@ -55,7 +55,7 @@ export function CasaNizucExperiencesPage() {
         </section>
       ))}
 
-      <CasaNizucKashrutBand title="Exceptional Hospitality, Exceptional Kashrut" line="Glatt Kosher Beit Yosef · Chalav Yisrael" />
+      <CasaNizucKashrutBand />
     </>
   );
 }

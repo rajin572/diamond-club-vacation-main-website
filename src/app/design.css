@@ -1010,6 +1010,12 @@ html[data-site="guettaway"] .dcv-logo--guettaway {
   font-size: 24px;
   margin: 0 0 8px;
 }
+.dcv-title-note {
+  margin: -2px 0 8px;
+  font: 400 12.5px/1.5 var(--dcv-sans);
+  letter-spacing: 0.02em;
+  color: #8a7a4d;
+}
 .dcv-meta {
   font-size: 13px;
   color: var(--dcv-muted);
@@ -1022,6 +1028,13 @@ html[data-site="guettaway"] .dcv-logo--guettaway {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
+}
+.dcv-roomlist--two {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+.dcv-roomlist--two .dcv-room img {
+  height: 300px;
 }
 .dcv-grid3 .dcv-card:nth-child(2n) {
   transform: translateY(16px);
@@ -2171,7 +2184,8 @@ html[data-site="guettaway"] .dcv-only-guettaway--block {
   .dcv-grid3,
   .dcv-grid4,
   .dcv-grid5,
-  .dcv-roomlist {
+  .dcv-roomlist,
+  .dcv-roomlist--two {
     grid-template-columns: 1fr;
   }
   .dcv-card img {
@@ -5221,6 +5235,10 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
   flex-wrap: wrap;
   gap: 12px;
 }
+.dcv-lp-photoband .dcv-lp-cta-buttons {
+  justify-content: center;
+  margin-top: 8px;
+}
 .dcv-site a.dcv-btn--light {
   background: transparent;
   color: #fff;
@@ -5319,6 +5337,11 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
 .dcv-lp-intro .dcv-lp-title {
   margin-bottom: 28px;
 }
+.dcv-lp-lead-title {
+  font: 400 clamp(26px, 2.8vw, 34px) / 1.25 var(--dcv-serif);
+  margin: 0 0 16px;
+  color: #111;
+}
 .dcv-lp-filters {
   display: flex;
   flex-wrap: wrap;
@@ -5349,9 +5372,10 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
   color: #111;
   border-color: transparent;
 }
+/* the restaurant cards of the Dining page, two to a row (client 2026-11-30) */
 .dcv-lp-grid3 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
   margin-top: 44px;
   text-align: left;
@@ -5377,7 +5401,7 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
 }
 .dcv-lp-dcard-photo {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
 }
 .dcv-lp-dcard-photo img {
   object-fit: cover;
@@ -5447,9 +5471,9 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
   color: #e4bd60;
   margin: 0 auto 26px;
 }
-@media (max-width: 1000px) {
+@media (max-width: 760px) {
   .dcv-lp-grid3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 600px) {
@@ -5751,28 +5775,37 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
   text-transform: uppercase;
   box-shadow: -6px 8px 22px rgba(120, 80, 10, 0.28);
 }
-.dcv-lp-kashrut .dcv-lp-title {
-  font-size: clamp(28px, 3.4vw, 42px);
-  margin-bottom: 12px;
+.dcv-lp-kashrut {
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
-.dcv-lp-brandband {
-  text-align: center;
-  padding: 48px 20px 42px;
-  background: #fbf7ef;
-  border-top: 1px solid #eadfc7;
+.dcv-lp-kashrut img {
+  display: block;
+  width: 100%;
+  max-width: 940px;
+  height: auto;
+  margin: 0 auto;
 }
-.dcv-lp-brandband img {
+/* the name in the footer, with the Diamond Club seal on its left on the Casa Nizuc pages (FooterCasaNizucMark) */
+.dcv-footer-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.dcv-footer-seal img {
+  display: block;
   width: 64px;
   height: 64px;
-  margin: 0 auto;
   object-fit: contain;
 }
-.dcv-lp-brandband p {
-  margin: 14px 0 0;
-  font: 700 12px/1.4 var(--dcv-sans);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: #7d6a3e;
+.dcv-footer-brandtext .dcv-logo {
+  display: block;
+}
+.dcv-footer-brandtext .dcv-logo--guettaway {
+  display: none;
+}
+html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
+  display: block;
 }
 /* Photo cards (pools, family, coming soon) */
 .dcv-lp-photocard img {

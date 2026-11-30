@@ -17,17 +17,23 @@ export function CasaNizucResortPage() {
 
   return (
     <>
-      <CasaNizucHero image={AllImages.casaNizucTowerDay} kicker={page.eyebrow} title={page.title} subtitle={page.lead} />
+      <CasaNizucHero image={AllImages.casaNizucTowerDay} kicker={page.eyebrow} title={page.title} />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
 
       {/* Pools & Beach */}
-      <section id="pools" className="dcv-lp-band" style={{ paddingTop: 96 }}>
+      <section id="pools" className="dcv-lp-band" style={{ paddingTop: 56 }}>
         <div className="dcv-lp-inner">
+          <div className="dcv-lp-intro" style={{ marginBottom: 64 }}>
+            <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
+              {page.title}
+            </h2>
+            <h3 className="dcv-lp-lead-title">{page.introTitle}</h3>
+            <p className="dcv-lp-body">{page.intro}</p>
+          </div>
           <div className="dcv-lp-center" style={{ marginBottom: 44 }}>
-            <p className="dcv-lp-eyebrow">{page.eyebrow}</p>
             <h2 className="dcv-lp-title">{page.poolsTitle}</h2>
           </div>
-          <div className="dcv-lp-cards4 dcv-lp-photocards">
+          <div className="dcv-grid2">
             {page.pools.map((pool) => (
               <CasaNizucPhotoCard
                 key={pool.title}
@@ -105,7 +111,7 @@ export function CasaNizucResortPage() {
         </div>
       </section>
 
-      <CasaNizucKashrutBand title="Exceptional Hospitality, Exceptional Kashrut" line="Glatt Kosher Beit Yosef · Chalav Yisrael" />
+      <CasaNizucKashrutBand />
       <p style={{ textAlign: "center", margin: "18px 0 28px" }}>
         <Link className="dcv-link" href={CASA_NIZUC_HREF}>
           ← Back to Casa Nizuc

@@ -9,7 +9,8 @@ import { MobileMenu } from "./MobileMenu";
 import { getExperiencesHref, getInquireContext } from "@/lib/inquire-context";
 import { NavLinkItem } from "./NavLinkItem";
 import { isGuettawayPage, isInquirePath, isLoginPath } from "./guettaway-page";
-import { GUETTAWAY_LOGIN_HREF, LOGIN_HREF, REQUEST_A_QUOTE_HREF, inquireHref } from "@/lib/routes";
+import { CASA_NIZUC_HREF, GUETTAWAY_LOGIN_HREF, LOGIN_HREF, inquireHref } from "@/lib/routes";
+import { BOOK_STAY_HREF, CASA_NIZUC_ABOUT_HREF } from "../casaNizuc/casaNizucNav";
 import { MAIN_SITE_URL } from "@/lib/site-hosts";
 import { AllImages } from "../../../public/images/AllImages";
 
@@ -50,12 +51,12 @@ export function Navbar() {
   const search = useSyncExternalStore(subscribeToLocation, () => window.location.search, () => "");
 
   // Inquire inside a program or one of its hotels (locked to that program, and hotel when there is one);
-  // Request a Quote on regular Casa Nizuc (/casa-nizuc and /casa-nizuc/[section]); Contact elsewhere.
+  // "Book Your Stay" on regular Casa Nizuc (/casa-nizuc and /casa-nizuc/[section]), which opens Casa Nizuc on Marriott in a new tab (client 2026-11-29); Contact elsewhere.
   const isCasaNizuc = pathname === "/casa-nizuc" || pathname === "/casa-nizuc/" || (pathname ? pathname.startsWith("/casa-nizuc/") : false);
   const inquiry = getInquireContext(pathname, search);
-  const actionLabel = isCasaNizuc ? "REQUEST A QUOTE" : inquiry ? "INQUIRE" : "CONTACT";
+  const actionLabel = isCasaNizuc ? "BOOK YOUR STAY" : inquiry ? "INQUIRE" : "CONTACT";
   const actionHref = isCasaNizuc
-    ? REQUEST_A_QUOTE_HREF
+    ? BOOK_STAY_HREF
     : inquiry
       ? inquireHref({ destination: inquiry.programId, resort: inquiry.resortId })
       : "/contact";
@@ -63,8 +64,9 @@ export function Navbar() {
   // "About" always leads to the main About page (/about) per client specification.
   // "Experiences" shows the experiences of the hotel the visitor is in, or the main Experiences page elsewhere.
   const experiencesHref = getExperiencesHref(pathname, search);
-  const navLinks = PRIMARY_NAV.map((link) =>
-    link.href === "/experiences" ? { ...link, href: experiencesHref } : link
+  // On the Casa Nizuc pages (client 2026-11-30) there is no "Experiences" link, and "About" is "About Casa Nizuc", the About page of Casa Nizuc.
+  const navLinks = PRIMARY_NAV.filter((link) => !(isCasaNizuc && link.href === "/experiences")).map((link) =>
+    link.href === "/experiences" ? { ...link, href: experiencesHref } : link.href === "/about" && isCasaNizuc ? { ...link, label: "About Casa Nizuc", href: CASA_NIZUC_ABOUT_HREF } : link
   );
   const onInquirePage = isInquirePath(pathname);
   const onLoginPage = isLoginPath(pathname);
@@ -78,9 +80,15 @@ export function Navbar() {
       <div className="dcv-top">LUXURY KOSHER HOSPITALITY · WORLDWIDE</div>
       <header className="dcv-header">
         <div className="dcv-nav">
-          {/* Left side brand. Each site shows its own block (CSS, keyed on <html data-site>, see lib/site-hosts), so the right one is there before React loads. */}
+          {/* Left side brand. Each site shows its own block (CSS, keyed on <html data-site>, see lib/site-hosts), so the right one is there before React loads.
+              On the Casa Nizuc pages the logo stays on Casa Nizuc (client 2026-11-29): it opens /casa-nizuc, not the main page. */}
           {!onGuettawayPage && (
-            <Link className="dcv-brand" data-hide-on="passover guettaway" href="/" aria-label={isCasaNizuc ? "Casa Nizuc by Marriott Bonvoy, Diamond Club Vacations home" : "Diamond Club Vacations home"}>
+            <Link
+              className="dcv-brand"
+              data-hide-on="passover guettaway"
+              href={isCasaNizuc ? CASA_NIZUC_HREF : "/"}
+              aria-label={isCasaNizuc ? "Casa Nizuc by Marriott Bonvoy home" : "Diamond Club Vacations home"}
+            >
               {isCasaNizuc ? <CasaNizucBrand /> : <DiamondClubBrand />}
             </Link>
           )}
@@ -119,11 +127,16 @@ export function Navbar() {
             ))}
 
             {/* Inquire inside a program / hotel; Contact on all other pages */}
-            {!onInquirePage && (
-              <Link className="dcv-btn" href={actionHref}>
-                {actionLabel}
-              </Link>
-            )}
+            {!onInquirePage &&
+              (isCasaNizuc ? (
+                <a className="dcv-btn" href={actionHref} target="_blank" rel="noopener noreferrer" aria-label={`${actionLabel} on Marriott (opens in a new tab)`}>
+                  {actionLabel}
+                </a>
+              ) : (
+                <Link className="dcv-btn" href={actionHref}>
+                  {actionLabel}
+                </Link>
+              ))}
             {!onLoginPage && (
               <Link className="dcv-btn dcv-btn--ghost" href={loginHref}>
                 LOGIN
@@ -133,7 +146,7 @@ export function Navbar() {
 
           <MobileMenu
             links={navLinks}
-            inquire={{ label: actionLabel, href: actionHref }}
+            inquire={{ label: actionLabel, href: actionHref, external: isCasaNizuc }}
             isPassoverPage={Boolean(inquiry)}
             hideAction={onInquirePage}
             login={onLoginPage ? undefined : { label: "LOGIN", href: loginHref }}
