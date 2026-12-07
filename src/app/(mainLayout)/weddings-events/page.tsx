@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { WeddingsEventsView } from "@/components/weddings";
+import { WEDDINGS_COMING_SOON_METADATA, WEDDINGS_EVENTS_LIVE, WeddingsComingSoon } from "@/components/weddings/weddingsLive";
 import { WEDDINGS_HREF } from "@/lib/routes";
 import { AllImages } from "../../../../public/images/AllImages";
 
@@ -8,7 +9,7 @@ const metaTitle = `Weddings & Destination Events | Casa Nizuc | ${siteConfig.nam
 const metaDesc =
   "Extraordinary kosher celebrations designed and produced by our expert team. Certified Glatt Kosher (Beit Yosef) & Chalav Yisroel destination weddings, venues, and luxury suites at Casa Nizuc, Cancún.";
 
-export const metadata: Metadata = {
+const liveMetadata: Metadata = {
   title: "Weddings & Destination Events | Casa Nizuc",
   description: metaDesc,
   alternates: { canonical: WEDDINGS_HREF },
@@ -28,8 +29,12 @@ export const metadata: Metadata = {
   },
 };
 
-/** Weddings & Destination Events at Casa Nizuc, at /weddings-events (client 2026-10-22: not under /offerings). */
+export const metadata: Metadata = WEDDINGS_EVENTS_LIVE ? liveMetadata : WEDDINGS_COMING_SOON_METADATA;
+
+/** Weddings & Destination Events at Casa Nizuc, at /weddings-events (client 2026-10-22: not under /offerings). Coming Soon while WEDDINGS_EVENTS_LIVE is false. */
 export default function WeddingsEventsPage() {
+  if (!WEDDINGS_EVENTS_LIVE) return <WeddingsComingSoon />;
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "EventVenue",
