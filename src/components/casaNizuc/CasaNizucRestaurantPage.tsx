@@ -7,7 +7,7 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucReservationForm } from "./CasaNizucReservationForm";
 import { getMealsForVenue, type DiningVenue } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
-import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
+import { CasaNizucOuSupervision, SHOW_OU_SUPERVISION } from "./CasaNizucOuSupervision";
 import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
 /** Client 2026-12-07: the reservation form came off the restaurant pages (text centred). Set to true to bring it back. */
@@ -231,11 +231,13 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
       </section>
 
       {/* "More to explore" (the other restaurants' pills) was replaced by the OU supervision line, which opens the OU pop-up (client 2026-12-07) */}
-      <section className="dcv-lp-band dcv-lp-band--white dcv-lp-band--tight">
-        <div className="dcv-lp-inner dcv-lp-intro">
-          <CasaNizucOuSupervision lines={CASA_NIZUC_PAGE.dining.introClosing} />
-        </div>
-      </section>
+      {SHOW_OU_SUPERVISION && (
+        <section className="dcv-lp-band dcv-lp-band--white dcv-lp-band--tight">
+          <div className="dcv-lp-inner dcv-lp-intro">
+            <CasaNizucOuSupervision lines={CASA_NIZUC_PAGE.dining.introClosing} />
+          </div>
+        </section>
+      )}
       <p style={{ textAlign: "center", margin: "18px 0 28px" }}>
         <Link className="dcv-link" href={`${CASA_NIZUC_HREF}/dining`}>
           ← All dining

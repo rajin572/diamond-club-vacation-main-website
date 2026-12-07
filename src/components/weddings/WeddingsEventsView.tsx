@@ -3,7 +3,7 @@
 import { SubNav } from "@/components/shared/design";
 import type { DesignLink } from "@/components/shared/design";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
-import { CasaNizucOuSupervision } from "@/components/casaNizuc/CasaNizucOuSupervision";
+import { CasaNizucOuSupervision, SHOW_OU_SUPERVISION } from "@/components/casaNizuc/CasaNizucOuSupervision";
 import { WeddingsHero } from "./WeddingsHero";
 import { WeddingsVision } from "./WeddingsVision";
 import { WeddingsVenuesSection } from "./WeddingsVenuesSection";
@@ -50,11 +50,13 @@ export function WeddingsEventsView() {
       <WeddingsLocationSection />
 
       {/* The OU supervision line at the bottom, which opens the OU pop-up (client 2026-12-07) */}
-      <section className="dcv-wrap">
-        <div className="dcv-lp-intro">
-          <CasaNizucOuSupervision lines={CASA_NIZUC_PAGE.dining.introClosing} />
-        </div>
-      </section>
+      {SHOW_OU_SUPERVISION && (
+        <section className="dcv-wrap">
+          <div className="dcv-lp-intro">
+            <CasaNizucOuSupervision lines={CASA_NIZUC_PAGE.dining.introClosing} />
+          </div>
+        </section>
+      )}
       {SHOW_PRODUCTION && <WeddingsProductionSection />}
     </div>
   );
