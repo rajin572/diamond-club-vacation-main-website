@@ -8,7 +8,7 @@ import { AllImages } from "../../../public/images/AllImages";
  * false: the page shows Coming Soon and stays out of search results.
  * true: the real page comes back, nothing else has to change.
  */
-export const WEDDINGS_EVENTS_LIVE = false;
+export const WEDDINGS_EVENTS_LIVE = true;
 
 const page = getComingSoonPage("weddings-events");
 

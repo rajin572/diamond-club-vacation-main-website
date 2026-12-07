@@ -53,6 +53,8 @@ export function Navbar() {
   // Inquire inside a program or one of its hotels (locked to that program, and hotel when there is one);
   // "Book Your Stay" on regular Casa Nizuc (/casa-nizuc and /casa-nizuc/[section]), which opens Casa Nizuc on Marriott in a new tab (client 2026-11-29); Contact elsewhere.
   const isCasaNizuc = pathname === "/casa-nizuc" || pathname === "/casa-nizuc/" || (pathname ? pathname.startsWith("/casa-nizuc/") : false);
+  // Weddings & Events shows the same Casa Nizuc logo block as the Casa Nizuc pages (client 2026-12-07); its menu and buttons stay as they are.
+  const showCasaNizucBrand = isCasaNizuc || pathname === "/weddings-events";
   const inquiry = getInquireContext(pathname, search);
   const actionLabel = isCasaNizuc ? "BOOK YOUR STAY" : inquiry ? "INQUIRE" : "CONTACT";
   const actionHref = isCasaNizuc
@@ -86,10 +88,10 @@ export function Navbar() {
             <Link
               className="dcv-brand"
               data-hide-on="passover guettaway"
-              href={isCasaNizuc ? CASA_NIZUC_HREF : "/"}
-              aria-label={isCasaNizuc ? "Casa Nizuc by Marriott Bonvoy home" : "Diamond Club Vacations home"}
+              href={showCasaNizucBrand ? CASA_NIZUC_HREF : "/"}
+              aria-label={showCasaNizucBrand ? "Casa Nizuc by Marriott Bonvoy home" : "Diamond Club Vacations home"}
             >
-              {isCasaNizuc ? <CasaNizucBrand /> : <DiamondClubBrand />}
+              {showCasaNizucBrand ? <CasaNizucBrand /> : <DiamondClubBrand />}
             </Link>
           )}
 

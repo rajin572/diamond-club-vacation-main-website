@@ -18,7 +18,7 @@ interface Values {
  * "Request a Proposal" of the Casa Nizuc Events page (client's events.html, 2026-11-22): event type, preferred date, estimated guests,
  * contact details and details. It is emailed to the team (`/api/event-proposal`), with a copy to the guest.
  */
-export function CasaNizucProposalForm({ eventTypes }: { eventTypes: string[] }) {
+export function CasaNizucProposalForm({ eventTypes, source }: { eventTypes: string[]; source?: "weddings" }) {
   const empty: Values = { eventType: eventTypes[0] ?? "", date: "", guests: "", fullName: "", email: "", phone: "", details: "" };
   const [values, setValues] = useState<Values>(empty);
   const [sending, setSending] = useState(false);
@@ -45,7 +45,7 @@ export function CasaNizucProposalForm({ eventTypes }: { eventTypes: string[] }) 
       const response = await fetch("/api/event-proposal", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(source ? { ...values, source } : values),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => null);

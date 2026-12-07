@@ -27,7 +27,7 @@ export function casaNizucRoomHref(roomId: string): string {
 export const CASA_NIZUC_SUB_NAV: DesignLink[] = [
   { label: "The Resort", href: CASA_NIZUC_RESORT_HREF },
   { label: "Rooms & Suites", href: CASA_NIZUC_ROOMS_HREF },
-  { label: "Dining", href: `${CASA_NIZUC_HREF}/dining` },
+  { label: "Kosher Dining", href: `${CASA_NIZUC_HREF}/dining` },
   { label: "Shabbat", href: `${CASA_NIZUC_HREF}/shabbat` },
   { label: "Experiences & Packages", href: CASA_NIZUC_EXPERIENCES_HREF },
   // "Events" opens the main Weddings & Events page (client 2026-11-30).

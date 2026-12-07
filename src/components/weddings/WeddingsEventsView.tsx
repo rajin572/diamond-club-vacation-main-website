@@ -2,6 +2,8 @@
 
 import { SubNav } from "@/components/shared/design";
 import type { DesignLink } from "@/components/shared/design";
+import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
+import { CasaNizucOuSupervision } from "@/components/casaNizuc/CasaNizucOuSupervision";
 import { WeddingsHero } from "./WeddingsHero";
 import { WeddingsVision } from "./WeddingsVision";
 import { WeddingsVenuesSection } from "./WeddingsVenuesSection";
@@ -12,15 +14,21 @@ import { WeddingsGallerySection } from "./WeddingsGallerySection";
 import { WeddingsLocationSection } from "./WeddingsLocationSection";
 import { WeddingsProductionSection } from "./WeddingsProductionSection";
 
+/** Client 2026-12-07: the "Your Sanctuary" section (resort living card and the room cards) is off the Weddings & Events page, and so is its menu item. */
+const SHOW_SANCTUARIES = false;
+
+/** Client 2026-12-07: the "What Your Celebration Includes" section is off the Weddings & Events page, and so is its menu item. */
+const SHOW_PRODUCTION = false;
+
 const SUB_NAV_ITEMS: DesignLink[] = [
   { label: "Overview", href: "#overview" },
   { label: "Venues", href: "#venues" },
   { label: "Culinary & Kosher", href: "#culinary" },
-  { label: "Sanctuaries", href: "#accommodations" },
+  ...(SHOW_SANCTUARIES ? [{ label: "Sanctuaries", href: "#accommodations" }] : []),
   { label: "Capacities & Layout", href: "#capacities" },
   { label: "Gallery", href: "#gallery" },
   { label: "Location", href: "#location" },
-  { label: "Production", href: "#services" },
+  ...(SHOW_PRODUCTION ? [{ label: "Production", href: "#services" }] : []),
 ];
 
 export function WeddingsEventsView() {
@@ -36,11 +44,18 @@ export function WeddingsEventsView() {
       <WeddingsVision />
       <WeddingsVenuesSection />
       <WeddingsCulinarySection />
-      <WeddingsAccommodationsSection />
+      {SHOW_SANCTUARIES && <WeddingsAccommodationsSection />}
       <WeddingsCapacitySection />
       <WeddingsGallerySection />
       <WeddingsLocationSection />
-      <WeddingsProductionSection />
+
+      {/* The OU supervision line at the bottom, which opens the OU pop-up (client 2026-12-07) */}
+      <section className="dcv-wrap">
+        <div className="dcv-lp-intro">
+          <CasaNizucOuSupervision lines={CASA_NIZUC_PAGE.dining.introClosing} />
+        </div>
+      </section>
+      {SHOW_PRODUCTION && <WeddingsProductionSection />}
     </div>
   );
 }

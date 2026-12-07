@@ -21,6 +21,7 @@ export function WeddingsCapacitySection() {
   return (
     <section id="capacities" className="dcv-wrap dcv-anchor">
       <SectionTitle
+        className="dcv-section-title--center"
         title="Capacities & Spatial Layout"
         description="Detailed square footage, seating capacities, and architectural floor plans from the official Casa Nizuc presentation."
       />
@@ -113,9 +114,7 @@ export function WeddingsCapacitySection() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-[#888] italic text-right">
-            * Grand Ballroom (4,951 sq. ft.) is divisible into Paloma (2,476 sq. ft.) and Cuco (2,476 sq. ft.). Source: Official Casa Nizuc presentation capacity matrix.
-          </p>
+          {/* The footnote "* Grand Ballroom (4,951 sq. ft.) is divisible into Paloma … Source: Official Casa Nizuc presentation capacity matrix." was removed at the client's request (2026-12-07). */}
         </div>
       )}
 

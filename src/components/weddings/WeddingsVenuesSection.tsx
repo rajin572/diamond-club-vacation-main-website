@@ -10,7 +10,7 @@ const CATEGORIES = [
   { id: "ceremony", label: "Ceremonies & Chuppahs" },
   { id: "banquet", label: "Banquets & Dancing" },
   { id: "reception", label: "Receptions & Pre-Function" },
-  { id: "sacred", label: "Sacred & Bridal Prep" },
+  // "Sacred & Bridal Prep" filter removed at the client's request (2026-12-07): { id: "sacred", label: "Sacred & Bridal Prep" },
 ] as const;
 
 type CategoryId = (typeof CATEGORIES)[number]["id"];
@@ -54,6 +54,7 @@ export function WeddingsVenuesSection() {
   return (
     <section id="venues" className="dcv-wrap dcv-anchor">
       <SectionTitle
+        className="dcv-section-title--center"
         title="Curated Event Venues"
         description="From the rooftop Weddings Ceremony Sanctuary to the Grand Ballroom and Sky Court, the spaces of Casa Nizuc for every stage of your destination event."
       />

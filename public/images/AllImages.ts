@@ -660,6 +660,15 @@ import casaNizucRoomTwoDoubles from "./mainDesign/casa-nizuc-room-two-doubles.we
 import casaNizucRoomSuiteLiving from "./mainDesign/casa-nizuc-room-suite-living.webp";
 import casaNizucRoomKingBath from "./mainDesign/casa-nizuc-room-king-bath.webp";
 import casaNizucSpaWellnessCenter from "./mainDesign/casa-nizuc-spa-wellness-center.webp";
+import casaNizucSpa from "./mainDesign/casa-nizuc-spa.webp";
+import casaNizucShul from "./mainDesign/casa-nizuc-shul.webp";
+import casaNizucExperiencesHero from "./mainDesign/casa-nizuc-experiences-hero.webp";
+import casaNizucGkdeHero from "./mainDesign/casa-nizuc-gkde-hero.webp";
+import casaNizucOfekDj from "./mainDesign/casa-nizuc-ofek-dj.webp";
+import casaNizucOfekHookah from "./mainDesign/casa-nizuc-ofek-hookah.webp";
+import casaNizucOfekMotzeiShabbat from "./mainDesign/casa-nizuc-ofek-motzei-shabbat.webp";
+import casaNizucCalendarBallroom from "./mainDesign/casa-nizuc-calendar-ballroom.webp";
+import casaNizucHolidayPassover from "./mainDesign/casa-nizuc-holiday-passover.webp";
 // The Guettaway logo (client 2026-10-20): cream oval with a palm tree, transparent background.
 import guettawayLogo from "./mainDesign/guettaway-logo.webp";
 // The program logos have a transparent background: the colored ones are for light backgrounds, the white ones ("-white") for the dark banners. Sent by the client 2026-10-22.
@@ -735,9 +744,14 @@ import casaNizucGallery33 from "./mainDesign/casa-nizuc-gallery-33.webp";
 import casaNizucGallery38 from "./mainDesign/casa-nizuc-gallery-38.webp";
 import casaNizucGallery39 from "./mainDesign/casa-nizuc-gallery-39.webp";
 import casaNizucSportsFitness from "./mainDesign/casa-nizuc-sports-fitness.webp";
+import casaNizucFitnessCenter from "./mainDesign/casa-nizuc-fitness-center.webp";
+import casaNizucShabbat from "./mainDesign/casa-nizuc-shabbat.webp";
+import casaNizucLaAldea from "./mainDesign/casa-nizuc-la-aldea.webp";
 import casaNizucSportsTennis from "./mainDesign/casa-nizuc-sports-tennis.webp";
+import casaNizucSkyCourt from "./mainDesign/casa-nizuc-sky-court.webp";
 import casaNizucSportsPickleball from "./mainDesign/casa-nizuc-sports-pickleball.webp";
 import casaNizucKashrutBanner from "./mainDesign/casa-nizuc-kashrut-banner.webp";
+import casaNizucOuLogo from "./mainDesign/casa-nizuc-ou-logo.webp";
 import casaNizucSportsBasketball from "./mainDesign/casa-nizuc-sports-basketball.webp";
 import casaNizucGallery40 from "./mainDesign/casa-nizuc-gallery-40.webp";
 import casaNizucGallery42 from "./mainDesign/casa-nizuc-gallery-42.webp";
@@ -1573,6 +1587,15 @@ export const AllImages = {
   casaNizucRoomSuiteLiving,
   casaNizucRoomKingBath,
   casaNizucSpaWellnessCenter,
+  casaNizucSpa,
+  casaNizucShul,
+  casaNizucExperiencesHero,
+  casaNizucGkdeHero,
+  casaNizucOfekDj,
+  casaNizucOfekHookah,
+  casaNizucOfekMotzeiShabbat,
+  casaNizucCalendarBallroom,
+  casaNizucHolidayPassover,
   guettawayLogo,
   guettawayLogoWhite,
   reserveLogo,
@@ -1639,9 +1662,14 @@ export const AllImages = {
   casaNizucGallery38,
   casaNizucGallery39,
   casaNizucSportsFitness,
+  casaNizucFitnessCenter,
+  casaNizucShabbat,
+  casaNizucLaAldea,
   casaNizucSportsTennis,
+  casaNizucSkyCourt,
   casaNizucSportsPickleball,
   casaNizucKashrutBanner,
+  casaNizucOuLogo,
   casaNizucSportsBasketball,
   casaNizucGallery40,
   casaNizucGallery42,

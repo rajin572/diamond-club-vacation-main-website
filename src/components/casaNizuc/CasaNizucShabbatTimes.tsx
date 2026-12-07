@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 /**
  * This week's Shabbos times for Cancun (client's widget, 2026-11-29): the parsha, the dates, candle lighting and Havdalah, read live from
@@ -33,7 +33,8 @@ function shabbosDates() {
   return { friday, saturday };
 }
 
-export function CasaNizucShabbatTimes() {
+/** `aside`: a box shown on the right of the times card (the On Site Shul, client 2026-12-07). Without it the card is centred on its own. */
+export function CasaNizucShabbatTimes({ aside }: { aside?: ReactNode }) {
   const [times, setTimes] = useState<Times>(LOADING);
 
   useEffect(() => {
@@ -83,7 +84,7 @@ export function CasaNizucShabbatTimes() {
 
   return (
     <section className="dcv-lp-band dcv-lp-times-band" aria-label="This week's Shabbos times">
-      <div className="dcv-lp-inner">
+      <div className={aside ? "dcv-lp-inner dcv-lp-times-split" : "dcv-lp-inner"}>
         <div className="dcv-lp-times">
           <p className="dcv-lp-eyebrow">This week at Casa Nizuc</p>
           <h2 className="dcv-lp-times-parsha">{times.parsha}</h2>
@@ -107,6 +108,7 @@ export function CasaNizucShabbatTimes() {
             </a>
           </p>
         </div>
+        {aside}
       </div>
     </section>
   );

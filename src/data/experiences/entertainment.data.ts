@@ -6,7 +6,7 @@ const BEN_TZUR: ExperienceItem = {
   id: "ben-tzur",
   title: "Ben Zur – Live in Concert",
   description: "One of Israel’s biggest stars. The hits everyone is singing. One spectacular night.",
-  // Artist poster from the client (2026-11-23), kept uncropped (client asked not to crop it).
+  // Artist poster from the client (new poster 2026-12-07), kept uncropped (client asked not to crop it).
   image: AllImages.entertainmentBenTzur,
   imageFocus: "upper",
   details: {

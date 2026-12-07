@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { SubNav } from "@/components/shared/design";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
-import { CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
+import { CASA_NIZUC_RESORT_PAGE, CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
-import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucTiles } from "./CasaNizucBlocks";
+import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucPhotoCard } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
+import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
 import { CasaNizucShabbatIcon } from "./CasaNizucShabbatIcons";
 import { CasaNizucShabbatTimes } from "./CasaNizucShabbatTimes";
 import { restaurantHref } from "./casaNizucDining";
@@ -18,9 +19,8 @@ import { CASA_NIZUC_SUB_NAV, SHABBAT_INQUIRE_HREF } from "./casaNizucNav";
  */
 export function CasaNizucShabbatPage() {
   const page = CASA_NIZUC_SHABBAT_PAGE;
-  // Seudah Shlishit is a Grab & Go box from Noam Coffee Shop, so it gets its own section below the four sit-down meals.
-  const seudah = page.meals[page.meals.length - 1];
-  const meals = page.meals.slice(0, -1);
+  // Seudah Shlishit (the Grab & Go box from Noam Coffee Shop) is the last card of the meal grid, beside Shabbat Lunch (client 2026-12-07).
+  const meals = page.meals;
 
   return (
     <>
@@ -39,51 +39,20 @@ export function CasaNizucShabbatPage() {
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
       <CasaNizucBookFloat href={SHABBAT_INQUIRE_HREF} label="Book your Shabbat package" />
 
-      {/* The Shabbat meals, grouped by time */}
+      {/* Introduction (client 2026-12-07) */}
       <section className="dcv-lp-band">
-        <div className="dcv-lp-inner">
-          <div className="dcv-lp-center" style={{ marginBottom: 44 }}>
-            <p className="dcv-lp-eyebrow">{page.eyebrow}</p>
-            <h2 className="dcv-lp-title">{page.mealsTitle}</h2>
-          </div>
-          <div className="dcv-lp-mealgrid">
-            {meals.map((meal) => (
-              <article key={meal.title} className="dcv-lp-mealcard">
-                <div className="dcv-lp-mealphoto">
-                  <Image src={meal.image} alt={meal.title} fill sizes="(max-width: 900px) 100vw, 50vw" />
-                </div>
-                <small>{meal.when}</small>
-                <h3>{meal.title}</h3>
-                <p>{meal.text}</p>
-              </article>
-            ))}
-          </div>
+        <div className="dcv-lp-inner dcv-lp-intro">
+          <p className="dcv-lp-eyebrow">{page.eyebrow}</p>
+          {/* One line on every screen (client 2026-12-07): the size follows the width instead of the words wrapping */}
+          <h2 className="dcv-lp-title" style={{ whiteSpace: "nowrap", fontSize: "min(40px, calc((100vw - 84px) / 19.5))" }}>
+            {page.intro.title}
+          </h2>
+          <p className="dcv-lp-body">{page.intro.text}</p>
+          <CasaNizucOuSupervision lines={page.intro.closing} />
         </div>
       </section>
 
-      {/* Seudah Shlishit: its own section */}
-      <section className="dcv-lp-band dcv-lp-band--white">
-        <div className="dcv-lp-inner dcv-lp-row">
-          <div className="dcv-lp-photo">
-            <Image src={seudah.image} alt={seudah.title} fill sizes="(max-width: 1000px) 100vw, 50vw" />
-          </div>
-          <div>
-            <p className="dcv-lp-eyebrow">{seudah.when}</p>
-            <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
-              {seudah.title}
-            </h2>
-            <p className="dcv-lp-body">{seudah.text}</p>
-            <Link className="dcv-link" href={restaurantHref("noam")}>
-              {page.noamLink} →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* This week's Shabbos times, live from Hebcal */}
-      <CasaNizucShabbatTimes />
-
-      {/* Your Shabbat at Casa Nizuc: the six moments of the weekend, three to a row */}
+      {/* Your Shabbat at Casa Nizuc: the six moments of the weekend, three to a row. Sits between the introduction and the dining meals (client 2026-12-07) */}
       <section className="dcv-lp-band dcv-lp-band--ivory">
         <div className="dcv-lp-inner dcv-lp-center">
           <h2 className="dcv-lp-title">{page.timelineTitle}</h2>
@@ -102,33 +71,46 @@ export function CasaNizucShabbatPage() {
         </div>
       </section>
 
-      {/* Shabbat-ready by design */}
-      <section className="dcv-lp-band dcv-lp-band--white">
-        <div className="dcv-lp-inner dcv-lp-center">
-          <p className="dcv-lp-eyebrow">{page.readyEyebrow}</p>
-          <h2 className="dcv-lp-title" style={{ marginBottom: 44 }}>
-            {page.readyTitle}
-          </h2>
-          <CasaNizucTiles items={page.ready} />
+      {/* The Shabbat meals, grouped by time */}
+      <section className="dcv-lp-band">
+        <div className="dcv-lp-inner">
+          <div className="dcv-lp-center" style={{ marginBottom: 44 }}>
+            <h2 className="dcv-lp-title">{page.mealsTitle}</h2>
+          </div>
+          <div className="dcv-lp-mealgrid">
+            {meals.map((meal) => (
+              <article key={meal.title} className="dcv-lp-mealcard">
+                <div className="dcv-lp-mealphoto">
+                  <Image src={meal.image} alt={meal.title} fill sizes="(max-width: 900px) 100vw, 50vw" />
+                </div>
+                <small>{meal.when}</small>
+                <h3>{meal.title}</h3>
+                <p>{meal.text}</p>
+                {meal.link && (
+                  <Link className="dcv-link" href={restaurantHref(meal.link)} style={{ display: "inline-block", margin: "14px 12px 0" }}>
+                    {page.noamLink} →
+                  </Link>
+                )}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Synagogue */}
-      <section className="dcv-lp-band dcv-lp-band--cream">
-        <div className="dcv-lp-inner dcv-lp-row">
-          <div className="dcv-lp-photo">
-            <Image src={page.synagogue.image} alt={page.synagogue.title} fill sizes="(max-width: 1000px) 100vw, 50vw" />
-          </div>
-          <div>
-            <p className="dcv-lp-eyebrow">{page.synagogue.eyebrow}</p>
-            <h2 className="dcv-lp-title" style={{ marginBottom: 22 }}>
-              {page.synagogue.title}
-            </h2>
-            <p className="dcv-lp-body">{page.synagogue.text}</p>
-            <p className="dcv-lp-body">{page.synagogue.text2}</p>
-          </div>
-        </div>
-      </section>
+      {/* This week's Shabbos times, live from Hebcal, on the left and the On Site Shul box on the right (client 2026-12-07) */}
+      <CasaNizucShabbatTimes
+        aside={
+          <CasaNizucPhotoCard
+            image={CASA_NIZUC_RESORT_PAGE.shul.image}
+            title={CASA_NIZUC_RESORT_PAGE.shul.title}
+            text={CASA_NIZUC_RESORT_PAGE.shul.text}
+          />
+        }
+      />
+
+      {/* "Shabbat-Ready by Design" (page.ready, CasaNizucTiles) was removed at the client's request (2026-12-07); its text stays in the data file. */}
+
+      {/* "Our On-Site Synagogue" (page.synagogue) was removed at the client's request (2026-12-07): the On Site Shul box beside the times replaces it. Its text stays in the data file. */}
 
       {/* Pricing */}
       <section id="pricing" className="dcv-lp-band dcv-lp-band--white">

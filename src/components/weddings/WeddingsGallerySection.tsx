@@ -26,6 +26,7 @@ export function WeddingsGallerySection() {
   return (
     <section id="gallery" className="dcv-wrap dcv-anchor">
       <SectionTitle
+        className="dcv-section-title--center"
         title="Celebration Gallery"
         description="Glimpses of weddings, celebrations, backdrops, and resort sanctuaries at Casa Nizuc Cancún."
       />

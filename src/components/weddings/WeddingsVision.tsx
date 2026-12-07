@@ -4,6 +4,8 @@ import Image from "next/image";
 import { AllImages } from "../../../public/images/AllImages";
 import { WEDDINGS_PAGE_DATA } from "@/data/pages/weddings.data";
 
+const SHOW_ARRIVAL_CARD = false;
+
 export function WeddingsVision() {
   const { vision } = WEDDINGS_PAGE_DATA;
 
@@ -26,7 +28,9 @@ export function WeddingsVision() {
         </p>
       </div>
 
-      {/* Arrival Experience Card */}
+      {/* Client 2026-12-07: the "Welcome Home to Casa Nizuc" arrival card is off. Set SHOW_ARRIVAL_CARD to true to bring it back. */}
+      {SHOW_ARRIVAL_CARD && (
+        <>
       <div className="dcv-wedding-quote-card mb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
@@ -61,6 +65,9 @@ export function WeddingsVision() {
           </div>
         </div>
       </div>
+
+        </>
+      )}
 
       {/* Five Golden Feature Pillars */}
       <div className="dcv-wedding-badge-grid">

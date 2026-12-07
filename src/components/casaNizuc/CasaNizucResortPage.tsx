@@ -84,6 +84,19 @@ export function CasaNizucResortPage() {
         </div>
       </section>
 
+      {/* Our On Site Shul (client 2026-12-07), between Family & Entertainment and La Aldea */}
+      <section className="dcv-lp-band dcv-lp-band--cream">
+        {/* Heading on top and one big box under it, like Family & Entertainment (client 2026-12-07) */}
+        <div className="dcv-lp-inner">
+          <div className="dcv-lp-center" style={{ marginBottom: 44 }}>
+            <h2 className="dcv-lp-title">{page.shul.title}</h2>
+          </div>
+          <div className="dcv-lp-singlebox">
+            <CasaNizucPhotoCard image={page.shul.image} title="" alt={page.shul.title} text={page.shul.text} />
+          </div>
+        </div>
+      </section>
+
       {/* La Aldea Village */}
       <section id="la-aldea" className="dcv-lp-photoband">
         <Image src={page.laAldea.image} alt="" fill sizes="100vw" />
@@ -93,6 +106,7 @@ export function CasaNizucResortPage() {
           </p>
           <h2>{page.laAldea.title}</h2>
           <p>{page.laAldea.text}</p>
+          <p style={{ color: "#e4bd60", fontWeight: 500, marginBottom: 0 }}>{page.laAldea.award}</p>
         </div>
       </section>
 

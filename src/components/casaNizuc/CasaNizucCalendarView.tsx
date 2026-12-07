@@ -7,7 +7,7 @@ import { DetailHero, PhotoGallery, SubNav, Wrap } from "@/components/shared/desi
 import type { DesignImage } from "@/components/shared/design";
 import { AllImages } from "../../../public/images/AllImages";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
-import { CASA_NIZUC_HREF } from "@/lib/routes";
+import { CASA_NIZUC_HREF, PASSOVER_OFFERING_ID, offeringHref } from "@/lib/routes";
 import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
 const SUB_NAV = CASA_NIZUC_SUB_NAV;
@@ -20,10 +20,12 @@ interface HolidayItem {
   date: string;
   category: "jewish" | "american" | "break";
   image: DesignImage;
+  /** Where the card opens when it has a page of its own (client 2026-12-07: Passover opens the Passover page). */
+  href?: string;
 }
 
 const HOLIDAYS: HolidayItem[] = [
-  { id: "passover", name: "Passover", date: "April 2027", category: "jewish", image: AllImages.holidayPassover },
+  { id: "passover", name: "Passover", date: "April 2027", category: "jewish", image: AllImages.casaNizucHolidayPassover, href: offeringHref(PASSOVER_OFFERING_ID) },
   { id: "sukkot", name: "Sukkot", date: "October 2027", category: "jewish", image: AllImages.holidaySukkot },
   { id: "winter-break", name: "Winter Break", date: "Winter 2026–27", category: "break", image: AllImages.holidayWinterBreak },
   { id: "summer-vacation", name: "Summer Vacation", date: "Summer 2027", category: "break", image: AllImages.holidaySummerVacation },
@@ -59,6 +61,11 @@ const CALENDAR_GALLERY_IMAGES: DesignImage[] = [
   AllImages.casaNizucGkdeDining,
 ];
 
+/** Client 2026-12-07: the back link, the "Explore the Holidays" heading and the filters are off; the holiday cards stay. */
+const SHOW_HOLIDAY_FILTERS = false;
+/** Client 2026-12-07: the "Calendar of Events" text and the "Every program includes" card are off. */
+const SHOW_CALENDAR_TEXT = false;
+
 export function CasaNizucCalendarView() {
   const [activeFilter, setActiveFilter] = useState<HolidayCategory>("all");
   const { seasons } = CASA_NIZUC_PAGE;
@@ -75,63 +82,92 @@ export function CasaNizucCalendarView() {
         title="Calendar of Events"
         subtitle={seasons.heading}
         logo={{ image: AllImages.casaNizucLogoWhite, alt: "Casa Nizuc Resort & Spa", position: "left" }}
+        className="dcv-hero--logo-hang"
       />
       <SubNav items={SUB_NAV} label="Casa Nizuc sections" />
 
       <Wrap>
-        <p style={{ margin: "0 0 24px" }}>
-          <Link className="dcv-link" href={`${CASA_NIZUC_HREF}#calendar`}>
-            ← Back to Calendar of Events
-          </Link>
-        </p>
+        {/* Client 2026-12-07: the "Back to Calendar of Events" link, the "Explore the Holidays 2026–2027" heading and the All / Jewish /
+            American / School Breaks filters came off. The holiday cards stay (all of them). Set SHOW_HOLIDAY_FILTERS to true to bring the
+            link, heading and filters back. */}
+        {SHOW_HOLIDAY_FILTERS && (
+          <p style={{ margin: "0 0 24px" }}>
+            <Link className="dcv-link" href={`${CASA_NIZUC_HREF}#calendar`}>
+              ← Back to Calendar of Events
+            </Link>
+          </p>
+        )}
 
-        {/* Explore the Holidays Section */}
         <section className="dcv-holidays-section">
-          <div className="dcv-holidays-header">
-            <h2 className="dcv-holidays-title">Explore the Holidays</h2>
-            <span className="dcv-holidays-year">2026–2027</span>
-          </div>
+          {/* New heading before the boxes (client 2026-12-07) */}
+          {!SHOW_HOLIDAY_FILTERS && (
+            <div className="dcv-holidays-header" style={{ justifyContent: "center", marginBottom: 60 }}>
+              <h2 className="dcv-holidays-title" style={{ fontSize: "clamp(32px, 4vw, 48px)", fontWeight: 400 }}>Explore Holidays &amp; School Break</h2>
+            </div>
+          )}
+          {SHOW_HOLIDAY_FILTERS && (
+            <>
+              <div className="dcv-holidays-header">
+                <h2 className="dcv-holidays-title">Explore the Holidays</h2>
+                <span className="dcv-holidays-year">2026–2027</span>
+              </div>
 
-          <div className="dcv-holidays-filter-bar" role="tablist" aria-label="Holiday categories">
-            {FILTER_TABS.map((tab) => {
-              const isActive = activeFilter === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`dcv-holidays-pill ${isActive ? "dcv-holidays-pill--active" : ""}`}
-                  onClick={() => setActiveFilter(tab.key)}
-                >
-                  {tab.label}
-                </button>
+              <div className="dcv-holidays-filter-bar" role="tablist" aria-label="Holiday categories">
+                {FILTER_TABS.map((tab) => {
+                  const isActive = activeFilter === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`dcv-holidays-pill ${isActive ? "dcv-holidays-pill--active" : ""}`}
+                      onClick={() => setActiveFilter(tab.key)}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
+          <div className="dcv-holidays-grid">
+            {filteredHolidays.map((holiday) => {
+              const content = (
+                <>
+                  <div className="dcv-holiday-img-wrap">
+                    <Image
+                      src={holiday.image}
+                      alt={`${holiday.name} at Casa Nizuc`}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 280px"
+                      className="dcv-holiday-img"
+                    />
+                  </div>
+                  <div className="dcv-holiday-info">
+                    <h3 className="dcv-holiday-name">{holiday.name}</h3>
+                    <span className="dcv-holiday-date">{holiday.date}</span>
+                  </div>
+                </>
+              );
+              return holiday.href ? (
+                <Link key={holiday.id} href={holiday.href} className="dcv-holiday-card dcv-holiday-card--link">
+                  {content}
+                </Link>
+              ) : (
+                <div key={holiday.id} className="dcv-holiday-card">
+                  {content}
+                </div>
               );
             })}
           </div>
-
-          <div className="dcv-holidays-grid">
-            {filteredHolidays.map((holiday) => (
-              <div key={holiday.id} className="dcv-holiday-card">
-                <div className="dcv-holiday-img-wrap">
-                  <Image
-                    src={holiday.image}
-                    alt={`${holiday.name} at Casa Nizuc`}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 280px"
-                    className="dcv-holiday-img"
-                  />
-                </div>
-                <div className="dcv-holiday-info">
-                  <h3 className="dcv-holiday-name">{holiday.name}</h3>
-                  <span className="dcv-holiday-date">{holiday.date}</span>
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
 
-        {/* Calendar of Events and Every Program Includes matching user's image exactly */}
+        {/* Client 2026-12-07: the "Calendar of Events" text, the season calendar lines and the "Every program includes" card are off.
+            Set SHOW_CALENDAR_TEXT to true to bring them back. */}
+        {SHOW_CALENDAR_TEXT && (
+          <>
         <section className="dcv-calendar-content-stack" style={{ margin: "40px 0 0" }}>
           <div style={{ maxWidth: 840 }}>
             <h2 style={{ fontSize: 24, fontWeight: 700, color: "#1f383e", margin: "0 0 14px", fontFamily: "var(--dcv-serif)" }}>
@@ -170,6 +206,9 @@ export function CasaNizucCalendarView() {
             </div>
           </div>
         </section>
+
+          </>
+        )}
 
         {/* Gallery Section at the bottom of Every program includes */}
         <section className="dcv-calendar-gallery-section" style={{ marginTop: 48, paddingTop: 10 }}>

@@ -8,7 +8,7 @@ import { AllImages } from "../../../public/images/AllImages";
  * false: each of those pages shows the Coming Soon page, as it did before (and stays out of search results).
  * true: the real pages come back, nothing else has to change. Passover → Diamond Blue → Casa Nizuc is a separate page and is not affected.
  */
-export const CASA_NIZUC_YEAR_ROUND_LIVE = false;
+export const CASA_NIZUC_YEAR_ROUND_LIVE = true;
 
 const page = getComingSoonPage("casa-nizuc");
 

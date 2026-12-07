@@ -147,7 +147,7 @@ const CASA_NIZUC_RAW: ResortData = {
       {
         id: "deluxe-1-king-partial-ocean-view",
         title: "Luxury Room",
-        subtitle: "1 King · Partial Ocean View · Balcony",
+        subtitle: "One King · Partial Ocean View · Balcony",
         image: AllImages.casaNizucRoomKingBalcony,
         description: "1 King, partial ocean view, balcony. 1 King bed, Mini-fridge, 37m²/398ft², Living area, Wireless Internet access (charges apply), Coffee and tea service.",
         stats: [
@@ -232,7 +232,7 @@ const CASA_NIZUC_RAW: ResortData = {
       {
         id: "deluxe-2-double-partial-ocean-view",
         title: "Luxury Room",
-        subtitle: "2 Double · Partial Ocean View · Balcony",
+        subtitle: "Two Double · Partial Ocean View · Balcony",
         image: AllImages.casaNizucRoomTwoDoubles,
         description: "2 Double Rooms, Partial Ocean View, Balcony. 2 Double Rooms, Mini Fridge, 37m²/398ft², Living Area, Complimentary Wireless Internet Access, Coffee and Tea Service.",
         stats: [
@@ -318,7 +318,7 @@ const CASA_NIZUC_RAW: ResortData = {
       {
         id: "deluxe-1-king-ocean-view",
         title: "Luxury Room",
-        subtitle: "1 King · Ocean View · Balcony",
+        subtitle: "One King · Ocean View · Balcony",
         image: AllImages.casaNizucRoomKingBath,
         description: "1 King, ocean view, balcony. 1 King bed, Mini-fridge, 37m²/398ft², Living area, Wireless Internet access (charges apply), Coffee and tea service.",
         stats: [
@@ -405,7 +405,7 @@ const CASA_NIZUC_RAW: ResortData = {
       {
         id: "deluxe-2-double-ocean-view",
         title: "Luxury Room",
-        subtitle: "2 Double · Ocean View · Balcony",
+        subtitle: "Two Double · Ocean View · Balcony",
         image: AllImages.casaNizucRoomTwoDoubles,
         description: "2 Double Rooms, Sea View, Balcony. 2 Double Rooms, Mini Fridge, 37m²/398ft², Living Area, Wireless Internet Access (charges apply), Coffee and Tea Service.",
         stats: [
@@ -491,8 +491,8 @@ const CASA_NIZUC_RAW: ResortData = {
       },
       {
         id: "1-bedroom-junior-suite",
-        title: "1 Bedroom Junior Suite",
-        subtitle: "1 King · Sofa Bed · Partial Ocean View · Balcony",
+        title: "One Bedroom Junior Suite",
+        subtitle: "One King · Sofa Bed · Partial Ocean View · Balcony",
         image: AllImages.casaNizucRoomSuiteLiving,
         description: "1 King bed, sofa bed, partial ocean view, balcony. 1 King bed, sofa bed, mini-fridge, 57m²/613ft², separate living room, wireless internet access (charges apply), coffee and tea service.",
         stats: [
@@ -581,8 +581,8 @@ const CASA_NIZUC_RAW: ResortData = {
       },
       {
         id: "master-1-bedroom-suite-ocean-view",
-        title: "Master 1 Bedroom Suite",
-        subtitle: "1 King · Sofa Bed · Ocean View · Corner Room",
+        title: "Master One Bedroom Suite",
+        subtitle: "One King · Sofa Bed · Ocean View · Corner Room",
         image: AllImages.casaNizucRoomSuiteLiving,
         description: "1 bedroom suite, 1 King bed, sofa bed, ocean view, corner room. 1 King bed, sofa bed, mini-fridge, 72m²/775ft², separate living room, complimentary wireless internet access, coffee and tea service.",
         stats: [
@@ -669,8 +669,8 @@ const CASA_NIZUC_RAW: ResortData = {
       },
       {
         id: "master-1-bedroom-suite-oceanfront",
-        title: "Master 1 Bedroom Suite",
-        subtitle: "1 King · Sofa Bed · Oceanfront · Corner Room · Balcony",
+        title: "Master One Bedroom Suite",
+        subtitle: "One King · Sofa Bed · Oceanfront · Corner Room · Balcony",
         image: AllImages.casaNizucRoomSuiteLiving,
         description: "1 bedroom suite, 1 king bed, sofa bed, oceanfront, corner room. 1 King, sofa bed, Mini fridge, 73m²/785ft², Separate living room, Complimentary wireless internet access, Coffee and tea service.",
         stats: [
@@ -759,8 +759,8 @@ const CASA_NIZUC_RAW: ResortData = {
       },
       {
         id: "nizuc-2-bedroom-signature-suite",
-        title: "Nizuc 2 Bedroom Signature Suite",
-        subtitle: "Bedroom 1: 1 King · Bedroom 2: 2 Double · Sofa Bed · Ocean View",
+        title: "Nizuc Two Bedroom Signature Suite",
+        subtitle: "Bedroom One: One King · Bedroom Two: Two Double · Sofa Bed · Ocean View",
         image: AllImages.casaNizucRoomSuiteLiving,
         description: "Signature Suite with 2 bedrooms, ocean view, balcony. Bedroom 1: 1 King, Bedroom 2: 2 Double, sofa bed, Bathrooms: 2, Mini-fridge, 93m²/1001ft², Separate living room, Complimentary wireless internet access, Coffee and tea service.",
         stats: [
@@ -1089,8 +1089,8 @@ const DELUXE_TITLE = "Deluxe Room";
 const DELUXE_NOTE = "Ocean View or Partial Ocean View";
 
 const DELUXE_ROOMS: Record<string, { title: string; titleNote: string; subtitle: string }> = {
-  "deluxe-1-king-partial-ocean-view": { title: DELUXE_TITLE, titleNote: DELUXE_NOTE, subtitle: "1 King · Balcony" },
-  "deluxe-2-double-partial-ocean-view": { title: DELUXE_TITLE, titleNote: DELUXE_NOTE, subtitle: "2 Double · Balcony" },
+  "deluxe-1-king-partial-ocean-view": { title: DELUXE_TITLE, titleNote: DELUXE_NOTE, subtitle: "One King · Balcony" },
+  "deluxe-2-double-partial-ocean-view": { title: DELUXE_TITLE, titleNote: DELUXE_NOTE, subtitle: "Two Double · Balcony" },
 };
 
 const HIDDEN_ROOMS = new Set(["deluxe-1-king-ocean-view", "deluxe-2-double-ocean-view"]);

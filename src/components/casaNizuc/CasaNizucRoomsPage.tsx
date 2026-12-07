@@ -4,6 +4,7 @@ import type { ResortDetailItem } from "@/components/resorts/resorts.types";
 import { CASA_NIZUC_DATA } from "@/data/resorts/casa-nizuc.data";
 import { BLUE_DATA } from "@/data/programs/blue.data";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
+import { CASA_NIZUC_ROOMS_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { BOOK_STAY_HREF, CASA_NIZUC_ROOMS_HREF, CASA_NIZUC_SUB_NAV, casaNizucRoomHref } from "./casaNizucNav";
 
 /**
@@ -32,8 +33,12 @@ export function CasaNizucRoomsPage() {
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
 
       <Wrap id="rooms" className="dcv-wrap--stack">
-        {/* No description beside the heading (client 2026-11-25). */}
-        <SectionTitle title={ROOMS.title} />
+        {/* Centered and set lower, with the client's paragraph under the heading (client 2026-12-07). */}
+        <SectionTitle
+          title={ROOMS.title}
+          description={CASA_NIZUC_ROOMS_PAGE.intro}
+          className="dcv-section-title--center dcv-section-title--lower"
+        />
         <div className="dcv-roomlist dcv-roomlist--two">
           {ROOMS.items.map((room) => (
             <RoomCard

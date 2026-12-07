@@ -16,6 +16,9 @@ export const CONTACT_DETAILS = {
   instagram: [{ label: "diamondclubpassover", href: "https://www.instagram.com/diamondclubpassover" }],
 };
 
+/** The year-round Casa Nizuc account (client 2026-12-07), shown in the footer on the Casa Nizuc pages and on Weddings & Events. */
+export const CASA_NIZUC_INSTAGRAM = [{ label: "casanizuckosher", href: "https://www.instagram.com/casanizuckosher" }];
+
 /**
  * The Passover programs Diamond Club Reserve and Diamond Blue (their Inquire pages): the same phone numbers, address and Instagram as the
  * main Contact Us page, but their own email and website (client 2026-10-22, from the Passover brochure: "Web: www.dcpassovervacations.com,

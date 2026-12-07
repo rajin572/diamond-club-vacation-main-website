@@ -17,30 +17,43 @@ export const CASA_NIZUC_LANDING = {
   },
   rooms: { title: "Rooms & Suites", image: AllImages.casaNizucRoomKingBalcony },
   dining: { title: "Kosher Dining", image: AllImages.casaNizucGkdeDining },
-  shabbat: { title: "Shabbat", image: AllImages.casaNizucAshanRender },
+  shabbat: { title: "Shabbat", image: AllImages.casaNizucShabbat },
   beachClub: { title: "Beach Club", note: "Coming March 2027", image: AllImages.casaNizucBeachClubMap },
   laAldea: { title: "La Aldea", note: "Coming April 2027", image: AllImages.casaNizucGallery00 },
   events: { title: "Events", image: AllImages.casaNizucEventsChandeliers },
 };
 
 /** 02 Shabbat Experience */
+/** Rooms & Suites page (/casa-nizuc/rooms): the paragraph under the heading (client 2026-12-07). */
+export const CASA_NIZUC_ROOMS_PAGE = {
+  intro:
+    "The resort features 235 beautifully designed rooms and suites, each with a great view. Connecting rooms and family suites are available for families who’d like extra space to spread out.",
+};
+
 export const CASA_NIZUC_SHABBAT_PAGE = {
   eyebrow: "Every Shabbat · Year-round",
   title: "The Shabbat Experience",
   lead: "Meaningful traditions, exceptional kosher cuisine and the warmth of Shabbat in the Mexican Caribbean.",
   cta: "Book Your Shabbat Experience",
   note: "Advance reservations are required.",
+  // Introduction above the meals (client 2026-12-07), word for word.
+  intro: {
+    title: "A Full Shabbat Experience at Casa Nizuc",
+    text: "From Friday evening candle lighting through Shalosh Seudos on Shabbat afternoon, settle in and enjoy Shabbat with your family. Your experience includes a traditional Friday night dinner, a light Shabbat morning breakfast, a full Shabbat lunch, and a grab-and-go Shalosh Seudos box available for pickup at Noam Coffee Shop. With an on-site synagogue, an eruv, and a kids’ menu, Casa Nizuc makes it easy for the whole family to spend Shabbat at the resort.",
+    closing: ["Glatt Kosher • Chalav Yisroel", "Under the strict kosher supervision of the Orthodox Union (OU)"],
+  },
   mealsTitle: "Your Shabbat Dining Experience",
   meals: [
-    { when: "Friday evening", title: "Friday Night Dinner", text: "A beautifully prepared Shabbat dinner in a warm and welcoming setting.", image: AllImages.casaNizucDiningAshan },
+    { when: "Friday evening", title: "Friday Night Dinner", text: "A beautifully prepared Shabbat dinner in a warm and welcoming setting.", image: AllImages.casaNizucShabbat },
     { when: "Shabbat morning", title: "Shabbat Breakfast", text: "A selection of cold breakfast offerings to begin your Shabbat morning.", image: AllImages.casaNizucMayimBuffet },
-    { when: "Shabbat morning", title: "Kiddush", text: "Gather together following Shabbat morning services.", image: AllImages.casaNizucGkdeDining },
+    // Kiddush card removed at the client's request (2026-12-07): { when: "Shabbat morning", title: "Kiddush", text: "Gather together following Shabbat morning services.", image: AllImages.casaNizucGkdeDining },
     { when: "Shabbat morning", title: "Shabbat Lunch", text: "Enjoy a complete Shabbat lunch with family and friends.", image: AllImages.casaNizucDiningMayim },
     {
       when: "Shabbat afternoon",
       title: "Seudah Shlishit",
       text: "An individually prepared Grab & Go box, available for pickup at Noam Coffee Shop and to be enjoyed at your leisure.",
       image: AllImages.casaNizucDiningNoam,
+      link: "noam",
     },
   ],
   noamLink: "Discover Noam Coffee Shop",
@@ -76,8 +89,8 @@ export const CASA_NIZUC_SHABBAT_PAGE = {
   pricingTitle: "Shabbat Package Pricing",
   prices: [
     { label: "Adults", price: "$250", unit: "Per package" },
-    { label: "Children", price: "$125", unit: "Per package" },
-    { label: "Infants", price: "$35", unit: "Per package" },
+    { label: "Children", price: "$125", unit: "Ages 4 to 12 · Per package" },
+    { label: "Infants", price: "$35", unit: "Ages 1 to 3 · Per package" },
   ],
   pricingCta: "Reserve Your Shabbat Experience",
   pricingNotes: [
@@ -149,8 +162,8 @@ export const CASA_NIZUC_GKDE_PAGE = {
   pricingTitle: "Daily Package Pricing",
   prices: [
     { label: "Adults", price: "$200", unit: "Ages 13+ · Per day" },
-    { label: "Children", price: "$100", unit: "Ages 3 to 12 · Per day" },
-    { label: "Infants", price: "$35", unit: "Ages 0 to 2 · Per day" },
+    { label: "Children", price: "$100", unit: "Ages 4 to 12 · Per day" },
+    { label: "Infants", price: "$35", unit: "Ages 1 to 3 · Per day" },
   ],
   pricingCta: "Reserve Your GKDE Package",
   pricingNote: "Hotel accommodations are reserved separately through Marriott.",
@@ -166,6 +179,8 @@ export const CASA_NIZUC_GKDE_PAGE = {
     { q: "Does GKDE include Shabbat?", a: "Yes. The complete Shabbat package is included when your GKDE reservation covers Shabbat." },
     { q: "Do I need a separate Shabbat reservation?", a: "No, not when your GKDE reservation covers Shabbat." },
     { q: "Can I book Shabbat without GKDE?", a: "Yes, through the standalone Shabbat package. Hotel accommodations and Motzei Shabbat dining are not included in it." },
+    { q: "Which dining options are included in GKDE?", a: "GKDE includes dining at Mayim, Ashan, and Zait, plus the poolside lunch menu." },
+    { q: "How far in advance should I book GKDE?", a: "Please book at least 72 hours before the start of your dining experience. Reservations made less than 72 hours in advance incur a 15% late-booking fee." },
   ],
 };
 
@@ -174,6 +189,11 @@ export const CASA_NIZUC_EXPERIENCES_PAGE = {
   eyebrow: "Beyond your stay",
   title: "Experiences & Packages",
   lead: "Discover unforgettable moments in the Mexican Caribbean.",
+  // Introduction above the first experience (client 2026-12-07), word for word.
+  intro: {
+    title: "Experiences & Packages",
+    text: "Plan your stay around what you enjoy most. Book a full Shabbat experience or explore our Gourmet Kosher Dining Experience. Spend the day at the Beach Club, head to Ofek Rooftop for sushi and tapas, or see what’s on the calendar during your stay",
+  },
   items: [
     {
       id: "gkde",
@@ -205,7 +225,7 @@ export const CASA_NIZUC_EXPERIENCES_PAGE = {
       title: "Calendar of Events",
       text: "Discover upcoming holiday programs, seasonal celebrations, entertainment and special events at Casa Nizuc.",
       cta: "View Calendar of Events",
-      image: AllImages.casaNizucDiningGrandBallroom,
+      image: AllImages.casaNizucCalendarBallroom,
     },
   ],
 };
@@ -230,26 +250,32 @@ export const CASA_NIZUC_RESORT_PAGE = {
   sportsTitle: "Sports & Fitness",
   // The photos are the mockup's own (cropped from the client's design), as the client asked.
   sports: [
-    { title: "Fitness Center", text: "Keep up with your workout routine with cardio and strength-training equipment.", image: AllImages.casaNizucSportsFitness },
+    { title: "Fitness Center", text: "Keep up with your workout routine with cardio and strength-training equipment.", image: AllImages.casaNizucFitnessCenter },
     // Two boxes only (client 2026-11-30): the Sky Court is the tennis, pickleball and basketball courts in one. Their photos stay registered in AllImages.
-    { title: "Sky Court", text: "Play a match on the tennis court, pick up a game of pickleball, or shoot hoops on the basketball court.", image: AllImages.casaNizucSportsTennis },
+    { title: "Sky Court", text: "Play a match on the tennis court, pick up a game of pickleball, or shoot hoops on the basketball court.", image: AllImages.casaNizucSkyCourt },
   ],
   familyTitle: "Family & Entertainment",
   family: [
-    { title: "Dribblers Kids’ Club", text: "A bright, playful space where younger kids can explore, play pretend, and get creative.", image: AllImages.casaNizucGallery33 },
-    { title: "The Cave Zone", text: "A game lounge for older kids and teens to play video games, challenge friends, or kick back in a beanbag and hang out.", image: AllImages.casaNizucGallery32 },
+    { title: "Dribblers Kids’ Club", text: "A bright, playful space for toddlers to explore, play pretend, and get creative. Activities are offered daily, and babysitting is available.", image: AllImages.casaNizucGallery33 },
+    { title: "Game Room", text: "A game lounge for older kids and teens to play video games, challenge friends, or kick back in a beanbag and hang out.", image: AllImages.casaNizucGallery32 },
   ],
+  shul: {
+    title: "Our On Site Shul",
+    text: "A dedicated Shul equipped with sefarim, providing a welcoming space for daily and Shabbat services",
+    image: AllImages.casaNizucShul,
+  },
   laAldea: {
     eyebrow: "Coming April 2027",
     title: "La Aldea Village",
-    text: "An exciting lifestyle destination just across the street from Casa Nizuc, bringing together dining, shopping, entertainment and vibrant social spaces.",
+    text: "An award winning lifestyle destination within the Aldea Nizuc complex bringing together dining shopping entertainment and lively gathering spaces",
+    award: "Winner in three categories at the 2026–2027 Americas Property Awards",
     cta: "Discover La Aldea",
-    image: AllImages.casaNizucGallery00,
+    image: AllImages.casaNizucLaAldea,
   },
   soonEyebrow: "Looking ahead",
   soonTitle: "Coming Soon",
   soon: [
-    { title: "Full-Service Spa", text: "A dedicated sanctuary for relaxation and personal wellness.", image: AllImages.casaNizucSpaWellnessCenter },
+    { title: "Full-Service Spa", text: "A dedicated sanctuary for relaxation and personal wellness.", image: AllImages.casaNizucSpa },
     { title: "Mikvah", text: "A thoughtfully designed dedicated Mikvah facility." },
   ],
 };

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { CONTACT_DETAILS, GUETTAWAY_CONTACT_DETAILS, InstagramIcon, WhatsAppIcon } from "@/components/contact/ContactDetails";
+import { CASA_NIZUC_INSTAGRAM, CONTACT_DETAILS, GUETTAWAY_CONTACT_DETAILS, InstagramIcon, WhatsAppIcon } from "@/components/contact/ContactDetails";
 import { cn } from "@/lib/utils";
 import { isGuettawayPage } from "./guettaway-page";
 
@@ -54,12 +54,14 @@ export function FooterSocial() {
   const pathname = usePathname();
   const search = useSyncExternalStore(subscribeToLocation, () => window.location.search, () => "");
   const onGuettawayPage = isGuettawayPage(pathname, search);
+  // The year-round Casa Nizuc pages and Weddings & Events show the Casa Nizuc Instagram account (client 2026-12-07).
+  const onCasaNizucPage = pathname === "/casa-nizuc" || pathname?.startsWith("/casa-nizuc/") || pathname === "/weddings-events";
 
   return (
     <>
       {!onGuettawayPage && (
         <div className="dcv-footer-social-col" data-hide-on="guettaway">
-          <SocialIcons whatsapp={CONTACT_DETAILS.whatsapp} instagram={CONTACT_DETAILS.instagram} />
+          <SocialIcons whatsapp={CONTACT_DETAILS.whatsapp} instagram={onCasaNizucPage ? CASA_NIZUC_INSTAGRAM : CONTACT_DETAILS.instagram} />
         </div>
       )}
       <div className={cn("dcv-footer-social-col", !onGuettawayPage && "dcv-only-guettaway dcv-only-guettaway--block")}>

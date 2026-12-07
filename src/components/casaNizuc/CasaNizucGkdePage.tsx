@@ -6,8 +6,10 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { AllImages } from "../../../public/images/AllImages";
 import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucKashrutBand } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
-import { getDiningVenueByName, restaurantHref } from "./casaNizucDining";
-import { BOOK_STAY_HREF, CASA_NIZUC_SUB_NAV, GKDE_INQUIRE_HREF } from "./casaNizucNav";
+import { CASA_NIZUC_SUB_NAV, GKDE_INQUIRE_HREF } from "./casaNizucNav";
+
+/** Set to true to make the hero "Book Your Dining Package" button open the inquiry form again. */
+const GKDE_HERO_BUTTON_LIVE = false;
 
 /**
  * GKDE page, as in the client's mockup (2026-11-29): the package, what is included, the culinary collection, the daily prices, how to
@@ -20,19 +22,21 @@ export function CasaNizucGkdePage() {
   return (
     <>
       <CasaNizucHero
-        image={AllImages.casaNizucTowerNight}
+        image={AllImages.casaNizucGkdeHero}
         kicker={page.eyebrow}
         title={page.title}
         subtitle={page.lead}
         actions={
-          <Link className="dcv-btn" href={GKDE_INQUIRE_HREF}>
-            {page.cta}
-          </Link>
-        }
-        note={
-          <>
-            From <b>$200</b> per adult, per day
-          </>
+          // Client 2026-12-07: this hero button does nothing for now and the "From $200 per adult, per day" line under it is gone.
+          GKDE_HERO_BUTTON_LIVE ? (
+            <Link className="dcv-btn" href={GKDE_INQUIRE_HREF}>
+              {page.cta}
+            </Link>
+          ) : (
+            <button type="button" className="dcv-btn">
+              {page.cta}
+            </button>
+          )
         }
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
@@ -41,7 +45,7 @@ export function CasaNizucGkdePage() {
       {/* What's included */}
       <section className="dcv-lp-band">
         <div className="dcv-lp-inner dcv-lp-center">
-          <p className="dcv-lp-eyebrow">{page.includedEyebrow}</p>
+          {/* The small "WHAT'S INCLUDED" label above the heading was removed (client 2026-12-07); page.includedEyebrow stays in the data. */}
           <h2 className="dcv-lp-title" style={{ marginBottom: 44 }}>
             {page.includedTitle}
           </h2>
@@ -64,42 +68,12 @@ export function CasaNizucGkdePage() {
         </div>
       </section>
 
-      {/* Culinary collection */}
-      <section className="dcv-lp-band dcv-lp-band--white">
-        <div className="dcv-lp-inner dcv-lp-center">
-          <p className="dcv-lp-eyebrow">Your restaurants</p>
-          <h2 className="dcv-lp-title" style={{ marginBottom: 44 }}>
-            {page.collectionTitle}
-          </h2>
-          <div className="dcv-grid3">
-            {page.collection.map((venue) => {
-              const found = getDiningVenueByName(venue.name);
-              return (
-                <article key={venue.name} className="dcv-card">
-                  <Image src={venue.image} alt={venue.name} sizes="(max-width: 900px) 100vw, 33vw" />
-                  <div className="dcv-body">
-                    <h3>{venue.name}</h3>
-                    <p>{venue.kind}</p>
-                    {found && (
-                      <Link className="dcv-link" href={restaurantHref(found.slug)}>
-                        Explore restaurant →
-                      </Link>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <p className="dcv-lp-note" style={{ marginTop: 30 }}>
-            {page.collectionNote}
-          </p>
-        </div>
-      </section>
+      {/* "Discover Our Culinary Collection" (page.collection, the three restaurant cards) was removed at the client's request (2026-12-07); its data stays in the data file. */}
 
       {/* Pricing */}
       <section id="pricing" className="dcv-lp-band dcv-lp-band--cream">
         <div className="dcv-lp-inner dcv-lp-center">
-          <p className="dcv-lp-eyebrow">{page.pricingEyebrow}</p>
+          {/* The small "DAILY PACKAGE" label above the heading was removed (client 2026-12-07); page.pricingEyebrow stays in the data. */}
           <h2 className="dcv-lp-title">{page.pricingTitle}</h2>
           <div className="dcv-lp-prices dcv-lp-prices--3">
             {page.prices.map((rate) => (
@@ -119,33 +93,7 @@ export function CasaNizucGkdePage() {
         </div>
       </section>
 
-      {/* How to book */}
-      <section className="dcv-lp-band dcv-lp-band--white">
-        <div className="dcv-lp-inner dcv-lp-center">
-          <p className="dcv-lp-eyebrow">{page.bookEyebrow}</p>
-          <h2 className="dcv-lp-title" style={{ marginBottom: 40 }}>
-            {page.bookTitle}
-          </h2>
-          <div className="dcv-lp-stepsgrid">
-            {page.steps.map((step, index) => (
-              <div key={step.title} className="dcv-lp-stepcard">
-                <em>{step.n}</em>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-                {index === 0 ? (
-                  <a className="dcv-btn" href={BOOK_STAY_HREF} target="_blank" rel="noopener noreferrer">
-                    {step.cta} ↗
-                  </a>
-                ) : (
-                  <Link className="dcv-btn" href={GKDE_INQUIRE_HREF}>
-                    {step.cta} →
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* "How to Book" (page.steps, the Reserve Your Stay / Reserve Your GKDE cards) was removed at the client's request (2026-12-07); its data stays in the data file. */}
 
       <CasaNizucKashrutBand />
       <CasaNizucFaq items={page.faq} />

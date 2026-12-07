@@ -4,6 +4,7 @@ import Image from "next/image";
 import { SectionTitle } from "@/components/shared/design";
 import { WeddingImages } from "../../../public/images/weddings/weddingImages";
 import { WEDDINGS_PAGE_DATA } from "@/data/pages/weddings.data";
+import { WeddingsInquireButton } from "./WeddingsInquireButton";
 
 export function WeddingsCulinarySection() {
   const { culinary } = WEDDINGS_PAGE_DATA;
@@ -11,6 +12,7 @@ export function WeddingsCulinarySection() {
   return (
     <section id="culinary" className="dcv-wrap dcv-anchor">
       <SectionTitle
+        className="dcv-section-title--center"
         title="Culinary Artistry & Mixology"
         description="Dedicated premium dining venues featuring certified Glatt Kosher (Beit Yosef) specialties and Chalav Yisroel options with a kosher dining program."
       />
@@ -32,15 +34,9 @@ export function WeddingsCulinarySection() {
               {culinary.strictTradition}
             </p>
 
-            {/* Beverage Package Callout */}
-            <div className="p-5 rounded-2xl bg-white/5 border border-[#e5c16d]/30 backdrop-blur-md">
-              <div className="flex items-start gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#e5c16d] mt-2 flex-shrink-0" />
-                <p className="text-xs sm:text-sm text-[#f5e6cc] leading-relaxed">
-                  {culinary.ultimateBeverage}
-                </p>
-              </div>
-            </div>
+            {/* Client 2026-12-07: the "Upgrade your stay with Casa Nizuc's premium beverage experience" box (culinary.ultimateBeverage, still
+                in the data) was replaced by this button, which opens the inquiry window. */}
+            <WeddingsInquireButton />
           </div>
 
           <div className="lg:col-span-5 relative h-72 sm:h-96 rounded-2xl overflow-hidden border border-[#e5c16d]/40 shadow-xl">
@@ -54,6 +50,11 @@ export function WeddingsCulinarySection() {
           </div>
         </div>
       </div>
+
+      {/* Heading before the restaurant cards, with space around it (client 2026-12-07) */}
+      <h3 className="text-center font-serif font-normal text-[#171717] text-4xl sm:text-5xl lg:text-6xl leading-tight mt-24 mb-14">
+        Resort Kosher Dining
+      </h3>
 
       {/* Culinary Venues Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">

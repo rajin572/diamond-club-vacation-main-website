@@ -7,6 +7,7 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucDiningVenues } from "./CasaNizucDiningVenues";
 import { DINING_VENUES } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
+import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
 import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
 /**
@@ -41,7 +42,7 @@ export function CasaNizucDiningPage() {
               {paragraph}
             </p>
           ))}
-          <p className="dcv-lp-accent">{dining.introClosing}</p>
+          <CasaNizucOuSupervision lines={dining.introClosing} />
         </div>
       </section>
 

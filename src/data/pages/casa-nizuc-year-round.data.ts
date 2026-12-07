@@ -99,7 +99,7 @@ export const CASA_NIZUC_PAGE = {
       { title: "Motzei Shabbat", text: "Havdalah, then the restaurants reopen – and Ofek rooftop comes alive for the week's biggest night." },
     ],
     closing: { title: "Spend your next Shabbat with us.", text: "Kosher without compromise. Cancún without limits." },
-    image: AllImages.casaNizucAshanRender,
+    image: AllImages.casaNizucShabbat,
   },
 
   dining: {
@@ -115,7 +115,8 @@ export const CASA_NIZUC_PAGE = {
       "From sophisticated restaurants and breathtaking rooftop settings to relaxed cafés and casual poolside favorites, Casa Nizuc brings together an exciting collection of culinary destinations, each with its own distinctive character, atmosphere, and flavors.",
       "Whether you're planning a memorable evening, enjoying a leisurely breakfast, or looking for a casual bite between activities, there's something to suit every taste and occasion.",
     ],
-    introClosing: "Explore our restaurants, discover their menus, and reserve your table.",
+    // Two lines, in the gold italic under the intro (client 2026-12-07).
+    introClosing: ["Glatt Kosher • Chalav Yisroel", "Under the strict kosher supervision of the Orthodox Union (OU)"],
     directoryTitle: "Explore Our Restaurants",
     directoryTagline: "Distinctive Flavors. Memorable Experiences.",
     text: "Five kosher restaurants and two more dining destinations, from a futuristic steakhouse and a Mediterranean restaurant on the 23rd floor to a rooftop, a coffee shop and casual poolside dining.",
@@ -290,14 +291,22 @@ export const CASA_NIZUC_PAGE = {
       heading: "Ofek. Where the night begins.",
       image: AllImages.casaNizucOfekRooftop,
       lead: "Casa Nizuc's adults-only rooftop sky pool and lounge. Live DJs, weekend events, hookah lounges and the best view in Cancún, all kosher.",
-      text: "When the sun drops over the lagoon, the party moves upstairs. Ofek is our premium rooftop setting: handcrafted cocktails, a kosher bites menu, private lounges and a sky pool above the Caribbean. Weekends bring live DJs and special events; the hookah lounge stays open late. This is the night out your vacation has been missing.",
+      text: "When the sun drops over the lagoon, the party moves upstairs. Ofek is our premium rooftop setting: handcrafted cocktails, a kosher bites menu, private loungers and a sky pool above the Caribbean. Weekends bring live DJs and special events; the hookah lounge stays open late. This is the night out your vacation has been missing.",
       points: [
         "Live DJs & weekend events: every weekend and holiday season",
         "Hookah lounge: premium blends on the rooftop terrace",
         "Mixology bar: handcrafted cocktails, curated kosher wines",
-        "Private lounges & cabanas: your own space for the night",
+        "Private loungers & cabanas: your own space for the night",
         "Motzei Shabbat at Ofek: the week's biggest night on the roof",
       ],
+      // A small picture in the background of a highlight card (client 2026-12-07), same order as `points`.
+      pointImages: [
+        AllImages.casaNizucOfekDj,
+        AllImages.casaNizucOfekHookah,
+        AllImages.casaNizucOfekBar,
+        AllImages.casaNizucExperiencesHero,
+        AllImages.casaNizucOfekMotzeiShabbat,
+      ] as (typeof AllImages.casaNizucExperiencesHero | undefined)[],
     },
   },
 
