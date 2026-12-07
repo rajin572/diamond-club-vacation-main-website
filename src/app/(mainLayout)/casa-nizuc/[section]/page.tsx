@@ -5,6 +5,7 @@ import { CASA_NIZUC_SECTION_SLUGS, isCasaNizucSectionSlug } from "@/components/c
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_ABOUT_PAGE, CASA_NIZUC_EXPERIENCES_PAGE, CASA_NIZUC_RESORT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
+import { CASA_NIZUC_COMING_SOON_METADATA, CASA_NIZUC_YEAR_ROUND_LIVE, CasaNizucComingSoon } from "@/components/casaNizuc/casaNizucLive";
 
 interface PageProps {
   params: Promise<{ section: string }>;
@@ -21,6 +22,7 @@ const TITLES = { overview: "About", about: "About", resort: "The Resort", experi
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { section } = await params;
   if (!isCasaNizucSectionSlug(section)) return { title: "Page Not Found" };
+  if (!CASA_NIZUC_YEAR_ROUND_LIVE) return CASA_NIZUC_COMING_SOON_METADATA;
 
   const { eventsPage, shabbat, dining, gkde, seasons } = CASA_NIZUC_PAGE;
   const description = { overview: CASA_NIZUC_ABOUT_PAGE.intro[0], about: CASA_NIZUC_ABOUT_PAGE.intro[0], resort: CASA_NIZUC_RESORT_PAGE.description, experiences: CASA_NIZUC_EXPERIENCES_PAGE.lead, shabbat: shabbat.lead, dining: dining.lead, gkde: gkde.lead, ofek: gkde.ofek.lead, calendar: seasons.lead, events: eventsPage.intro }[section];
@@ -32,6 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CasaNizucSectionPage({ params }: PageProps) {
   const { section } = await params;
   if (!isCasaNizucSectionSlug(section)) notFound();
+  if (!CASA_NIZUC_YEAR_ROUND_LIVE) return <CasaNizucComingSoon />;
   if (section === "overview") redirect(`${CASA_NIZUC_HREF}/about`);
 
   return <CasaNizucSectionView slug={section} />;
