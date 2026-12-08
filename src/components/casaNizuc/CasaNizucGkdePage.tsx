@@ -6,10 +6,7 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { AllImages } from "../../../public/images/AllImages";
 import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucKashrutBand } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
-import { CASA_NIZUC_SUB_NAV, GKDE_INQUIRE_HREF } from "./casaNizucNav";
-
-/** Set to true to make the hero "Book Your Dining Package" button open the inquiry form again. */
-const GKDE_HERO_BUTTON_LIVE = false;
+import { CASA_NIZUC_SUB_NAV, GKDE_BOOKING_HREF, GKDE_INQUIRE_HREF } from "./casaNizucNav";
 
 /**
  * GKDE page, as in the client's mockup (2026-11-29): the package, what is included, the culinary collection, the daily prices, how to
@@ -27,16 +24,10 @@ export function CasaNizucGkdePage() {
         title={page.title}
         subtitle={page.lead}
         actions={
-          // Client 2026-12-07: this hero button does nothing for now and the "From $200 per adult, per day" line under it is gone.
-          GKDE_HERO_BUTTON_LIVE ? (
-            <Link className="dcv-btn" href={GKDE_INQUIRE_HREF}>
-              {page.cta}
-            </Link>
-          ) : (
-            <button type="button" className="dcv-btn">
-              {page.cta}
-            </button>
-          )
+          // The "From $200 per adult, per day" line under this button was removed (client 2026-12-07).
+          <Link className="dcv-btn" href={GKDE_BOOKING_HREF}>
+            {page.cta}
+          </Link>
         }
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
@@ -84,7 +75,7 @@ export function CasaNizucGkdePage() {
               </div>
             ))}
           </div>
-          <Link className="dcv-btn" href={GKDE_INQUIRE_HREF}>
+          <Link className="dcv-btn" href={GKDE_BOOKING_HREF}>
             {page.pricingCta}
           </Link>
           <p className="dcv-lp-sub" style={{ marginTop: 20 }}>

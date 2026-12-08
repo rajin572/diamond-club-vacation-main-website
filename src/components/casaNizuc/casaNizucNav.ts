@@ -34,6 +34,10 @@ export const CASA_NIZUC_SUB_NAV: DesignLink[] = [
   { label: "Events", href: WEDDINGS_HREF },
 ];
 
-/** The Reserve / Book buttons of the Shabbat and GKDE pages open the Inquire form for the year-round Casa Nizuc. */
+/** The floating booking tabs of the Shabbat and GKDE pages open the Inquire form for the year-round Casa Nizuc. */
 export const SHABBAT_INQUIRE_HREF = "/inquire?destination=casa-nizuc&topic=shabbat";
 export const GKDE_INQUIRE_HREF = "/inquire?destination=casa-nizuc&topic=gkde";
+
+/** The "Book" and "Reserve" buttons of the Shabbat and GKDE pages open the experience booking (client 2026-12-08). */
+export const SHABBAT_BOOKING_HREF = `${CASA_NIZUC_HREF}/book?experience=shabbat`;
+export const GKDE_BOOKING_HREF = `${CASA_NIZUC_HREF}/book?experience=gkde`;

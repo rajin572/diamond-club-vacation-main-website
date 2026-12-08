@@ -10,13 +10,10 @@ import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
 import { CasaNizucShabbatIcon } from "./CasaNizucShabbatIcons";
 import { CasaNizucShabbatTimes } from "./CasaNizucShabbatTimes";
 import { restaurantHref } from "./casaNizucDining";
-import { CASA_NIZUC_SUB_NAV, SHABBAT_INQUIRE_HREF } from "./casaNizucNav";
+import { CASA_NIZUC_SUB_NAV, SHABBAT_BOOKING_HREF, SHABBAT_INQUIRE_HREF } from "./casaNizucNav";
 
 /** The soft opening banner and struck-through prices. The offer is valid through January 25, 2027: set to false after that. */
 const SHOW_SOFT_OPENING_SPECIAL = true;
-
-/** The button under the prices does nothing for now (client 2026-12-08); set to true to open the Shabbat inquiry again. */
-const SHABBAT_PRICING_BUTTON_LIVE = false;
 
 /**
  * Shabbat Experience page, as in the client's mockup (2026-11-29): the meals, the six steps of the weekend as a three-column grid, Shabbat-ready by
@@ -36,7 +33,7 @@ export function CasaNizucShabbatPage() {
         title={page.title}
         subtitle={page.lead}
         actions={
-          <Link className="dcv-btn" href={SHABBAT_INQUIRE_HREF}>
+          <Link className="dcv-btn" href={SHABBAT_BOOKING_HREF}>
             {page.cta}
           </Link>
         }
@@ -146,15 +143,9 @@ export function CasaNizucShabbatPage() {
               </div>
             ))}
           </div>
-          {SHABBAT_PRICING_BUTTON_LIVE ? (
-            <Link className="dcv-btn" href={SHABBAT_INQUIRE_HREF}>
-              {page.pricingCta}
-            </Link>
-          ) : (
-            <button type="button" className="dcv-btn">
-              {page.pricingCta}
-            </button>
-          )}
+          <Link className="dcv-btn" href={SHABBAT_BOOKING_HREF}>
+            {page.pricingCta}
+          </Link>
           {page.pricingNotes.map((note) => (
             <p key={note} className="dcv-lp-sub" style={{ marginTop: 18 }}>
               {note}
