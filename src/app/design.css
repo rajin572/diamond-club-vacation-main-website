@@ -851,11 +851,13 @@ html[data-site="guettaway"] .dcv-logo--guettaway {
   padding-top: 36px;
   padding-bottom: 36px;
 }
+/* Section headings and their intro line are centred on every screen (client 2026-12-08). */
 .dcv-section-title {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
   margin-bottom: 28px;
 }
 .dcv-section-title h2 {
@@ -864,7 +866,7 @@ html[data-site="guettaway"] .dcv-logo--guettaway {
   line-height: 1.1;
 }
 .dcv-section-title p {
-  max-width: 600px;
+  max-width: 720px;
   color: var(--dcv-muted);
   line-height: 1.6;
   margin: 0;
@@ -2104,8 +2106,6 @@ html[data-site="guettaway"] .dcv-only-guettaway--block {
     grid-template-columns: 1fr 1fr;
   }
   .dcv-section-title {
-    flex-direction: column;
-    align-items: flex-start;
     gap: 12px;
   }
   .dcv-grid3 .dcv-card:nth-child(2n) {
@@ -4951,6 +4951,76 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
 .dcv-lp-price s {
   color: #999;
 }
+/* Soft opening offer above the Shabbat prices (client 2026-12-08), in the colours of the price cards */
+.dcv-lp-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1040px;
+  margin: 40px auto 0;
+  padding: 26px 36px;
+  border: 1px solid rgba(205, 172, 104, 0.6);
+  border-radius: 22px;
+  background: #f6edda;
+  text-align: left;
+}
+.dcv-lp-offer .dcv-lp-eyebrow {
+  margin-bottom: 8px;
+}
+.dcv-lp-offer h3 {
+  margin: 0 0 6px;
+  font: 400 clamp(28px, 3.4vw, 40px) / 1.15 var(--dcv-serif);
+  color: #111;
+}
+.dcv-lp-offer p:last-child {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+.dcv-lp-offer-badge {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e5c16d, #b88124);
+  text-align: center;
+  color: #111;
+}
+.dcv-lp-offer-badge b {
+  font: 700 30px/1 var(--dcv-sans);
+}
+.dcv-lp-offer-badge span {
+  margin-top: 4px;
+  font: 700 12px/1 var(--dcv-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.dcv-lp-offer + .dcv-lp-prices {
+  margin-top: 24px;
+}
+.dcv-lp-price .dcv-lp-was {
+  display: block;
+  margin-bottom: 10px;
+  font: 400 34px/1 var(--dcv-serif);
+  color: #777;
+  text-decoration: line-through #c62f2f 3px;
+}
+@media (max-width: 600px) {
+  .dcv-lp-offer {
+    gap: 14px;
+    padding: 22px 20px;
+  }
+  .dcv-lp-offer-badge {
+    width: 80px;
+    height: 80px;
+  }
+  .dcv-lp-offer-badge b {
+    font-size: 22px;
+  }
+}
 .dcv-lp-promo {
   display: flex;
   flex-wrap: wrap;
@@ -5965,6 +6035,17 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   box-shadow: 0 12px 30px rgba(24, 29, 31, 0.07);
   text-align: left;
 }
+/* A meal card with a link opens it from anywhere on the card (client 2026-12-08): the link is stretched over the whole card */
+.dcv-lp-mealcard {
+  position: relative;
+}
+.dcv-lp-mealcard .dcv-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 26px;
+}
 .dcv-lp-mealphoto {
   position: relative;
   height: 260px;
@@ -6232,4 +6313,32 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   .dcv-lp-times-cols {
     gap: 10px;
   }
+}
+
+/*
+ * Layouts with two columns on desktop stack on smaller screens: their headings are centred there too (client 2026-12-08).
+ * Card titles are not touched.
+ */
+@media (max-width: 1000px) {
+  .dcv-lp-row > div:not([class]),
+  .dcv-lp-split > div:first-child {
+    text-align: center;
+  }
+  .dcv-lp-row > div:not([class]) ul,
+  .dcv-lp-split > div:first-child ul {
+    text-align: left;
+  }
+  .dcv-lp-row > div:not([class]) .dcv-lp-cta-buttons,
+  .dcv-lp-split > div:first-child .dcv-lp-cta-buttons {
+    justify-content: center;
+  }
+}
+@media (max-width: 900px) {
+  .dcv-content2 h2,
+  .dcv-overview-main h2 {
+    text-align: center;
+  }
+}
+.dcv-holidays-header .dcv-holidays-title {
+  text-align: center;
 }

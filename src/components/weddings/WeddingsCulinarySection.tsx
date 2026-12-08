@@ -20,7 +20,7 @@ export function WeddingsCulinarySection() {
       {/* Philosophy Banner with Open Flame Kitchen Visual */}
       <div className="rounded-3xl overflow-hidden bg-gradient-to-br from-[#1a1917] via-[#24211d] to-[#121110] text-white p-8 sm:p-12 mb-14 border border-[#caa055]/40 shadow-2xl relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 text-center lg:text-left">
             <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#e5c16d] block mb-3">
               {culinary.kicker}
             </span>

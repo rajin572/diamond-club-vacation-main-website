@@ -77,8 +77,10 @@ export function CasaNizucCalendarView() {
   return (
     <>
       <DetailHero
-        image={AllImages.casaNizucTowerNight}
-        kicker="CASA NIZUC · CALENDAR OF EVENTS"
+        // The same photo as the Casa Nizuc main page banner (client 2026-12-08)
+        image={AllImages.casaNizucHeroWide}
+        imagePosition="center 40%"
+        kicker="CASA NIZUC"
         title="Calendar of Events"
         subtitle={seasons.heading}
         logo={{ image: AllImages.casaNizucLogoWhite, alt: "Casa Nizuc Resort & Spa", position: "left" }}

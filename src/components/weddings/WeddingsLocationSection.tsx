@@ -18,7 +18,7 @@ export function WeddingsLocationSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Location Narrative & Transit Metrics */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#caa055]/30 shadow-sm">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#caa055]/30 shadow-sm text-center lg:text-left">
             <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#caa055] block mb-2">
               Privileged Geography
             </span>

@@ -39,7 +39,7 @@ export const CASA_NIZUC_SHABBAT_PAGE = {
   // Introduction above the meals (client 2026-12-07), word for word.
   intro: {
     title: "A Full Shabbat Experience at Casa Nizuc",
-    text: "From Friday evening candle lighting through Shalosh Seudos on Shabbat afternoon, settle in and enjoy Shabbat with your family. Your experience includes a traditional Friday night dinner, a light Shabbat morning breakfast, a full Shabbat lunch, and a grab-and-go Shalosh Seudos box available for pickup at Noam Coffee Shop. With an on-site synagogue, an eruv, and a kids’ menu, Casa Nizuc makes it easy for the whole family to spend Shabbat at the resort.",
+    text: "From Friday evening candle lighting through Seudah Shlishit on Shabbat afternoon, settle in and enjoy Shabbat with your family. Your experience includes a traditional Friday night dinner, a light Shabbat morning breakfast, a full Shabbat lunch, and a grab-and-go Seudah Shlishit box available for pickup at Noam Coffee Shop. With an on-site synagogue, an eruv, and a kids’ menu, Casa Nizuc makes it easy for the whole family to spend Shabbat at the resort.",
     closing: ["Glatt Kosher • Chalav Yisroel", "Under the strict kosher supervision of the Orthodox Union (OU)"],
   },
   mealsTitle: "Your Shabbat Dining Experience",
@@ -88,10 +88,18 @@ export const CASA_NIZUC_SHABBAT_PAGE = {
   pricingEyebrow: "Shabbat package",
   pricingTitle: "Shabbat Package Pricing",
   prices: [
-    { label: "Adults", price: "$250", unit: "Per package" },
-    { label: "Children", price: "$125", unit: "Ages 4 to 12 · Per package" },
-    { label: "Infants", price: "$35", unit: "Ages 1 to 3 · Per package" },
+    { label: "Adults", price: "$250", was: "$287.50", unit: "Per package" },
+    { label: "Children", price: "$125", was: "$143.75", unit: "Ages 4 to 12 · Per package" },
+    { label: "Infants", price: "$35", was: "$40.25", unit: "Ages 1 to 3 · Per package" },
   ],
+  // Soft opening offer on the Shabbat packages only (client 2026-12-08). The banner and the struck-through `was` prices above show together.
+  softOpening: {
+    eyebrow: "Soft Opening Special",
+    title: "Enjoy 15% off",
+    note: "Valid through January 25, 2027 · Shabbat packages",
+    badge: "15%",
+    badgeLabel: "Off",
+  },
   pricingCta: "Reserve Your Shabbat Experience",
   pricingNotes: [
     "The full Shabbat Experience is included in GKDE when your reservation covers Shabbat.",
