@@ -4,16 +4,13 @@ import { SubNav } from "@/components/shared/design";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_RESORT_PAGE, CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
-import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucPhotoCard } from "./CasaNizucBlocks";
+import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucPhotoCard, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
 import { CasaNizucShabbatIcon } from "./CasaNizucShabbatIcons";
 import { CasaNizucShabbatTimes } from "./CasaNizucShabbatTimes";
 import { restaurantHref } from "./casaNizucDining";
 import { CASA_NIZUC_SUB_NAV, SHABBAT_BOOKING_HREF, SHABBAT_INQUIRE_HREF } from "./casaNizucNav";
-
-/** The soft opening banner and struck-through prices. The offer is valid through January 25, 2027: set to false after that. */
-const SHOW_SOFT_OPENING_SPECIAL = true;
 
 /**
  * Shabbat Experience page, as in the client's mockup (2026-11-29): the meals, the six steps of the weekend as a three-column grid, Shabbat-ready by
@@ -120,19 +117,7 @@ export function CasaNizucShabbatPage() {
         <div className="dcv-lp-inner dcv-lp-center">
           <p className="dcv-lp-eyebrow">{page.pricingEyebrow}</p>
           <h2 className="dcv-lp-title">{page.pricingTitle}</h2>
-          {SHOW_SOFT_OPENING_SPECIAL && (
-            <div className="dcv-lp-offer">
-              <div>
-                <p className="dcv-lp-eyebrow">{page.softOpening.eyebrow}</p>
-                <h3>{page.softOpening.title}</h3>
-                <p>{page.softOpening.note}</p>
-              </div>
-              <div className="dcv-lp-offer-badge" aria-hidden="true">
-                <b>{page.softOpening.badge}</b>
-                <span>{page.softOpening.badgeLabel}</span>
-              </div>
-            </div>
-          )}
+          <CasaNizucSoftOpeningOffer offer={page.softOpening} />
           <div className="dcv-lp-prices dcv-lp-prices--3">
             {page.prices.map((rate) => (
               <div key={rate.label} className="dcv-lp-price">

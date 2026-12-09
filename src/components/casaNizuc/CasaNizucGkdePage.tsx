@@ -4,7 +4,7 @@ import { SubNav } from "@/components/shared/design";
 import { CASA_NIZUC_GKDE_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { AllImages } from "../../../public/images/AllImages";
-import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucKashrutBand } from "./CasaNizucBlocks";
+import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucKashrutBand, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CASA_NIZUC_SUB_NAV, GKDE_BOOKING_HREF, GKDE_INQUIRE_HREF } from "./casaNizucNav";
 
@@ -66,10 +66,12 @@ export function CasaNizucGkdePage() {
         <div className="dcv-lp-inner dcv-lp-center">
           {/* The small "DAILY PACKAGE" label above the heading was removed (client 2026-12-07); page.pricingEyebrow stays in the data. */}
           <h2 className="dcv-lp-title">{page.pricingTitle}</h2>
+          <CasaNizucSoftOpeningOffer offer={page.softOpening} />
           <div className="dcv-lp-prices dcv-lp-prices--3">
             {page.prices.map((rate) => (
               <div key={rate.label} className="dcv-lp-price">
                 <p className="dcv-lp-eyebrow">{rate.label}</p>
+                {SHOW_SOFT_OPENING_SPECIAL && <s className="dcv-lp-was">{rate.was}</s>}
                 <b>{rate.price}</b>
                 <span>{rate.unit}</span>
               </div>

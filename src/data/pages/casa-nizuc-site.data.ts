@@ -169,10 +169,18 @@ export const CASA_NIZUC_GKDE_PAGE = {
   pricingEyebrow: "Daily package",
   pricingTitle: "Daily Package Pricing",
   prices: [
-    { label: "Adults", price: "$200", unit: "Ages 13+ · Per day" },
-    { label: "Children", price: "$100", unit: "Ages 4 to 12 · Per day" },
-    { label: "Infants", price: "$35", unit: "Ages 1 to 3 · Per day" },
+    { label: "Adults", price: "$200", was: "$230", unit: "Ages 13+ · Per day" },
+    { label: "Children", price: "$100", was: "$115", unit: "Ages 4 to 12 · Per day" },
+    { label: "Infants", price: "$35", was: "$40.25", unit: "Ages 1 to 3 · Per day" },
   ],
+  // Same soft opening offer as the Shabbat packages (client 2026-12-09): the current price stays, the `was` prices above are it plus 15%.
+  softOpening: {
+    eyebrow: "Soft Opening Special",
+    title: "Enjoy 15% off",
+    note: "Valid through January 25, 2027 · GKDE packages",
+    badge: "15%",
+    badgeLabel: "Off",
+  },
   pricingCta: "Reserve Your GKDE Package",
   pricingNote: "Hotel accommodations are reserved separately through Marriott.",
   bookEyebrow: "How to book",

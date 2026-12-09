@@ -132,3 +132,24 @@ export function CasaNizucPhotoCard({
     </article>
   );
 }
+
+/** The soft opening banner and struck-through prices of the Shabbat and GKDE pricing. The offer is valid through January 25, 2027: set to false after that. */
+export const SHOW_SOFT_OPENING_SPECIAL = true;
+
+/** The "Enjoy 15% off" banner above the price cards (client 2026-12-08, GKDE 2026-12-09). */
+export function CasaNizucSoftOpeningOffer({ offer }: { offer: { eyebrow: string; title: string; note: string; badge: string; badgeLabel: string } }) {
+  if (!SHOW_SOFT_OPENING_SPECIAL) return null;
+  return (
+    <div className="dcv-lp-offer">
+      <div>
+        <p className="dcv-lp-eyebrow">{offer.eyebrow}</p>
+        <h3>{offer.title}</h3>
+        <p>{offer.note}</p>
+      </div>
+      <div className="dcv-lp-offer-badge" aria-hidden="true">
+        <b>{offer.badge}</b>
+        <span>{offer.badgeLabel}</span>
+      </div>
+    </div>
+  );
+}
