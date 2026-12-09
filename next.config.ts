@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // Lets the dev server accept requests when opened via the machine's LAN IP
   // (e.g. testing on a phone/tablet on the same network) instead of only localhost.
   // "*.localhost" lets the three domains be tried locally: guettaways.localhost, dcpassovervacations.localhost (see src/lib/site-hosts.ts).
-  allowedDevOrigins: ["127.0.0.1", "localhost", "*.localhost", "10.10.28.44"],
+  allowedDevOrigins: ["127.0.0.1", "localhost", "*.localhost", "10.10.13.68"],
   // 90 is used for the banner photos (sharper than the default 75, client 2026-10-20).
   images: { qualities: [75, 90] },
   // The Weddings page lives at /weddings-events; the older addresses lead to it.
