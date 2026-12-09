@@ -1,27 +1,31 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { CasaNizucBookingDashboard, CasaNizucBookingEmails } from "./CasaNizucBookingRecords";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { CasaNizucDatePicker } from "./CasaNizucDatePicker";
+import { CasaNizucWeekendSelect } from "./CasaNizucWeekendSelect";
 import {
   EXPERIENCES,
   FRIDAY_FEE,
   GUEST_TYPES,
   addDays,
   isoDate,
-  loadBookings,
   money,
-  newReference,
   nextFriday,
   niceDate,
   quote,
-  saveBookings,
   type Booking,
   type Experience,
   type Guest,
   type GuestKey,
+  type PricedGuest,
+  type Rates,
   type Selection,
 } from "./casaNizucBookingRules";
+
+/** The notes under the total (client 2026-12-09): this one for Shabbat, "GKDE Over Shabbat" for GKDE. They replaced the old notes and their last-minute sentence. */
+const SHABBAT_INCLUDES =
+  "Your Shabbat package includes Friday night dinner, Shabbat morning breakfast, Shabbat lunch, and a grab-and-go Seudah Shlishit box on Saturday afternoon. Saturday night dinner is not included.";
+const GKDE_OVER_SHABBAT = `When your GKDE booking includes Friday night, you’ll enjoy the full Shabbat Experience, Saturday night dinner, and all your regular GKDE dining benefits. A one-time Shabbat supplement of $${FRIDAY_FEE.adults} per adult and $${FRIDAY_FEE.kids} per child ages 4–12 applies.`;
 
 const STEPS = ["Select Experience", "Guest Details", "Payment", "Confirmation"];
 const EMPTY_GUEST: Guest = { name: "", email: "", phone: "", hotel: "" };
@@ -30,10 +34,12 @@ const NO_GUESTS = { adults: 1, kids: 0, babies: 0, infants: 0 };
 const subscribe = () => () => {};
 
 /**
- * The four steps of the client's reservation demo (2026-12-08) in the site's design: experience, guest details, a simulated payment and
- * the confirmation, with the running total beside them. `initial` is the experience of the button the visitor came from.
+ * The four steps of the client's reservation design (2026-12-08): experience, guest details, payment and the confirmation, with the running
+ * total beside them. Submitting sends the request to /api/experience-booking, which emails the Casa Nizuc team and the guest; the team
+ * reaches out for the payment (client 2026-12-09). `initial` is the experience of the button the visitor came from; `rates` are the prices
+ * of the Shabbat and GKDE pages and `offer` says whether their soft opening discount is on.
  */
-export function CasaNizucBooking({ initial }: { initial: Experience }) {
+export function CasaNizucBooking({ initial, rates, offer }: { initial: Experience; rates: Rates; offer: boolean }) {
   // The visitor's own date: empty on the server, so the dates are only drawn in the browser.
   const today = useSyncExternalStore(subscribe, () => isoDate(new Date()), () => "");
   const [step, setStep] = useState(0);
@@ -45,8 +51,9 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
   const [guest, setGuest] = useState<Guest>(EMPTY_GUEST);
   const [error, setError] = useState("");
   const [booking, setBooking] = useState<Booking | null>(null);
-  const [records, setRecords] = useState<Booking[] | null>(null);
-  const endInput = useRef<HTMLInputElement>(null);
+  const [sending, setSending] = useState(false);
+  // The calendar that is open: choosing the start date opens the end date's one.
+  const [calendar, setCalendar] = useState<"start" | "end" | null>(null);
 
   if (!today) return <div className="dcv-bk" aria-busy="true" />;
 
@@ -54,7 +61,7 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
   const start = pkg === "shabbat" ? friday || firstFriday : gkdeStart || firstFriday;
   const end = pkg === "shabbat" ? addDays(start, 2) : gkdeEnd > start ? gkdeEnd : addDays(start, gkdeEnd ? 1 : 2);
   const selection: Selection = { pkg, start, end, ...counts };
-  const price = quote(selection, today);
+  const price = quote(selection, today, rates, offer);
   const experience = EXPERIENCES[pkg];
 
   const count = (key: GuestKey, change: number) =>
@@ -62,11 +69,7 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
 
   const chooseStart = (value: string) => {
     setGkdeStart(value);
-    try {
-      endInput.current?.showPicker();
-    } catch {
-      // Not every browser opens the picker by itself.
-    }
+    setCalendar("end");
   };
 
   const goTo = (next: number) => {
@@ -84,18 +87,30 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
       if (!guest.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guest.email.trim())) return setError("Please enter a full name and a valid email address.");
       return goTo(2);
     }
-    const record: Booking = {
-      ...selection,
-      ...price,
-      name: guest.name.trim(),
-      email: guest.email.trim(),
-      phone: guest.phone.trim(),
-      hotel: guest.hotel.trim(),
-      reference: newReference(),
-    };
-    saveBookings([record, ...loadBookings()]);
-    setBooking(record);
-    goTo(3);
+    void send();
+  };
+
+  /** Emails the request to the team and the guest; the confirmation shows the reference the server made. */
+  const send = async () => {
+    if (sending) return;
+    setSending(true);
+    setError("");
+    const details = { name: guest.name.trim(), email: guest.email.trim(), phone: guest.phone.trim(), hotel: guest.hotel.trim() };
+    try {
+      const response = await fetch("/api/experience-booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pkg, start, end, bookedOn: today, ...counts, ...details }),
+      });
+      const body = await response.json().catch(() => null);
+      if (!response.ok || !body?.reference) throw new Error(body?.error ?? "We could not send your request. Please try again.");
+      setBooking({ ...selection, ...price, ...details, reference: body.reference });
+      goTo(3);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We could not send your request. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const startAgain = () => {
@@ -111,33 +126,8 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
     onChange: (event: { target: { value: string } }) => setGuest((now) => ({ ...now, [key]: event.target.value })),
   });
 
-  if (records) {
-    return (
-      <div className="dcv-bk">
-        <CasaNizucBookingDashboard
-          bookings={records}
-          onBack={() => setRecords(null)}
-          onClear={() => {
-            saveBookings([]);
-            setRecords([]);
-          }}
-        />
-      </div>
-    );
-  }
-
   return (
     <div className="dcv-bk">
-      <div className="dcv-bk-top">
-        <p className="dcv-lp-eyebrow">Casa Nizuc · Interactive Presentation</p>
-        <button type="button" className="dcv-link" onClick={() => setRecords(loadBookings())}>
-          Hotel Reservations Dashboard ↗
-        </button>
-      </div>
-      <p className="dcv-bk-notice">
-        Demonstration only: OPERA verification, FreedomPay checkout, email delivery and hotel records are simulated. No money is charged and no emails are sent.
-      </p>
-
       <ol className="dcv-bk-steps">
         {STEPS.map((label, index) => (
           <li key={label} className={index === step ? "dcv-on" : index < step ? "dcv-done" : undefined} aria-current={index === step ? "step" : undefined}>
@@ -151,7 +141,7 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
         <form className="dcv-lp-box" onSubmit={submit} noValidate>
           {step === 0 && (
             <>
-              <p className="dcv-lp-eyebrow">Casa Nizuc Experiences</p>
+              <p className="dcv-lp-eyebrow">Casa Nizuc</p>
               <h2 className="dcv-bk-title">Select Your Experience</h2>
               <div className="dcv-bk-packages">
                 {(Object.keys(EXPERIENCES) as Experience[]).map((key) => (
@@ -168,34 +158,27 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
               <h3 className="dcv-bk-heading">{pkg === "gkde" ? "GKDE dates" : "Shabbat weekend"}</h3>
               {pkg === "gkde" ? (
                 <>
-                  <p>
-                    Choose your start and end dates. The end date is exclusive. Any booking that includes Friday adds a one-time Shabbat dinner supplement of {money(FRIDAY_FEE.adults)} per adult and{" "}
-                    {money(FRIDAY_FEE.kids)} per child ages 4 to 12 (no supplement under age 4).
-                  </p>
                   <div className="dcv-formgrid dcv-bk-fields">
-                    <label className="dcv-field-label">
-                      Start date
-                      <input type="date" min={today} value={start} onChange={(event) => chooseStart(event.target.value)} />
-                    </label>
-                    <label className="dcv-field-label">
-                      End date (exclusive)
-                      <input ref={endInput} type="date" min={addDays(start, 1)} value={end} onChange={(event) => setGkdeEnd(event.target.value)} />
-                    </label>
+                    <CasaNizucDatePicker label="Start date" value={start} min={today} today={today} open={calendar === "start"} onOpenChange={(open) => setCalendar(open ? "start" : null)} onChange={chooseStart} />
+                    <CasaNizucDatePicker
+                      label="End date (exclusive)"
+                      value={end}
+                      min={addDays(start, 1)}
+                      today={today}
+                      open={calendar === "end"}
+                      onOpenChange={(open) => setCalendar(open ? "end" : null)}
+                      onChange={setGkdeEnd}
+                    />
                   </div>
                 </>
               ) : (
                 <>
-                  <p>Friday check-in and Sunday check-out, exactly two nights. Only Fridays are selectable.</p>
-                  <label className="dcv-field-label dcv-bk-fields">
-                    Weekend
-                    <select value={start} onChange={(event) => setFriday(event.target.value)}>
-                      {Array.from({ length: 52 }, (_, week) => addDays(firstFriday, week * 7)).map((day) => (
-                        <option key={day} value={day}>
-                          {niceDate(day)} to {niceDate(addDays(day, 2))}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <CasaNizucWeekendSelect
+                    label="Weekend"
+                    value={start}
+                    onChange={setFriday}
+                    options={Array.from({ length: 52 }, (_, week) => addDays(firstFriday, week * 7)).map((day) => ({ value: day, from: niceDate(day), to: niceDate(addDays(day, 2)) }))}
+                  />
                 </>
               )}
 
@@ -206,7 +189,7 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
                     <p>
                       <strong>{label}</strong>
                       <small>
-                        {ages} · {experience.rates[key] ? `${money(experience.rates[key])} ${experience.per}` : "Complimentary"}
+                        {ages} · {key === "infants" ? "Complimentary" : <Price rate={rates[pkg][key]} offer={offer} per={experience.per} />}
                       </small>
                     </p>
                     <div className="dcv-bk-counter">
@@ -251,19 +234,13 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
                 Hotel confirmation number (optional)
                 <input placeholder="Enter hotel confirmation number" {...guestField("hotel")} />
               </label>
-              <p className="dcv-bk-fine">
-                Enjoy a more seamless and personalized resort experience. Preferred seating is subject to availability.
-                <br />
-                Demo only: hotel confirmation numbers are not verified against OPERA. You can continue without entering a number.
-              </p>
             </>
           )}
 
           {step === 2 && (
             <>
-              <p className="dcv-lp-eyebrow">Secure Payment Demonstration</p>
-              <h2 className="dcv-bk-title">FreedomPay Checkout</h2>
-              <p className="dcv-bk-notice">This is a simulated FreedomPay payment screen. Do not enter real card information. The demo does not connect to FreedomPay or charge a card.</p>
+              {/* Client 2026-12-09: only "Stripe Payment" (it was "Secure Payment Demonstration" above "FreedomPay Checkout") */}
+              <h2 className="dcv-bk-title">Stripe Payment</h2>
               <h3 className="dcv-bk-heading">Payment summary</h3>
               <p>
                 <strong>{experience.name}</strong>
@@ -275,26 +252,27 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
               <p className="dcv-bk-amount">{money(price.total)}</p>
               <label className="dcv-field-label dcv-bk-fields">
                 Payment method
-                <input value="Demo card payment · No card details required" readOnly />
+                <input value="Once submitted, our team will contact you to arrange payment" readOnly />
               </label>
-              <p className="dcv-bk-fine">Click the button below to simulate a successful authorized payment and generate an experience reservation number.</p>
             </>
           )}
 
           {step === 3 && booking && (
             <>
               <p className="dcv-lp-eyebrow">Reservation Confirmation</p>
-              <h2 className="dcv-bk-title">Booking Demonstration Complete</h2>
-              <p className="dcv-bk-success">
-                <CheckCircle2 size={22} aria-hidden="true" /> Simulated payment successful
+              <h2 className="dcv-bk-title">Request Received</h2>
+              <p>
+                Booking reference: <strong>{booking.reference}</strong>
+                {booking.hotel && (
+                  <>
+                    <br />
+                    Hotel confirmation number: {booking.hotel}
+                  </>
+                )}
               </p>
               <p>
-                Experience confirmation number: <strong>{booking.reference}</strong>
-                <br />
-                Hotel confirmation: {booking.hotel ? `${booking.hotel} (provided by guest, unverified)` : "Not provided"}
+                Thank you{booking.name.split(/\s+/)[0] ? `, ${booking.name.split(/\s+/)[0]}` : ""}. A confirmation was sent to <strong>{booking.email}</strong>.
               </p>
-              <p className="dcv-bk-notice">Two confirmation email previews are shown below. No emails are sent in this demonstration.</p>
-              <CasaNizucBookingEmails booking={booking} />
             </>
           )}
 
@@ -323,21 +301,35 @@ export function CasaNizucBooking({ initial }: { initial: Experience }) {
                 ) : (
                   <span />
                 )}
-                <button key="next" type="submit" className="dcv-btn">
-                  {["Continue to Guest Details →", "Continue to Payment →", "Simulate successful payment ✓"][step]}
+                <button key="next" type="submit" className="dcv-btn" disabled={sending}>
+                  {sending ? "Sending..." : ["Continue to Guest Details →", "Continue to Payment →", "Submit"][step]}
                 </button>
               </>
             )}
           </div>
         </form>
 
-        <Summary booking={booking ?? { ...selection, ...price }} />
+        <Summary booking={booking ?? { ...selection, ...price }} rates={rates} offer={offer} />
       </div>
     </div>
   );
 }
 
-function Summary({ booking }: { booking: Omit<Booking, keyof Guest | "reference"> }) {
+/** "$287.50 $250.00 per package": the list price struck through while the soft opening offer is on. */
+function Price({ rate, offer, per }: { rate: { price: number; was: number }; offer: boolean; per: string }) {
+  return (
+    <>
+      {offer && rate.was !== rate.price && (
+        <>
+          <s>{money(rate.was)}</s>{" "}
+        </>
+      )}
+      {money(rate.price)} {per}
+    </>
+  );
+}
+
+function Summary({ booking, rates, offer }: { booking: Omit<Booking, keyof Guest | "reference">; rates: Rates; offer: boolean }) {
   const experience = EXPERIENCES[booking.pkg];
   const gkde = booking.pkg === "gkde";
 
@@ -357,9 +349,15 @@ function Summary({ booking }: { booking: Omit<Booking, keyof Guest | "reference"
               <dt>
                 {booking[key]} {label} ({ages.replace("Ages ", "")})
               </dt>
-              <dd>{experience.rates[key] ? money(booking[key] * experience.rates[key] * booking.units) : "Complimentary"}</dd>
+              <dd>{key === "infants" ? "Complimentary" : money(booking[key] * (offer ? rates[booking.pkg][key as PricedGuest].was : rates[booking.pkg][key as PricedGuest].price) * booking.units)}</dd>
             </div>
           ))}
+          {(booking.discount ?? 0) > 0 && (
+            <div className="dcv-bk-discount">
+              <dt>Soft opening discount (15%)</dt>
+              <dd>−{money(booking.discount)}</dd>
+            </div>
+          )}
           {booking.fridayFee > 0 && (
             <div>
               <dt>Shabbat dinner supplement</dt>
@@ -379,11 +377,10 @@ function Summary({ booking }: { booking: Omit<Booking, keyof Guest | "reference"
         </dl>
         <p className="dcv-bk-fine">
           {gkde
-            ? `GKDE bookings including Friday add a one-time Shabbat dinner supplement of ${money(FRIDAY_FEE.adults)} per adult and ${money(FRIDAY_FEE.kids)} per child (4 to 12).`
-            : "Shabbat rates cover the full Friday to Sunday package, not per day."}{" "}
-          {booking.lateFee > 0 ? "A 15% last-minute supplement applies because the experience starts within three calendar days of booking." : "No last-minute booking supplement applies."}
+            ? GKDE_OVER_SHABBAT
+            : SHABBAT_INCLUDES}
         </p>
-        <p className="dcv-bk-notice">All prices are configured demo rates. Taxes and any other applicable charges are not included.</p>
+        <p className="dcv-bk-notice">Price includes taxes and service fee</p>
       </div>
     </aside>
   );

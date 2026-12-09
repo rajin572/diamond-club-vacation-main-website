@@ -18,8 +18,11 @@ const SHOW_WEBSITE_BUTTON = false;
 
 export type DetailRow = [label: string, value: string];
 
-/** Whose site the submission came from: Guettaway shows its "GUETTAWAY / A DIAMOND CLUB PRODUCTION" wordmark, like the website header. */
-export type EmailBrand = "dcv" | "guettaway";
+/**
+ * Whose site the submission came from: Guettaway shows its "GUETTAWAY / A DIAMOND CLUB PRODUCTION" wordmark, like the website header.
+ * "casanizuc" is the Diamond Club header with the Casa Nizuc photo under it: the experience booking and the Weddings & Events emails (client 2026-12-09).
+ */
+export type EmailBrand = "dcv" | "guettaway" | "casanizuc";
 
 /**
  * The email's images (PNG/JPG files in /public). In production they are loaded from the live site: a hosted image is the one kind every mail
@@ -48,6 +51,8 @@ interface Brand {
   titleSize: number;
   titleSpacing: number;
   sub: string;
+  /** The header shows only the logo (the footer keeps the title and the sub line). */
+  logoOnly?: boolean;
 }
 
 const BANNER_CID = "brand-banner";
@@ -62,6 +67,22 @@ const BRANDS: Record<EmailBrand, Brand> = {
     logoHeight: 64,
     banner: { cid: BANNER_CID, path: "/images/email/dcv-banner.jpg", contentType: "image/jpeg" },
     bannerAlt: "Diamond Club Vacations, Riviera Maya",
+    title: "DIAMOND CLUB",
+    titleColor: INK,
+    titleSize: 20,
+    titleSpacing: 3,
+    sub: "VACATIONS",
+  },
+  casanizuc: {
+    name: "Diamond Club Vacations",
+    siteUrl: siteConfig.siteUrl,
+    // The Casa Nizuc logo instead of the Diamond Club symbol, alone in the header (client 2026-12-09)
+    logo: { cid: LOGO_CID, path: "/images/email/casa-nizuc-logo.png", contentType: "image/png" },
+    logoWidth: 110,
+    logoHeight: 108,
+    logoOnly: true,
+    banner: { cid: BANNER_CID, path: "/images/email/casa-nizuc-banner.jpg", contentType: "image/jpeg" },
+    bannerAlt: "Casa Nizuc Resort & Spa",
     title: "DIAMOND CLUB",
     titleColor: INK,
     titleSize: 20,
@@ -151,9 +172,13 @@ function layout({ preheader, kicker, title, intro, rows, rowsHeading, closing, b
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid ${LINE};">
           <tr>
             <td align="center" style="padding:32px 24px 24px;">
-              <img src="${imageSrc(b.logo)}" width="${b.logoWidth}" height="${b.logoHeight}" alt="${escapeHtml(b.name)}" style="display:block;margin:0 auto 12px;border:0;">
+              <img src="${imageSrc(b.logo)}" width="${b.logoWidth}" height="${b.logoHeight}" alt="${escapeHtml(b.logoOnly ? b.bannerAlt : b.name)}" style="display:block;margin:0 auto ${b.logoOnly ? 0 : 12}px;border:0;">${
+                b.logoOnly
+                  ? ""
+                  : `
               <div style="font-family:${SERIF};font-size:${b.titleSize}px;font-weight:bold;letter-spacing:${b.titleSpacing}px;color:${b.titleColor};">${b.title}</div>
-              <div style="font-family:${SANS};font-size:11px;letter-spacing:4px;color:${GOLD};margin-top:4px;">${b.sub}</div>
+              <div style="font-family:${SANS};font-size:11px;letter-spacing:4px;color:${GOLD};margin-top:4px;">${b.sub}</div>`
+              }
             </td>
           </tr>
           <tr>
@@ -212,8 +237,8 @@ export interface EmailContent {
 }
 
 /** Admin notification: every submitted answer, so the team can act without opening the site. */
-export function adminEmail(kind: "contact" | "inquiry" | "quote" | "reservation" | "proposal", fullName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
-  const label = { contact: "Contact message", inquiry: "Vacation inquiry", quote: "Quote request", reservation: "Table reservation request", proposal: "Event proposal request" }[kind];
+export function adminEmail(kind: "contact" | "inquiry" | "quote" | "reservation" | "proposal" | "booking", fullName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
+  const label = { contact: "Contact message", inquiry: "Vacation inquiry", quote: "Quote request", reservation: "Table reservation request", proposal: "Event proposal request", booking: "Experience booking request" }[kind];
   const site = brand === "guettaway" ? "the Guettaway website" : "the website";
   const intro = `${fullName} just submitted the ${label.toLowerCase()} form on ${site}. Reply to this email to answer them directly.`;
   return {
@@ -232,10 +257,14 @@ export function adminEmail(kind: "contact" | "inquiry" | "quote" | "reservation"
 }
 
 /** Confirmation sent to the guest with a copy of what they submitted. */
-export function guestEmail(kind: "contact" | "inquiry" | "quote" | "reservation" | "proposal", firstName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
-  const what = { contact: "message", inquiry: "inquiry", quote: "quote request", reservation: "table reservation request", proposal: "event proposal request" }[kind];
-  const intro = `Thank you for reaching out to ${brandName(brand)}. We have received your ${what} and a member of our concierge team will be in touch with you shortly.`;
-  const closing = "We look forward to curating your extraordinary kosher luxury vacation.";
+export function guestEmail(kind: "contact" | "inquiry" | "quote" | "reservation" | "proposal" | "booking", firstName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
+  const what = { contact: "message", inquiry: "inquiry", quote: "quote request", reservation: "table reservation request", proposal: "event proposal request", booking: "experience booking request" }[kind];
+  // A Casa Nizuc experience booking: payment is taken by the team after the request (client 2026-12-09).
+  const intro =
+    kind === "booking"
+      ? `Thank you for choosing Casa Nizuc. We have received your ${what}. Our team will contact you to arrange payment.`
+      : `Thank you for reaching out to ${brandName(brand)}. We have received your ${what} and a member of our concierge team will be in touch with you shortly.`;
+  const closing = kind === "booking" ? "We look forward to welcoming you to Casa Nizuc." : "We look forward to curating your extraordinary kosher luxury vacation.";
   return {
     subject: `We received your ${what} | ${brandName(brand)}`,
     html: layout({

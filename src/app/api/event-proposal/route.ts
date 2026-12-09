@@ -24,7 +24,8 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Please check the form and try again." }, { status: 400 });
 
   const { eventType, date, guests, fullName, email, phone, details, source } = parsed.data;
-  const brand = emailBrandFor(request);
+  // The Weddings & Events emails carry the Casa Nizuc photo (client 2026-12-09).
+  const brand = source === "weddings" ? "casanizuc" : emailBrandFor(request);
   const rows: DetailRow[] = [
     ["Event type", `${eventType} · Casa Nizuc`],
     ...(source === "weddings" ? ([["Sent from", "Weddings & Events page (Explore & Inquiry)"]] as DetailRow[]) : []),

@@ -19,7 +19,7 @@ export const CASA_NIZUC_LANDING = {
   dining: { title: "Kosher Dining", image: AllImages.casaNizucGkdeDining },
   shabbat: { title: "Shabbat", image: AllImages.casaNizucShabbat },
   beachClub: { title: "Beach Club", note: "Coming March 2027", image: AllImages.casaNizucBeachClubMap },
-  laAldea: { title: "La Aldea", note: "Coming April 2027", image: AllImages.casaNizucGallery00 },
+  laAldea: { title: "La Aldea", note: "Coming June 2027", image: AllImages.casaNizucGallery00 },
   events: { title: "Events", image: AllImages.casaNizucEventsChandeliers },
 };
 
@@ -196,7 +196,7 @@ export const CASA_NIZUC_GKDE_PAGE = {
     { q: "Do I need a separate Shabbat reservation?", a: "No, not when your GKDE reservation covers Shabbat." },
     { q: "Can I book Shabbat without GKDE?", a: "Yes, through the standalone Shabbat package. Hotel accommodations and Motzei Shabbat dining are not included in it." },
     { q: "Which dining options are included in GKDE?", a: "GKDE includes dining at Mayim, Ashan, and Zait, plus the poolside lunch menu." },
-    { q: "How far in advance should I book GKDE?", a: "Please book at least 72 hours before the start of your dining experience. Reservations made less than 72 hours in advance incur a 15% late-booking fee." },
+    { q: "How far in advance should I book GKDE?", a: "Please book at least 48 hours before the start of your dining experience. Reservations made less than 48 hours in advance incur a 15% late-booking fee." },
   ],
 };
 
@@ -281,7 +281,7 @@ export const CASA_NIZUC_RESORT_PAGE = {
     image: AllImages.casaNizucShul,
   },
   laAldea: {
-    eyebrow: "Coming April 2027",
+    eyebrow: "Coming June 2027",
     title: "La Aldea Village",
     text: "An award winning lifestyle destination within the Aldea Nizuc complex bringing together dining shopping entertainment and lively gathering spaces",
     award: "Winner in three categories at the 2026–2027 Americas Property Awards",

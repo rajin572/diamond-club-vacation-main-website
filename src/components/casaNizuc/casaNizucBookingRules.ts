@@ -1,30 +1,47 @@
 /**
- * Rates, dates and price rules of the Casa Nizuc experience booking, as in the client's reservation demo (2026-12-08).
- * The payment is simulated: records are kept in this browser only and nothing is sent anywhere.
+ * Dates and price rules of the Casa Nizuc experience booking (the client's reservation design, 2026-12-08).
+ * The rates are the ones of the Shabbat and GKDE pages (client 2026-12-09), read from their data by the booking page: the list price
+ * (`was`), the soft opening price (`price`) and the discount between them.
+ * Used by the booking form and by /api/experience-booking, which works the price out again before it emails the hotel and the guest.
  */
 
 export type Experience = "gkde" | "shabbat";
 export type GuestKey = "adults" | "kids" | "babies" | "infants";
 
-export const EXPERIENCES: Record<
-  Experience,
-  { short: string; name: string; text: string; per: string; rates: Record<GuestKey, number> }
-> = {
+export const EXPERIENCES: Record<Experience, { short: string; name: string; text: string; per: string }> = {
   gkde: {
     short: "GKDE",
     name: "Gourmet Kosher Dining Experience",
     text: "Daily access to our exceptional kosher dining venues.",
     per: "per day",
-    rates: { adults: 200, kids: 100, babies: 35, infants: 0 },
   },
   shabbat: {
     short: "Shabbat",
     name: "Shabbat Experience",
     text: "A complete Friday/Shabbat experience.",
     per: "per package",
-    rates: { adults: 250, kids: 125, babies: 35, infants: 0 },
   },
 };
+
+/** Infants under 1 year are complimentary, so they have no rate. */
+export type PricedGuest = Exclude<GuestKey, "infants">;
+/** `price` is what the guest pays, `was` the list price shown struck through (and the same as `price` without an offer). */
+export interface Rate {
+  price: number;
+  was: number;
+}
+export type Rates = Record<Experience, Record<PricedGuest, Rate>>;
+
+const parsePrice = (text: string) => Number(text.replace(/[^0-9.]/g, ""));
+
+/** The Adults, Children and Infants (1 to 3) price cards of the Shabbat and GKDE pages, in that order. */
+export function ratesFromPages(shabbat: { price: string; was?: string }[], gkde: { price: string; was?: string }[]): Rates {
+  const toRates = (cards: { price: string; was?: string }[]) => {
+    const [adults, kids, babies] = cards.map((card) => ({ price: parsePrice(card.price), was: parsePrice(card.was ?? card.price) }));
+    return { adults, kids, babies };
+  };
+  return { shabbat: toRates(shabbat), gkde: toRates(gkde) };
+}
 
 export const GUEST_TYPES: { key: GuestKey; label: string; ages: string }[] = [
   { key: "adults", label: "Adults", ages: "Ages 13+" },
@@ -36,11 +53,8 @@ export const GUEST_TYPES: { key: GuestKey; label: string; ages: string }[] = [
 /** One-time Shabbat dinner supplement of a GKDE stay that includes a Friday. */
 export const FRIDAY_FEE = { adults: 50, kids: 25 };
 /** Added when the experience starts within this many days of booking. */
-const LATE_DAYS = 3;
+const LATE_DAYS = 2; // 48 hours (client 2026-12-09, it was 3 days)
 const LATE_RATE = 0.15;
-
-/** Where the hotel confirmation preview is addressed. */
-export const HOTEL_EMAIL = "Casanizuc@dcvacations.com";
 
 export interface Selection {
   pkg: Experience;
@@ -62,7 +76,10 @@ export interface Guest {
 export interface Quote {
   /** Dining days (GKDE) or 1 package (Shabbat). */
   units: number;
+  /** The guests at the price they pay (after the soft opening discount). */
   base: number;
+  /** The soft opening discount: list prices minus `base`. 0 when there is no offer. */
+  discount: number;
   fridayFee: number;
   lateFee: number;
   total: number;
@@ -90,44 +107,18 @@ export const niceDate = (value: string) => toDate(value).toLocaleDateString("en-
 
 export const money = (amount: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
 
-export function quote(selection: Selection, today: string): Quote {
+export function quote(selection: Selection, today: string, rates: Rates, offer: boolean): Quote {
   const { pkg, start, end, adults, kids, babies } = selection;
-  const { rates } = EXPERIENCES[pkg];
+  const rate = rates[pkg];
   const units = pkg === "shabbat" ? 1 : Math.max(0, daysBetween(start, end));
-  const base = (adults * rates.adults + kids * rates.kids + babies * rates.babies) * units;
+  const total = (pick: (rate: Rate) => number) => (adults * pick(rate.adults) + kids * pick(rate.kids) + babies * pick(rate.babies)) * units;
+  const base = total((r) => r.price);
+  const discount = offer ? Math.round((total((r) => r.was) - base) * 100) / 100 : 0;
   // The end date is exclusive, so a Friday counts only among the dining days themselves.
   const includesFriday = pkg === "gkde" && Array.from({ length: units }, (_, i) => addDays(start, i)).some((day) => toDate(day).getDay() === 5);
   const fridayFee = includesFriday ? adults * FRIDAY_FEE.adults + kids * FRIDAY_FEE.kids : 0;
   const notice = daysBetween(today, start);
   const lateFee = notice >= 0 && notice <= LATE_DAYS ? Math.round((base + fridayFee) * LATE_RATE * 100) / 100 : 0;
-  return { units, base, fridayFee, lateFee, total: base + fridayFee + lateFee };
+  return { units, base, discount, fridayFee, lateFee, total: base + fridayFee + lateFee };
 }
 
-export const newReference = () => `DEMO-CN-${String(Date.now()).slice(-8)}`;
-
-const STORAGE_KEY = "casaNizucDemoBookings";
-
-export function loadBookings(): Booking[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-    return Array.isArray(value) ? (value as Booking[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveBookings(bookings: Booking[]): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
-  } catch {
-    // Private browsing or a full store: the demo still works, it just forgets.
-  }
-}
-
-export function downloadFile(name: string, data: string, type: string): void {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([data], { type }));
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}

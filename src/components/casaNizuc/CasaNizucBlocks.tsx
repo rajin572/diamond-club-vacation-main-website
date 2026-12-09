@@ -18,6 +18,7 @@ import {
 import type { DesignImage } from "@/components/shared/design";
 import { AllImages } from "../../../public/images/AllImages";
 import { EXPERIENCE_BOOKING_LIVE } from "./casaNizucNav";
+import { SHOW_SOFT_OPENING_SPECIAL } from "./casaNizucOffer";
 
 const ICONS: Record<string, ReactNode> = {
   key: <KeyRound size={26} aria-hidden="true" />,
@@ -134,8 +135,8 @@ export function CasaNizucPhotoCard({
   );
 }
 
-/** The soft opening banner and struck-through prices of the Shabbat and GKDE pricing. The offer is valid through January 25, 2027: set to false after that. */
-export const SHOW_SOFT_OPENING_SPECIAL = true;
+/** The soft opening switch lives in casaNizucOffer.ts, so the booking's server route can read it without loading these components. */
+export { SHOW_SOFT_OPENING_SPECIAL };
 
 /** The "Enjoy 15% off" banner above the price cards (client 2026-12-08, GKDE 2026-12-09). */
 export function CasaNizucSoftOpeningOffer({ offer }: { offer: { eyebrow: string; title: string; note: string; badge: string; badgeLabel: string } }) {

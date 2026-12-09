@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { CasaNizucBooking } from "@/components/casaNizuc/CasaNizucBooking";
+import { ratesFromPages } from "@/components/casaNizuc/casaNizucBookingRules";
+import { SHOW_SOFT_OPENING_SPECIAL } from "@/components/casaNizuc/CasaNizucBlocks";
 import { CASA_NIZUC_COMING_SOON_METADATA, CASA_NIZUC_YEAR_ROUND_LIVE, CasaNizucComingSoon } from "@/components/casaNizuc/casaNizucLive";
 import { CASA_NIZUC_SUB_NAV } from "@/components/casaNizuc/casaNizucNav";
 import { DetailHero, SubNav } from "@/components/shared/design";
+import { CASA_NIZUC_GKDE_PAGE, CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { AllImages } from "../../../../../public/images/AllImages";
 
 export const metadata: Metadata = CASA_NIZUC_YEAR_ROUND_LIVE
-  ? { title: "Experience Booking | Casa Nizuc", robots: { index: false } }
+  ? { title: "Booking Platform | Casa Nizuc", robots: { index: false } }
   : CASA_NIZUC_COMING_SOON_METADATA;
 
 /** The experience booking (a demonstration) opened by the Shabbat and GKDE "Book" buttons (client 2026-12-08). */
@@ -16,16 +19,16 @@ export default async function CasaNizucBookPage({ searchParams }: { searchParams
 
   return (
     <>
+      {/* Client 2026-12-09: the title is "Booking Platform", with no "CASA NIZUC" kicker and no logo on the banner */}
       <DetailHero
         image={AllImages.casaNizucHeroWide}
         imagePosition="center 40%"
-        kicker="CASA NIZUC"
-        title="Experience Booking Platform"
+        title="Booking Platform"
         subtitle="Gourmet Kosher Dining & Shabbat Reservations"
-        logo={{ image: AllImages.casaNizucLogoWhite, alt: "Casa Nizuc Resort & Spa", position: "left" }}
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
-      <CasaNizucBooking key={initial} initial={initial} />
+      {/* The prices are the ones of the Shabbat and GKDE pages, so they change in one place (client 2026-12-09) */}
+      <CasaNizucBooking key={initial} initial={initial} rates={ratesFromPages(CASA_NIZUC_SHABBAT_PAGE.prices, CASA_NIZUC_GKDE_PAGE.prices)} offer={SHOW_SOFT_OPENING_SPECIAL} />
     </>
   );
 }

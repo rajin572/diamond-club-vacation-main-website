@@ -6436,7 +6436,7 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   gap: 14px;
 }
 .dcv-bk-packages button {
-  text-align: left;
+  text-align: center;
   padding: 20px;
   border: 2px solid #e5e0d6;
   border-radius: 18px;
@@ -6546,6 +6546,7 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   font: 700 12px/1.4 var(--dcv-sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  text-align: center;
 }
 .dcv-bk-summarybody {
   padding: 26px;
@@ -6694,15 +6695,265 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
     text-align: center;
   }
 }
+/*
+ * "Print confirmation" prints only the booking: no header, banner, menu or footer, and no steps or buttons; the confirmation and the price
+ * summary stay, one under the other, in plain black on white.
+ */
 @media print {
+  .dcv-site:has(.dcv-bk) > :not(main),
+  .dcv-site:has(.dcv-bk) main > :not(.dcv-bk) {
+    display: none !important;
+  }
+  .dcv-site:has(.dcv-bk) {
+    background: #fff;
+  }
+  .dcv-bk {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
   .dcv-bk-top,
   .dcv-bk-steps,
   .dcv-bk-actions,
-  .dcv-bk-tools,
-  .dcv-bk-summary {
+  .dcv-bk-tools {
     display: none;
   }
   .dcv-bk-layout {
     display: block;
   }
+  .dcv-bk .dcv-lp-box,
+  .dcv-bk-summary {
+    position: static;
+    margin: 0 0 24px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  .dcv-bk .dcv-bk-summaryhead {
+    background: #fff;
+    color: #8a5d12;
+    border-bottom: 1px solid #ddd8d0;
+  }
+}
+
+/* Everything in the middle (client 2026-12-09): headings, boxes, buttons. Inputs, the price lines and the email preview keep their own alignment. */
+.dcv-bk .dcv-lp-box,
+.dcv-bk-summarybody {
+  text-align: center;
+}
+.dcv-bk .dcv-lp-box input,
+.dcv-bk .dcv-lp-box select,
+.dcv-bk-email,
+.dcv-bk-table,
+.dcv-bk-summary dl {
+  text-align: left;
+}
+/* The guest rows keep the name and age on the left and the plus and minus on the right (client 2026-12-09). */
+.dcv-bk-guests > div {
+  text-align: left;
+}
+.dcv-bk-actions {
+  justify-content: center;
+}
+.dcv-bk-tools {
+  justify-content: center;
+}
+.dcv-bk-success {
+  justify-content: center;
+}
+.dcv-bk-summary .dcv-bk-discount dd,
+.dcv-bk-summary .dcv-bk-discount dt {
+  color: #176342;
+}
+.dcv-bk-guests s {
+  color: #999;
+}
+/* The Shabbat weekend list (CasaNizucWeekendSelect): a small box and a small list of about six rows that scrolls (client 2026-12-09). */
+.dcv-bk-weekend {
+  position: relative;
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.dcv-bk-weekend > button,
+.dcv-bk-date > button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1px solid #bbb;
+  border-radius: 14px;
+  background: #fff;
+  color: #161616;
+  font: 400 14px var(--dcv-sans);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.dcv-bk-weekend > button:focus-visible,
+.dcv-bk-date > button:focus-visible {
+  outline: 2px solid rgba(200, 154, 59, 0.55);
+  outline-offset: 1px;
+}
+.dcv-bk-weekend ul {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 6px 0 0;
+  padding: 6px;
+  max-height: 232px;
+  overflow-y: auto;
+  list-style: none;
+  background: #fff;
+  border: 1px solid rgba(205, 172, 104, 0.5);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(24, 29, 31, 0.14);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.dcv-bk-weekend li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #161616;
+  cursor: pointer;
+}
+.dcv-bk-weekend li.dcv-on {
+  background: #f4ecd8;
+}
+.dcv-bk-weekend li[aria-selected="true"] {
+  font-weight: 700;
+  color: #8a5d12;
+}
+/* The weekend text is larger, a little spaced and centred, with a gold arrow (client 2026-12-09). */
+.dcv-bk-weekend > button {
+  position: relative;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 44px;
+  border-color: rgba(205, 172, 104, 0.7);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+.dcv-bk-weekend > button > svg {
+  position: absolute;
+  right: 16px;
+  color: #b88124;
+}
+.dcv-bk-weekend ul {
+  max-height: 276px;
+}
+.dcv-bk-weekend .dcv-bk-to {
+  margin: 0 0.7em;
+  color: #b88124;
+  font-weight: 400;
+}
+.dcv-bk-weekend li {
+  padding: 11px 14px;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+/* The start and end date calendars (CasaNizucDatePicker), client 2026-12-09. */
+.dcv-bk-date {
+  position: relative;
+}
+.dcv-bk-date > button > span {
+  text-transform: none;
+}
+.dcv-bk-cal {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  width: 300px;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid rgba(205, 172, 104, 0.5);
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(24, 29, 31, 0.14);
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  font: 400 13px var(--dcv-sans);
+  color: #161616;
+}
+.dcv-bk-cal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.dcv-bk-cal-head strong {
+  font: 400 17px var(--dcv-serif);
+}
+.dcv-bk-cal-head button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8a5d12;
+  cursor: pointer;
+}
+.dcv-bk-cal-head button:hover {
+  background: #f4ecd8;
+}
+.dcv-bk-cal-head button[aria-disabled="true"] {
+  color: #ccc;
+  cursor: default;
+  background: transparent;
+}
+.dcv-bk-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.dcv-bk-cal-days > span {
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8a5d12;
+}
+.dcv-bk-cal-days button {
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #161616;
+  font: 400 13px var(--dcv-sans);
+  cursor: pointer;
+}
+.dcv-bk-cal-days button:hover {
+  background: #f4ecd8;
+}
+.dcv-bk-cal-days button.dcv-today {
+  border-color: rgba(184, 129, 36, 0.7);
+}
+.dcv-bk-cal-days button.dcv-on {
+  background: #161616;
+  color: #e4bd60;
+  font-weight: 700;
+}
+.dcv-bk-cal-days button[aria-disabled="true"] {
+  color: #c4c0b8;
+  cursor: default;
+  background: transparent;
+}
+.dcv-bk-cal button:focus-visible {
+  outline: 2px solid rgba(200, 154, 59, 0.8);
+  outline-offset: 1px;
 }
