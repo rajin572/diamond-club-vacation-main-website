@@ -17,7 +17,7 @@ const OU_CERTIFICATE_PDF_HREF: string | null = null;
  * Union (OU)") and their pop-up are hidden on every page until the contract with the Orthodox Union is in place ("we will add it later").
  * Set to true to bring them back on the dining, Shabbat, restaurant and Weddings & Events pages.
  */
-export const SHOW_OU_SUPERVISION = true;
+export const SHOW_OU_SUPERVISION = false;
 
 export function CasaNizucOuSupervision({ lines }: { lines: string[] }) {
   const [open, setOpen] = useState(false);

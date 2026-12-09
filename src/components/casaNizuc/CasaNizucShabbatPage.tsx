@@ -4,7 +4,7 @@ import { SubNav } from "@/components/shared/design";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_RESORT_PAGE, CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
-import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucPhotoCard, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
+import { CasaNizucBookButton, CasaNizucBookFloat, CasaNizucFaq, CasaNizucPhotoCard, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
 import { CasaNizucShabbatIcon } from "./CasaNizucShabbatIcons";
@@ -30,9 +30,7 @@ export function CasaNizucShabbatPage() {
         title={page.title}
         subtitle={page.lead}
         actions={
-          <Link className="dcv-btn" href={SHABBAT_BOOKING_HREF}>
-            {page.cta}
-          </Link>
+          <CasaNizucBookButton href={SHABBAT_BOOKING_HREF}>{page.cta}</CasaNizucBookButton>
         }
         note={page.note}
       />
@@ -128,9 +126,7 @@ export function CasaNizucShabbatPage() {
               </div>
             ))}
           </div>
-          <Link className="dcv-btn" href={SHABBAT_BOOKING_HREF}>
-            {page.pricingCta}
-          </Link>
+          <CasaNizucBookButton href={SHABBAT_BOOKING_HREF}>{page.pricingCta}</CasaNizucBookButton>
           {page.pricingNotes.map((note) => (
             <p key={note} className="dcv-lp-sub" style={{ marginTop: 18 }}>
               {note}

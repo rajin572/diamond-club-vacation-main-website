@@ -4,7 +4,7 @@ import { SubNav } from "@/components/shared/design";
 import { CASA_NIZUC_GKDE_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { AllImages } from "../../../public/images/AllImages";
-import { CasaNizucBookFloat, CasaNizucFaq, CasaNizucKashrutBand, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
+import { CasaNizucBookButton, CasaNizucBookFloat, CasaNizucFaq, CasaNizucKashrutBand, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CASA_NIZUC_SUB_NAV, GKDE_BOOKING_HREF, GKDE_INQUIRE_HREF } from "./casaNizucNav";
 
@@ -25,9 +25,7 @@ export function CasaNizucGkdePage() {
         subtitle={page.lead}
         actions={
           // The "From $200 per adult, per day" line under this button was removed (client 2026-12-07).
-          <Link className="dcv-btn" href={GKDE_BOOKING_HREF}>
-            {page.cta}
-          </Link>
+          <CasaNizucBookButton href={GKDE_BOOKING_HREF}>{page.cta}</CasaNizucBookButton>
         }
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
@@ -77,9 +75,7 @@ export function CasaNizucGkdePage() {
               </div>
             ))}
           </div>
-          <Link className="dcv-btn" href={GKDE_BOOKING_HREF}>
-            {page.pricingCta}
-          </Link>
+          <CasaNizucBookButton href={GKDE_BOOKING_HREF}>{page.pricingCta}</CasaNizucBookButton>
           <p className="dcv-lp-sub" style={{ marginTop: 20 }}>
             {page.pricingNote}
           </p>

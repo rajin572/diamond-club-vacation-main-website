@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type { DesignImage } from "@/components/shared/design";
 import { AllImages } from "../../../public/images/AllImages";
+import { EXPERIENCE_BOOKING_LIVE } from "./casaNizucNav";
 
 const ICONS: Record<string, ReactNode> = {
   key: <KeyRound size={26} aria-hidden="true" />,
@@ -151,5 +152,21 @@ export function CasaNizucSoftOpeningOffer({ offer }: { offer: { eyebrow: string;
         <span>{offer.badgeLabel}</span>
       </div>
     </div>
+  );
+}
+
+/** A "Book" / "Reserve" button of the Shabbat and GKDE pages: opens the booking page, or does nothing while EXPERIENCE_BOOKING_LIVE is false. */
+export function CasaNizucBookButton({ href, children }: { href: string; children: ReactNode }) {
+  if (!EXPERIENCE_BOOKING_LIVE) {
+    return (
+      <button type="button" className="dcv-btn">
+        {children}
+      </button>
+    );
+  }
+  return (
+    <Link className="dcv-btn" href={href}>
+      {children}
+    </Link>
   );
 }

@@ -38,6 +38,12 @@ export const CASA_NIZUC_SUB_NAV: DesignLink[] = [
 export const SHABBAT_INQUIRE_HREF = "/inquire?destination=casa-nizuc&topic=shabbat";
 export const GKDE_INQUIRE_HREF = "/inquire?destination=casa-nizuc&topic=gkde";
 
+/**
+ * Client 2026-12-09: the booking buttons do nothing for now ("we open it later"). Set to true and they open the booking page again.
+ * The page itself, /casa-nizuc/book, stays where it is.
+ */
+export const EXPERIENCE_BOOKING_LIVE = false;
+
 /** The "Book" and "Reserve" buttons of the Shabbat and GKDE pages open the experience booking (client 2026-12-08). */
 export const SHABBAT_BOOKING_HREF = `${CASA_NIZUC_HREF}/book?experience=shabbat`;
 export const GKDE_BOOKING_HREF = `${CASA_NIZUC_HREF}/book?experience=gkde`;
