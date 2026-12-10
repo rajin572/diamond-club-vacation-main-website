@@ -17,7 +17,7 @@ const OU_CERTIFICATE_PDF_HREF: string | null = null;
  * Union (OU)") and their pop-up are hidden on every page until the contract with the Orthodox Union is in place ("we will add it later").
  * Set to true to bring them back on the dining, Shabbat, restaurant and Weddings & Events pages.
  */
-export const SHOW_OU_SUPERVISION = false;
+export const SHOW_OU_SUPERVISION = true;
 
 export function CasaNizucOuSupervision({ lines }: { lines: string[] }) {
   const [open, setOpen] = useState(false);
@@ -56,7 +56,7 @@ export function CasaNizucOuSupervision({ lines }: { lines: string[] }) {
 
       {open && (
         <div className="dcv-brochure-overlay" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
-          <div className="dcv-brochure-modal dcv-dining-popup-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="dcv-brochure-modal dcv-dining-popup-modal dcv-ou-modal" onClick={(e) => e.stopPropagation()}>
             <button type="button" className="dcv-brochure-close" onClick={() => setOpen(false)} aria-label="Close supervision window">
               <X size={20} />
             </button>

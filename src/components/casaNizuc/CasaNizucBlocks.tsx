@@ -74,8 +74,18 @@ export function CasaNizucFaq({ title = "Frequently Asked Questions", items }: { 
   );
 }
 
-/** The booking tab that stays on the right edge of the screen on the Shabbat and GKDE pages (client, Zoom call 2026-11-29). */
+/**
+ * The booking tab that stays on the right edge of the screen on the Shabbat and GKDE pages (client, Zoom call 2026-11-29). Like the other
+ * booking buttons it opens the booking page, or does nothing while EXPERIENCE_BOOKING_LIVE is false (client 2026-12-10).
+ */
 export function CasaNizucBookFloat({ href, label }: { href: string; label: string }) {
+  if (!EXPERIENCE_BOOKING_LIVE) {
+    return (
+      <button type="button" className="dcv-lp-float">
+        {label}
+      </button>
+    );
+  }
   return (
     <Link className="dcv-lp-float" href={href}>
       {label}

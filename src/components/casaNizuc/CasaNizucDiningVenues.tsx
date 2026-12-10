@@ -38,7 +38,7 @@ export function CasaNizucDiningVenues({ venues }: { venues: DiningVenue[] }) {
           <Link key={venue.slug} href={restaurantHref(venue.slug)} className="dcv-lp-dcard dcv-lp-dcard--link">
             <div className="dcv-lp-dcard-photo">
               <Image src={venue.image} alt={venue.title} fill sizes="(max-width: 760px) 100vw, 50vw" />
-              <span className={venue.kosher ? "dcv-lp-flag" : "dcv-lp-flag dcv-lp-flag--dark"}>{venue.kosher ? "Kosher" : "Non-kosher"}</span>
+              <span className={venue.kosher ? "dcv-lp-flag" : "dcv-lp-flag dcv-lp-flag--dark"}>{venue.kosherBadge}</span>
             </div>
             <div className="dcv-lp-dcard-body">
               <p className="dcv-lp-eyebrow" style={{ marginBottom: 10 }}>

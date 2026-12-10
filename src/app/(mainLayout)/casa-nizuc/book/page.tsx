@@ -19,10 +19,11 @@ export default async function CasaNizucBookPage({ searchParams }: { searchParams
 
   return (
     <>
-      {/* Client 2026-12-09: the title is "Booking Platform", with no "CASA NIZUC" kicker and no logo on the banner */}
+      {/* Client 2026-12-09: the title is "Booking Platform" with no logo on the banner; 2026-12-10: the gold "CASA NIZUC" kicker is back above it */}
       <DetailHero
         image={AllImages.casaNizucHeroWide}
         imagePosition="center 40%"
+        kicker="CASA NIZUC"
         title="Booking Platform"
         subtitle="Gourmet Kosher Dining & Shabbat Reservations"
       />

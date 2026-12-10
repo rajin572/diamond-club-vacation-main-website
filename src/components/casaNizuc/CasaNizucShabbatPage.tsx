@@ -10,7 +10,7 @@ import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
 import { CasaNizucShabbatIcon } from "./CasaNizucShabbatIcons";
 import { CasaNizucShabbatTimes } from "./CasaNizucShabbatTimes";
 import { restaurantHref } from "./casaNizucDining";
-import { CASA_NIZUC_SUB_NAV, SHABBAT_BOOKING_HREF, SHABBAT_INQUIRE_HREF } from "./casaNizucNav";
+import { CASA_NIZUC_SUB_NAV, SHABBAT_BOOKING_HREF } from "./casaNizucNav";
 
 /**
  * Shabbat Experience page, as in the client's mockup (2026-11-29): the meals, the six steps of the weekend as a three-column grid, Shabbat-ready by
@@ -35,7 +35,7 @@ export function CasaNizucShabbatPage() {
         note={page.note}
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
-      <CasaNizucBookFloat href={SHABBAT_INQUIRE_HREF} label="Book your Shabbat package" />
+      <CasaNizucBookFloat href={SHABBAT_BOOKING_HREF} label="Book your Shabbat package" />
 
       {/* Introduction (client 2026-12-07) */}
       <section className="dcv-lp-band">

@@ -6,7 +6,7 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { AllImages } from "../../../public/images/AllImages";
 import { CasaNizucBookButton, CasaNizucBookFloat, CasaNizucFaq, CasaNizucKashrutBand, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
-import { CASA_NIZUC_SUB_NAV, GKDE_BOOKING_HREF, GKDE_INQUIRE_HREF } from "./casaNizucNav";
+import { CASA_NIZUC_SUB_NAV, GKDE_BOOKING_HREF } from "./casaNizucNav";
 
 /**
  * GKDE page, as in the client's mockup (2026-11-29): the package, what is included, the culinary collection, the daily prices, how to
@@ -29,7 +29,7 @@ export function CasaNizucGkdePage() {
         }
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
-      <CasaNizucBookFloat href={GKDE_INQUIRE_HREF} label="Book your GKDE" />
+      <CasaNizucBookFloat href={GKDE_BOOKING_HREF} label="Book your GKDE" />
 
       {/* What's included */}
       <section className="dcv-lp-band">

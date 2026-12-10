@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, MapPin, ShieldCheck } from "lucide-react";
 import { PhotoGallery, SubNav } from "@/components/shared/design";
+import { CASA_NIZUC_MENUS } from "@/data/pages/casa-nizuc-menus.data";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucReservationForm } from "./CasaNizucReservationForm";
 import { getMealsForVenue, type DiningVenue } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
+import { CasaNizucMenuButton } from "./CasaNizucMenuModal";
 import { CasaNizucOuSupervision, SHOW_OU_SUPERVISION } from "./CasaNizucOuSupervision";
 import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
@@ -20,6 +22,8 @@ const SHOW_RESERVATION_FORM = false;
 export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
   const meals = getMealsForVenue(venue.name);
   const ofek = venue.slug === "ofek" ? CASA_NIZUC_PAGE.gkde.ofek : null;
+  // A restaurant with its menu on the site opens it in a pop-up with tabs (client 2026-12-10); the others keep the plain menu section.
+  const menu = CASA_NIZUC_MENUS[venue.slug];
 
   return (
     <>
@@ -49,9 +53,15 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
                 Hours &amp; location
               </a>
             )}
-            <a className="dcv-btn dcv-btn--light" href="#menus">
-              View menu
-            </a>
+            {menu ? (
+              <CasaNizucMenuButton menu={menu} className="dcv-btn dcv-btn--light" showSupervision={SHOW_OU_SUPERVISION}>
+                View menu
+              </CasaNizucMenuButton>
+            ) : (
+              <a className="dcv-btn dcv-btn--light" href="#menus">
+                View menu
+              </a>
+            )}
           </>
         }
       />
@@ -125,7 +135,14 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
       <section id="menus" className="dcv-lp-band dcv-lp-band--cream">
         <div className="dcv-lp-inner dcv-lp-center">
           <h2 className="dcv-lp-title">The {venue.name} menu</h2>
-          {venue.menuUrl && (
+          {menu && (
+            <div style={{ marginTop: 24 }}>
+              <CasaNizucMenuButton menu={menu} showSupervision={SHOW_OU_SUPERVISION}>
+                View menu
+              </CasaNizucMenuButton>
+            </div>
+          )}
+          {!menu && venue.menuUrl && (
             <div style={{ maxWidth: 760, margin: "24px auto 0" }}>
               <p className="dcv-lp-body">View the menu online or download it as a PDF.</p>
               <a className="dcv-btn" href={venue.menuUrl} target="_blank" rel="noopener noreferrer">
