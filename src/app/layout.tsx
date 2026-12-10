@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Cormorant_Garamond } from "next/font/google";
+import { Outfit, Cormorant_Garamond, Montserrat } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -16,6 +16,15 @@ const cormorantGaramond = Cormorant_Garamond({
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
+});
+
+// The descriptions of the restaurant menu pop-up (client's menu design); only that pop-up uses it, so it is not preloaded.
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  weight: ["400", "500", "600"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -43,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${cormorantGaramond.variable} h-full antialiased`}
+      className={`${outfit.variable} ${cormorantGaramond.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className={`${outfit.className} min-h-full flex flex-col bg-background-color!`}>
         {children}

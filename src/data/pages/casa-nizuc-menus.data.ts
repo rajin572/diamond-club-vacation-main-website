@@ -31,6 +31,8 @@ export interface MenuTab {
 
 export interface VenueMenu {
   title: string;
+  /** The restaurant's name as its logo writes it (Ashan's tildes), shown above the menu; the title in capitals when missing. */
+  wordmark?: string;
   subtitle: string;
   tabs: MenuTab[];
   /** The line under the menu, as on the client's printed menu. */
@@ -39,6 +41,7 @@ export interface VenueMenu {
 
 const ASHAN: VenueMenu = {
   title: "Ashan",
+  wordmark: "ÃSHÃN",
   subtitle: "Steak House at Casa Nizuc",
   footer: "F&B by Diamond Club Vacations",
   tabs: [

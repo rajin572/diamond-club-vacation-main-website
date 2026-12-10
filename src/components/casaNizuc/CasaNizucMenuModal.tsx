@@ -162,6 +162,10 @@ export function CasaNizucMenuButton({
                   ref={body}
                   data-lenis-prevent
                 >
+                  <p className="dcv-menu-mark">
+                    <strong>{menu.wordmark ?? menu.title.toUpperCase()}</strong>
+                    <span>at Casa Nizuc</span>
+                  </p>
                   {current.sections.map((section) => (
                     <section key={section.title} className="dcv-menu-section">
                       <h3>{section.title}</h3>

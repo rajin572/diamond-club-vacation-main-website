@@ -7002,8 +7002,9 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
 }
 
 /*
- * Restaurant menu pop-up (CasaNizucMenuButton), client 2026-12-10: a light sand side column (it was dark; the client asked for a lighter colour) with the restaurant's name and the tabs, and the menu of
- * the chosen tab on cream paper beside it. On small screens the side column becomes a title and a row of tabs on top.
+ * Restaurant menu pop-up (CasaNizucMenuButton). Client 2026-12-10: keep the pop-up with the tabs, but the letters and the look of their printed menu:
+ * Cormorant Garamond for the names and titles, Montserrat for the descriptions, the restaurant's wordmark on top, the gold wave under the title
+ * and the dishes in two left-aligned columns. A light sand side column holds the name and the tabs; on small screens it becomes a title and a row of tabs.
  */
 .dcv-menu-modal {
   display: grid;
@@ -7013,7 +7014,7 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   height: min(90vh, 780px);
   border: 1px solid rgba(228, 189, 96, 0.45);
   border-radius: 22px;
-  background: #faf6ee;
+  background: #faf7f1;
 }
 .dcv-menu-side {
   display: flex;
@@ -7030,16 +7031,16 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
 }
 .dcv-menu-head h2 {
   margin: 0;
-  font: 400 34px / 1 var(--dcv-serif);
-  letter-spacing: 0.3em;
-  padding-left: 0.3em;
+  font: 500 38px / 1 var(--menu-serif);
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
   text-transform: uppercase;
   color: #8a5d12;
 }
 .dcv-menu-head p {
   margin: 12px 0 0;
-  font: 400 10.5px / 1.5 var(--dcv-sans);
-  letter-spacing: 0.24em;
+  font: 500 10px / 1.6 var(--menu-sans);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #7a6640;
 }
@@ -7067,8 +7068,8 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   border-radius: 0 10px 10px 0;
   background: transparent;
   color: #4a3b20;
-  font: 400 15px var(--dcv-serif);
-  letter-spacing: 0.04em;
+  font: 500 19px / 1.2 var(--menu-serif);
+  letter-spacing: 0.03em;
   text-align: left;
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
@@ -7076,7 +7077,7 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
 .dcv-menu-tabs button small {
   flex: none;
   min-width: 20px;
-  font: 700 10px var(--dcv-sans);
+  font: 600 10px var(--menu-sans);
   letter-spacing: 0.12em;
   color: #9a7a38;
 }
@@ -7088,6 +7089,7 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   background: rgba(255, 255, 255, 0.78);
   border-left-color: #b88124;
   color: #161616;
+  font-weight: 600;
   box-shadow: 0 4px 14px rgba(120, 80, 10, 0.12);
 }
 .dcv-menu-tabs button[aria-selected="true"] small {
@@ -7104,74 +7106,82 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
 }
 .dcv-menu-foot p {
   margin: 0 0 4px;
-  font: 400 11px / 1.5 var(--dcv-sans);
+  font: 400 10.5px / 1.6 var(--menu-sans);
   color: #6b5a3a;
 }
 .dcv-menu-foot p:last-child {
   margin: 0;
-  font: italic 400 12px var(--dcv-serif);
+  font: italic 500 14px var(--menu-serif);
   color: #8a5d12;
 }
 .dcv-menu-body {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 22px 52px 56px;
+  padding: 34px 56px 60px;
   text-align: center;
-  background:
-    radial-gradient(70% 40% at 50% 0%, rgba(228, 189, 96, 0.12), transparent 70%),
-    #faf6ee;
+  background: #faf7f1;
 }
-.dcv-menu-section {
-  padding-top: 34px;
+/* The restaurant's wordmark, as on the printed menu */
+.dcv-menu-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 30px;
+}
+.dcv-menu-mark strong {
+  font: 500 40px / 1 var(--menu-serif);
+  letter-spacing: 0.1em;
+  padding-left: 0.1em;
+  color: #2a251f;
+}
+.dcv-menu-mark span {
+  margin-top: 6px;
+  font: italic 500 14px / 1 var(--menu-serif);
+  letter-spacing: 0.05em;
+  color: #8a8174;
 }
 .dcv-menu-section + .dcv-menu-section {
-  margin-top: 40px;
-  border-top: 1px solid rgba(184, 129, 36, 0.28);
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(168, 132, 44, 0.25);
 }
 .dcv-menu-section h3 {
   margin: 0;
-  font: 400 clamp(26px, 3vw, 34px) / 1.15 var(--dcv-serif);
-  letter-spacing: 0.14em;
+  font: 500 clamp(30px, 3.4vw, 42px) / 1.1 var(--menu-serif);
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
   text-transform: uppercase;
-  color: #161616;
+  color: #1f1b16;
 }
 .dcv-menu-es {
   margin: 4px 0 0;
-  font: italic 400 15px / 1.5 var(--dcv-serif);
-  color: #8a8174;
+  font: italic 500 17px / 1.4 var(--menu-serif);
+  color: #6f675b;
 }
 .dcv-menu-section > .dcv-menu-es {
-  margin-top: 8px;
-  font-size: 18px;
-  color: #b88124;
+  margin-top: 10px;
+  font-size: 22px;
+  color: #a8842c;
 }
 .dcv-menu-section > .dcv-menu-es.dcv-menu-es--text {
-  margin: 12px auto 0;
-  max-width: 46ch;
-  font-size: 14.5px;
-  color: #8a8174;
+  margin: 14px auto 0;
+  max-width: 48ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #7a7368;
 }
 .dcv-menu-section > .dcv-menu-text {
-  max-width: 46ch;
+  margin: 16px auto 0;
+  max-width: 54ch;
 }
+/* The gold wave under the title */
 .dcv-menu-rule {
   display: block;
-  position: relative;
-  width: 150px;
-  height: 1px;
-  margin: 22px auto 18px;
-  background: linear-gradient(90deg, transparent, #b88124, transparent);
-}
-.dcv-menu-rule::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  background: #b88124;
-  transform: translate(-50%, -50%) rotate(45deg);
+  width: 220px;
+  height: 34px;
+  margin: 22px auto 34px;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 34' fill='none' stroke='%23a8842c' stroke-linecap='round'%3E%3Cpath d='M2 24C30 20 52 27 84 18S128 4 154 10 196 20 218 13' stroke-width='1.6'/%3E%3Cpath d='M2 26C32 22 54 29 86 20S130 7 156 13 198 22 218 16' stroke-width='1' opacity='.75'/%3E%3Cpath d='M6 28C36 25 58 31 90 23S134 10 160 16 200 24 216 19' stroke-width='.7' opacity='.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .dcv-menu-items {
   list-style: none;
@@ -7179,38 +7189,32 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 72px;
+  gap: 0 64px;
+  text-align: left;
 }
 .dcv-menu-items li {
-  padding: 30px 6px 34px;
-  border-bottom: 1px solid rgba(184, 129, 36, 0.22);
+  padding: 0 0 40px;
 }
 .dcv-menu-items h4 {
   margin: 0;
-  font: 400 22px / 1.3 var(--dcv-serif);
-  color: #161616;
+  font: 600 26px / 1.2 var(--menu-serif);
+  color: #1f1b16;
 }
 .dcv-menu-items .dcv-menu-es {
-  margin-top: 7px;
+  margin-top: 4px;
 }
 .dcv-menu-text {
-  margin: 16px auto 0;
-  max-width: 34ch;
-  font: 400 14px / 1.75 var(--dcv-sans);
-  color: #4a4540;
+  margin: 12px 0 0;
+  max-width: 42ch;
+  font: 400 13px / 1.65 var(--menu-sans);
+  color: #3f3a34;
 }
 .dcv-menu-es--text {
-  margin: 12px auto 0;
-  max-width: 36ch;
-  font-size: 14.5px;
-  line-height: 1.65;
-}
-/* A last item alone on its row (an odd number of dishes) sits in the middle. */
-.dcv-menu-items li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  max-width: 440px;
-  width: 100%;
-  margin: 0 auto;
+  margin: 8px 0 0;
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #7a7368;
 }
 /* Short names without a description (the nigiris) are a row of small gold-edged labels. */
 .dcv-menu-items--compact {
@@ -7218,24 +7222,23 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-  padding-top: 22px;
+  padding-top: 6px;
 }
-.dcv-menu-items--compact li,
-.dcv-menu-items--compact li:last-child:nth-child(odd) {
+.dcv-menu-items--compact li {
   width: auto;
-  max-width: none;
   margin: 0;
   padding: 14px 26px;
-  border: 1px solid rgba(184, 129, 36, 0.5);
+  text-align: center;
+  border: 1px solid rgba(168, 132, 44, 0.5);
   border-radius: 999px;
   background: #fff;
 }
 .dcv-menu-items--compact h4 {
-  font-size: 17px;
+  font-size: 20px;
 }
 .dcv-menu-items--compact .dcv-menu-es {
   margin-top: 1px;
-  font-size: 13px;
+  font-size: 14px;
 }
 @media (max-width: 760px) {
   .dcv-menu-modal {
@@ -7253,12 +7256,12 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
     text-align: left;
   }
   .dcv-menu-head h2 {
-    font-size: 26px;
+    font-size: 28px;
     padding-left: 0;
   }
   .dcv-menu-head p {
     margin-top: 6px;
-    font-size: 9.5px;
+    font-size: 9px;
   }
   .dcv-menu-tabs {
     flex: none;
@@ -7281,6 +7284,7 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
     border-bottom: 2px solid transparent;
     border-radius: 0;
     white-space: nowrap;
+    font-size: 18px;
   }
   .dcv-menu-tabs button small {
     display: none;
@@ -7295,23 +7299,26 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   }
   .dcv-menu-body {
     flex: 1;
-    padding: 8px 22px 44px;
+    padding: 28px 22px 44px;
+  }
+  /* the restaurant's name is already in the title row on top */
+  .dcv-menu-mark {
+    display: none;
   }
   .dcv-menu-items {
     grid-template-columns: 1fr;
   }
   .dcv-menu-items li {
-    padding: 28px 0 30px;
-  }
-  .dcv-menu-items li:last-child:nth-child(odd) {
-    max-width: none;
+    padding: 0 0 34px;
   }
 }
 /* The menu pop-up sits in the page's body, outside .dcv-site, so it brings the fonts and sizing it needs. */
 .dcv-menu-portal {
   --dcv-serif: Georgia, "Times New Roman", serif;
   --dcv-sans: Arial, Helvetica, sans-serif;
-  font-family: var(--dcv-sans);
+  --menu-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --menu-sans: var(--font-montserrat), "Montserrat", Arial, sans-serif;
+  font-family: var(--menu-sans);
   color: #161616;
 }
 .dcv-menu-portal *,
@@ -7322,6 +7329,6 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
 .dcv-menu-portal h2,
 .dcv-menu-portal h3,
 .dcv-menu-portal h4 {
-  font-family: var(--dcv-serif);
-  font-weight: 400;
+  font-family: var(--menu-serif);
+  font-weight: 500;
 }
