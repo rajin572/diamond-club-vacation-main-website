@@ -596,9 +596,95 @@ const NOAM: VenueMenu = {
         },
       ],
     },
+    // Grab & Go, one tab for each display (client 2026-12-12: "separate tabs", one dairy, one meat, one fruit)
     {
-      label: "Fruit & Parfaits",
+      label: "Grab & Go Dairy",
       sections: [
+        {
+          title: "Grab & Go",
+          titleEs: "Selección para llevar",
+          intro: "Double-sealed sandwiches • Refrigerated display",
+          introEs: "Sándwiches con doble sellado • Exhibidor refrigerado",
+          items: [],
+        },
+        {
+          title: "Vegetarian, Dairy & Fish",
+          titleEs: "Vegetariano, lácteos y pescado",
+          items: [
+            {
+              name: "Grilled Vegetable Ciabatta",
+              nameEs: "Chapata de Vegetales al Grill",
+              text: "Grilled seasonal vegetables, chipotle hummus and fresh spinach.",
+              textEs: "Vegetales a la parrilla, hummus de chipotle y espinaca fresca.",
+            },
+            {
+              name: "Smoked Salmon Bagel",
+              nameEs: "Bagel de Salmón Ahumado",
+              text: "Smoked salmon, hard-boiled egg, capers and cream cheese.",
+              textEs: "Salmón ahumado, huevo cocido, alcaparras y queso crema.",
+            },
+            {
+              name: "Mozzarella & Tomato Baguette",
+              nameEs: "Baguette de Mozzarella & Tomate",
+              text: "Fresh mozzarella, ripe tomatoes, arugula and basil dressing.",
+              textEs: "Mozzarella fresca, tomates maduros, arúgula y aderezo de albahaca.",
+            },
+            {
+              name: "Falafel Pita Roll",
+              nameEs: "Pita Roll de Falafel",
+              text: "Artisanal falafel, hummus, pickles and yogurt.",
+              textEs: "Falafel artesanal, hummus, pepinillos y yogur.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Grab & Go Meat",
+      sections: [
+        {
+          title: "Grab & Go",
+          titleEs: "Selección para llevar",
+          intro: "Double-sealed sandwiches • Refrigerated display",
+          introEs: "Sándwiches con doble sellado • Exhibidor refrigerado",
+          items: [],
+        },
+        {
+          title: "Meat Selection",
+          titleEs: "Selección de carnes",
+          items: [
+            {
+              name: "Chicken & Pesto Focaccia",
+              nameEs: "Focaccia de Pollo & Pesto",
+              text: "Grilled chicken, pareve basil pesto and heirloom tomatoes on artisanal focaccia.",
+              textEs: "Pollo a la parrilla, pesto de albahaca parve y tomates heirloom en focaccia artesanal.",
+            },
+            {
+              name: "Grilled Beef Pita Roll",
+              nameEs: "Pita Roll de Res a la Parrilla",
+              text: "Grilled beef, pareve tzatziki, fresh cucumber and red onion.",
+              textEs: "Res a la parrilla, tzatziki parve, pepino fresco y cebolla morada.",
+            },
+            {
+              name: "Grilled Chicken Pita Roll",
+              nameEs: "Pita Roll de Pollo a la Parrilla",
+              text: "Grilled chicken, pareve jocoque, crisp lettuce and tomato.",
+              textEs: "Pollo a la parrilla, jocoque parve, lechuga fresca y tomate.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Grab & Go Fruit",
+      sections: [
+        {
+          title: "Grab & Go",
+          titleEs: "Selección para llevar",
+          intro: "Fresh fruit, chilled parfaits & sweet treats",
+          introEs: "Frutas frescas, parfaits refrigerados y postres",
+          items: [],
+        },
         {
           title: "Fresh Fruit & Parfaits",
           titleEs: "Frutas & Parfaits",
@@ -632,70 +718,6 @@ const NOAM: VenueMenu = {
               nameEs: "Fresas & Crema de Vainilla",
               text: "Fresh strawberries, vanilla cream and delicate tapioca pearls.",
               textEs: "Fresas frescas, crema de vainilla y delicada tapioca.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      label: "Ciabattas & Focaccias",
-      sections: [
-        {
-          title: "Ciabattas & Focaccias",
-          titleEs: "Chapatas & Focaccias",
-          items: [
-            {
-              name: "Grilled Vegetable Ciabatta",
-              nameEs: "Chapata de Vegetales al Grill",
-              text: "Grilled seasonal vegetables, chipotle hummus and fresh spinach.",
-              textEs: "Vegetales a la parrilla, hummus de chipotle y espinaca fresca.",
-            },
-            {
-              name: "Chicken & Pesto Focaccia",
-              nameEs: "Focaccia de Pollo & Pesto",
-              text: "Grilled chicken, basil pesto and heirloom tomatoes on artisanal focaccia.",
-              textEs: "Pollo a la parrilla, pesto de albahaca y tomates heirloom.",
-            },
-            {
-              name: "Mozzarella & Tomato Baguette",
-              nameEs: "Baguette de Mozzarella & Tomate",
-              text: "Fresh mozzarella, ripe tomatoes, arugula and basil dressing.",
-              textEs: "Mozzarella fresca, tomates maduros, arúgula y aderezo de albahaca.",
-            },
-            {
-              name: "Smoked Salmon Bagel",
-              nameEs: "Bagel de Salmón Ahumado",
-              text: "Smoked salmon, hard-boiled egg, capers and cream cheese.",
-              textEs: "Salmón ahumado, huevo cocido, alcaparras y queso crema.",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      label: "Pita Rolls",
-      sections: [
-        {
-          title: "Grilled & Mediterranean Pita Rolls",
-          titleEs: "Pita Rolls",
-          items: [
-            {
-              name: "Grilled Beef Pita Roll",
-              nameEs: "Pita Roll de Res a la Parrilla",
-              text: "Grilled beef, tzatziki, fresh cucumber and red onion.",
-              textEs: "Res a la parrilla, tzatziki, pepino fresco y cebolla morada.",
-            },
-            {
-              name: "Falafel Pita Roll",
-              nameEs: "Pita Roll de Falafel",
-              text: "Artisanal falafel, hummus, pickles and yogurt.",
-              textEs: "Falafel artesanal, hummus, pepinillos y yogur.",
-            },
-            {
-              name: "Grilled Chicken Pita Roll",
-              nameEs: "Pita Roll de Pollo a la Parrilla",
-              text: "Grilled chicken, jocoque, crisp lettuce and tomato.",
-              textEs: "Pollo a la parrilla, jocoque, lechuga fresca y tomate.",
             },
           ],
         },

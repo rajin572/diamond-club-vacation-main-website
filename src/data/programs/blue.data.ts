@@ -8,11 +8,12 @@ export const BLUE_DATA: ProgramData = {
   kicker: "Passover 2027",
   tagline: "Luxury made accessible.",
   heroImage: AllImages.casa2,
-  // The Casa Nizuc Passover 2027 brochure sent by the client (2026-12-08). It shows as the Brochure button on the hotel page.
-  brochure: {
-    title: "Casa Nizuc Passover 2027 Brochure",
-    pdfHref: "/brochures/casa-nizuc-passover-2027.pdf",
-  },
+  // The Casa Nizuc Passover 2027 brochure sent by the client (2026-12-08) is hidden at the client's request (2026-12-12); the PDF is still in
+  // /public/brochures. Take the comment marks off to show the Brochure button again on the program and hotel pages.
+  // brochure: {
+  //   title: "Casa Nizuc Passover 2027 Brochure",
+  //   pdfHref: "/brochures/casa-nizuc-passover-2027.pdf",
+  // },
   card: {
     subtitle: "Luxury made accessible",
     location: "CANCUN MEXICO",
