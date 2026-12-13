@@ -79,6 +79,24 @@ export function CasaNizucAboutPage() {
         </div>
       </section>
 
+      {/* Executive Chef: the photo is a wide banner, so it sits above the words */}
+      <section className="dcv-lp-band dcv-lp-band--white">
+        <div className="dcv-lp-inner dcv-lp-intro">
+          <Image className="dcv-lp-chefphoto" src={page.chef.image} alt={page.chef.title} sizes="(max-width: 1000px) 100vw, 900px" />
+          <h2 className="dcv-lp-title" style={{ marginBottom: 12 }}>
+            {page.chef.title}
+          </h2>
+          <p className="dcv-lp-accent" style={{ marginBottom: 22 }}>
+            {page.chef.subtitle}
+          </p>
+          {page.chef.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="dcv-lp-body">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </section>
+
       {/* Closing line: stay on Marriott, or the dining package */}
       <section className="dcv-lp-photoband">
         <Image src={page.closing.image} alt="" fill sizes="100vw" />

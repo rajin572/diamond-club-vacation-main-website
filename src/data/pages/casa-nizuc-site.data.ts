@@ -328,6 +328,18 @@ export const CASA_NIZUC_ABOUT_PAGE = {
       "Casa Nizuc represents the next chapter in our journey, bringing the Diamond Club experience to a permanent, year-round destination in Cancún.",
     ],
   },
+  // The client's words (2026-12-13), for the year-round About page only; the Passover pages keep their own chef text.
+  chef: {
+    title: "Executive Chef Donny Rogoff",
+    subtitle: "Executive Chef & Director of Food and Beverage | Diamond Club Vacations",
+    paragraphs: [
+      "Redefining luxury kosher hospitality, Chef Donny Rogoff combines culinary artistry, innovation, and international expertise to create extraordinary dining experiences at prestigious luxury destinations worldwide.",
+      "At Aldea Nizuc in Cancún, Chef Rogoff leads the development of distinctive restaurant concepts, creative menus, and the resort’s kosher culinary infrastructure, including back-of-house design, kitchen workflows, and kosher operating procedures.",
+      "With a distinguished background in fine dining, restaurant ownership, and international hospitality, his expertise extends far beyond the kitchen, encompassing culinary development, international logistics, staffing, and large-scale food and beverage operations.",
+      "Driven by passion, precision, and an uncompromising commitment to excellence, Chef Rogoff continues to set new standards in luxury kosher hospitality.",
+    ],
+    image: AllImages.chefDonnyRogoffCard,
+  },
   closing: {
     title: "Your Caribbean Home Away From Home",
     book: "Book Your Stay",

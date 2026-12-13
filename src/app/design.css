@@ -5489,6 +5489,14 @@ html[data-site="guettaway"] .dcv-login-art-guettaway,
 .dcv-lp-intro .dcv-lp-title {
   margin-bottom: 28px;
 }
+/* The wide Executive Chef banner above his words (About page) */
+.dcv-lp-intro .dcv-lp-chefphoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 36px;
+  border-radius: 18px;
+}
 .dcv-lp-lead-title {
   font: 400 clamp(26px, 2.8vw, 34px) / 1.25 var(--dcv-serif);
   margin: 0 0 16px;
