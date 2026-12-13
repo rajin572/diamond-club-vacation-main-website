@@ -8,6 +8,9 @@ import { CasaNizucKashrutBand } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { BOOK_STAY_HREF, CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
+// Hidden for now (2026-12-13). Set to true to show the Executive Chef Donny Rogoff section again.
+const SHOW_CHEF_SECTION = false;
+
 /**
  * About page with the client's words (2026-11-30): the introduction, "Our vision", "The people behind the experience" (Diamond Club Vacations)
  * and the closing line with Book Your Stay (Marriott) and Discover GKDE. The photos and the design are the site's own.
@@ -80,22 +83,24 @@ export function CasaNizucAboutPage() {
       </section>
 
       {/* Executive Chef: the photo is a wide banner, so it sits above the words */}
-      <section className="dcv-lp-band dcv-lp-band--white">
-        <div className="dcv-lp-inner dcv-lp-intro">
-          <Image className="dcv-lp-chefphoto" src={page.chef.image} alt={page.chef.title} sizes="(max-width: 1000px) 100vw, 900px" />
-          <h2 className="dcv-lp-title" style={{ marginBottom: 12 }}>
-            {page.chef.title}
-          </h2>
-          <p className="dcv-lp-accent" style={{ marginBottom: 22 }}>
-            {page.chef.subtitle}
-          </p>
-          {page.chef.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="dcv-lp-body">
-              {paragraph}
+      {SHOW_CHEF_SECTION && (
+        <section className="dcv-lp-band dcv-lp-band--white">
+          <div className="dcv-lp-inner dcv-lp-intro">
+            <Image className="dcv-lp-chefphoto" src={page.chef.image} alt={page.chef.title} sizes="(max-width: 1000px) 100vw, 900px" />
+            <h2 className="dcv-lp-title" style={{ marginBottom: 12 }}>
+              {page.chef.title}
+            </h2>
+            <p className="dcv-lp-accent" style={{ marginBottom: 22 }}>
+              {page.chef.subtitle}
             </p>
-          ))}
-        </div>
-      </section>
+            {page.chef.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="dcv-lp-body">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Closing line: stay on Marriott, or the dining package */}
       <section className="dcv-lp-photoband">
