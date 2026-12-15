@@ -28,9 +28,13 @@ export function ResortDiningCards({
 
   // Supervision and Chef images customized by program
   const isGuettaway = programId === "guettaway" || resortId === "waldorf-astoria" || resortId === "park-hyatt";
+  // Casa Nizuc Passover (Diamond Blue) is under the OU, not One Kosher (client 2026-12-15): the OU symbol replaces Rabbi Hilu's picture.
+  const isBlue = programId === "blue" || resortId === "casa-nizuc";
   const supervisionImage = isGuettaway
     ? AllImages.kosherGettSupervision
-    : AllImages.rabbiNissimHiluOneKosher; // Reserve: Rabbi Hilu in front of the One Kosher wall (client 2026-10-19)
+    : isBlue
+      ? AllImages.casaNizucOuLogo
+      : AllImages.rabbiNissimHiluOneKosher; // Reserve: Rabbi Hilu in front of the One Kosher wall (client 2026-10-19)
   // Chaim Levy is the Guettaway chef only; Diamond Club Reserve (and Blue) go back to Donny Rogoff (client 2026-10-19).
   const chefImage = isGuettaway ? AllImages.chefChaimLevyCard : AllImages.chefDonnyRogoffCard;
   const diningImage = dining.images[0] ?? AllImages.stregis2;
@@ -82,15 +86,21 @@ export function ResortDiningCards({
           >
             <Image
               src={supervisionImage}
-              alt="Kosher Supervision"
+              alt={isBlue ? "Orthodox Union (OU) kosher symbol" : "Kosher Supervision"}
+              className={isBlue ? "dcv-card-img--ou" : undefined}
               sizes="(max-width: 900px) 100vw, 50vw"
               priority={false}
               // The Guettaway banner is a wide wordmark (2048x725): show it whole (contain), never cropped (client 2026-10-19).
-              style={{ objectFit: "cover", objectPosition: isGuettaway ? "center 30%" : "center 20%" }}
+              // The OU symbol is a square: it sits whole in the middle of a white tile (see .dcv-card-img--ou).
+              style={isBlue ? undefined : { objectFit: "cover", objectPosition: isGuettaway ? "center 30%" : "center 20%" }}
             />
             <div className="dcv-body">
               <h3>Kosher Supervision</h3>
-              <p>Glatt Kosher, Cholov Yisroel &amp; Bishul Yisroel under strict rabbinical supervision.</p>
+              <p>
+                {isBlue
+                  ? "Glatt Kosher (Beit Yosef) · Chalav Yisroel, under the strict supervision of the Orthodox Union (OU)."
+                  : "Glatt Kosher, Cholov Yisroel & Bishul Yisroel under strict rabbinical supervision."}
+              </p>
               <span className="dcv-link">View Supervision →</span>
             </div>
           </article>

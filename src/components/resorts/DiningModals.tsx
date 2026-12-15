@@ -42,6 +42,9 @@ export function KosherSupervisionModal({ isOpen, onClose, programId }: DiningMod
     programId === "waldorf-astoria" ||
     programId === "park-hyatt";
 
+  // Casa Nizuc Passover (Diamond Blue): the Orthodox Union pop-up of the year-round Casa Nizuc, in place of One Kosher (client 2026-12-15)
+  const isBlue = programId === "blue";
+
   return (
     <div
       className="dcv-brochure-overlay"
@@ -50,7 +53,7 @@ export function KosherSupervisionModal({ isOpen, onClose, programId }: DiningMod
       onClick={onClose}
     >
       <div
-        className="dcv-brochure-modal dcv-dining-popup-modal"
+        className={`dcv-brochure-modal dcv-dining-popup-modal${isBlue ? " dcv-ou-modal" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -62,7 +65,31 @@ export function KosherSupervisionModal({ isOpen, onClose, programId }: DiningMod
           <X size={20} />
         </button>
 
-        {isGuettaway ? (
+        {isBlue ? (
+          <>
+            <div className="dcv-brochure-header">
+              <div className="dcv-brochure-kicker">PASSOVER 2027 · CASA NIZUC</div>
+              <h2 className="dcv-brochure-title">Kosher Supervision</h2>
+              <p className="dcv-brochure-sub">Under the strict supervision of the Orthodox Union (OU)</p>
+            </div>
+
+            <div className="dcv-brochure-preview-wrap" data-lenis-prevent>
+              <div className="dcv-ou-logo-wrap">
+                <Image src={AllImages.casaNizucOuLogo} alt="Orthodox Union (OU) kosher symbol" width={150} height={150} priority />
+              </div>
+
+              <div className="dcv-dining-modal-bio">
+                <p>Glatt Kosher (Beit Yosef) · Chalav Yisroel</p>
+              </div>
+
+              <div className="dcv-dining-modal-footer">
+                <button type="button" className="dcv-btn dcv-btn--primary" onClick={onClose}>
+                  Close
+                </button>
+              </div>
+            </div>
+          </>
+        ) : isGuettaway ? (
           /* GUETTAWAY KASHRUS: the client's message of 2026-10-22, word for word (Rabbi Nesanel Sommer, Rabbi Avrum Kahan as Head Mashgiach) */
           <>
             <div className="dcv-brochure-header">

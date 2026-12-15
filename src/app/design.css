@@ -3592,6 +3592,16 @@ html[data-site="guettaway"] .dcv-only-guettaway--block {
   object-position: center top;
 }
 
+/* The OU symbol on the Casa Nizuc Passover Kosher Supervision card: a white tile with the symbol whole in the middle (client 2026-12-15) */
+.dcv-dining-blocks .dcv-card img.dcv-card-img--ou {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  padding: 36px;
+  box-sizing: border-box;
+  border: 1px solid #ece6d6;
+}
+
 /* Serves / Hours lines on dining cards */
 .dcv-card-meta {
   list-style: none;
