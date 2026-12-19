@@ -1746,6 +1746,12 @@ html[data-site="guettaway"] .dcv-only-guettaway--block {
 .dcv-contact-grid--wide .dcv-contact-value {
   overflow-wrap: normal;
 }
+/* one card (Casa Nizuc: the email): centred, not stretched */
+.dcv-contact-grid--1 {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 380px;
+  margin: 0 auto;
+}
 /* three cards (Guettaway): narrower, so they do not stretch */
 .dcv-contact-grid--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));

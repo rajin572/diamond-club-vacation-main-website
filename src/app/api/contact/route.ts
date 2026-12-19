@@ -12,16 +12,18 @@ const schema = z.object({
   phone: z.string().trim().min(1).max(60),
   subject: z.string().trim().max(300).optional().default(""),
   message: z.string().trim().min(1).max(5000),
+  // Sent by the Casa Nizuc Contact Us page (/casa-nizuc/contact): the message goes to the Casa Nizuc inbox.
+  program: z.literal("casanizuc").optional(),
 });
 
 export async function POST(request: Request) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Please check the form and try again." }, { status: 400 });
 
-  const { fullName, email, phone, subject, message } = parsed.data;
+  const { fullName, email, phone, subject, message, program } = parsed.data;
   const brand = emailBrandFor(request);
   const rows: DetailRow[] = [
-    ["Experience", brandName(brand)],
+    ["Experience", program === "casanizuc" ? "Casa Nizuc by Diamond Club Vacations" : brandName(brand)],
     ["Full name", fullName],
     ["Email", email],
     ["Phone", phone],
@@ -31,7 +33,7 @@ export async function POST(request: Request) {
 
   try {
     const admin = adminEmail("contact", fullName, rows, brand);
-    await sendMail({ to: getAdminEmail(undefined, brand === "guettaway"), replyTo: email, fromName: brandName(brand), attachments: emailAttachments(brand), ...admin });
+    await sendMail({ to: program === "casanizuc" ? getAdminEmail("blue") : getAdminEmail(undefined, brand === "guettaway"), replyTo: email, fromName: brandName(brand), attachments: emailAttachments(brand), ...admin });
   } catch (error) {
     console.error("[contact] admin email failed", error);
     return NextResponse.json({ error: "We could not send your message. Please try again." }, { status: 500 });

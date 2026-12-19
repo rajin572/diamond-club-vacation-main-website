@@ -20,6 +20,16 @@ export const CONTACT_DETAILS = {
 export const CASA_NIZUC_INSTAGRAM = [{ label: "casanizuckosher", href: "https://www.instagram.com/casanizuckosher" }];
 
 /**
+ * The year-round Casa Nizuc Contact Us page (/casa-nizuc/contact): the Casa Nizuc inbox and the Casa Nizuc Instagram account, the same ones the
+ * year-round pages use elsewhere. The email is the "blue" inbox of `PROGRAM_ADMIN` in `src/lib/email/mailer.ts` (server only, so it is repeated here;
+ * change both together).
+ */
+export const CASA_NIZUC_CONTACT_DETAILS = {
+  email: "Casanizuc@dcvacations.com",
+  instagram: CASA_NIZUC_INSTAGRAM,
+};
+
+/**
  * The Passover programs Diamond Club Reserve and Diamond Blue (their Inquire pages): the same phone numbers, address and Instagram as the
  * main Contact Us page, but their own email and website (client 2026-10-22, from the Passover brochure: "Web: www.dcpassovervacations.com,
  * Email: Info@dcpassovervacations.com").
@@ -62,16 +72,19 @@ export function InstagramIcon({ size = 20 }: { size?: number }) {
  * The contact details as cards (icon and value, no labels) with the Instagram account under them. The Guettaway program
  * (`guettaway`) has its own: its WhatsApp number, email, website and Instagram. Reserve and Blue (`passover`) use the Diamond Club numbers with their own email and website.
  */
-export type ContactVariant = "main" | "passover" | "guettaway";
+export type ContactVariant = "main" | "passover" | "guettaway" | "casanizuc";
 
 export function ContactDetails({ variant = "main" }: { variant?: ContactVariant }) {
   const guettaway = variant === "guettaway";
   const passover = variant === "passover";
+  const casaNizuc = variant === "casanizuc";
   const email = passover ? PASSOVER_CONTACT_DETAILS.email : CONTACT_DETAILS.email;
   const website = passover ? PASSOVER_CONTACT_DETAILS.website : CONTACT_DETAILS.website;
   const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-  const cards = guettaway
+  const cards = casaNizuc
+    ? [{ key: "email", href: `mailto:${CASA_NIZUC_CONTACT_DETAILS.email}`, external: false, label: undefined, icon: <Mail size={24} aria-hidden="true" />, green: false, lines: [CASA_NIZUC_CONTACT_DETAILS.email] }]
+    : guettaway
     ? [
         { key: "whatsapp", href: GUETTAWAY_CONTACT_DETAILS.whatsapp.href, external: true, label: `WhatsApp ${GUETTAWAY_CONTACT_DETAILS.whatsapp.display}`, icon: <WhatsAppIcon size={24} />, green: true, lines: [GUETTAWAY_CONTACT_DETAILS.whatsapp.display] },
         { key: "email", href: `mailto:${GUETTAWAY_CONTACT_DETAILS.email}`, external: false, label: undefined, icon: <Mail size={24} aria-hidden="true" />, green: false, lines: [GUETTAWAY_CONTACT_DETAILS.email] },
@@ -84,11 +97,11 @@ export function ContactDetails({ variant = "main" }: { variant?: ContactVariant 
         { key: "website", href: website.href, external: true, label: undefined, icon: <Globe size={24} aria-hidden="true" />, green: false, lines: [website.display] },
         { key: "address", href: CONTACT_DETAILS.addressHref, external: true, label: undefined, icon: <MapPin size={24} aria-hidden="true" />, green: false, lines: CONTACT_DETAILS.address },
       ];
-  const accounts = guettaway ? GUETTAWAY_CONTACT_DETAILS.instagram : CONTACT_DETAILS.instagram;
+  const accounts = casaNizuc ? CASA_NIZUC_CONTACT_DETAILS.instagram : guettaway ? GUETTAWAY_CONTACT_DETAILS.instagram : CONTACT_DETAILS.instagram;
 
   return (
     <section className="dcv-contact-panel" aria-label="Contact details">
-      <div className={cards.length === 3 ? "dcv-contact-grid dcv-contact-grid--3" : cards.length === 5 ? (passover ? "dcv-contact-grid dcv-contact-grid--wide" : "dcv-contact-grid dcv-contact-grid--5") : "dcv-contact-grid"}>
+      <div className={cards.length === 1 ? "dcv-contact-grid dcv-contact-grid--1" : cards.length === 3 ? "dcv-contact-grid dcv-contact-grid--3" : cards.length === 5 ? (passover ? "dcv-contact-grid dcv-contact-grid--wide" : "dcv-contact-grid dcv-contact-grid--5") : "dcv-contact-grid"}>
         {cards.map((card) => (
           <a key={card.key} className="dcv-contact-item" href={card.href} aria-label={card.label} {...(card.external ? external : {})}>
             <span className={card.green ? "dcv-contact-icon dcv-contact-icon--whatsapp" : "dcv-contact-icon"}>{card.icon}</span>

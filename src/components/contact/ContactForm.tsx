@@ -5,9 +5,12 @@ import type { ChangeEvent, FormEvent } from "react";
 import Link from "next/link";
 import { Send, CheckCircle2 } from "lucide-react";
 import { ContactDetails } from "./ContactDetails";
+import { CASA_NIZUC_HREF } from "@/lib/routes";
 
 /** The contact form is always about the brand as a whole; the field is shown but cannot be changed. */
 const CONTACT_EXPERIENCE = "Diamond Club Vacations";
+/** The Casa Nizuc Contact Us page (client 2026-12-19): the same form, with this experience, and its message goes to the Casa Nizuc inbox. */
+const CONTACT_EXPERIENCE_CASA_NIZUC = "Casa Nizuc by Diamond Club Vacations";
 /** Shown instead on guettaways.com (CSS, keyed on <html data-site>). */
 const CONTACT_EXPERIENCE_GUETTAWAY = "Guettaway a Diamond Club Production";
 
@@ -19,7 +22,7 @@ interface ContactValues {
   message: string;
 }
 
-export function ContactForm() {
+export function ContactForm({ casaNizuc = false }: { casaNizuc?: boolean }) {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -63,7 +66,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(casaNizuc ? { ...values, program: "casanizuc" } : values),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => null);
@@ -90,8 +93,8 @@ export function ContactForm() {
             Your message has been received. A member of our concierge team will reach out to you shortly.
           </p>
           <p style={{ marginTop: 28 }}>
-            <Link className="dcv-btn" href="/">
-              Back to Home
+            <Link className="dcv-btn" href={casaNizuc ? CASA_NIZUC_HREF : "/"}>
+              {casaNizuc ? "Back to Casa Nizuc" : "Back to Home"}
             </Link>
           </p>
         </div>
@@ -101,26 +104,34 @@ export function ContactForm() {
 
   return (
     <main className="dcv-inquiry-shell">
-      <div style={{ textAlign: "center", marginBottom: 32 }}>
-        <div className="dcv-kicker" style={{ marginBottom: 8 }}>
-          <span data-hide-on="guettaway">DIAMOND CLUB VACATIONS</span>
-          <span className="dcv-only-guettaway">GUETTAWAY A DIAMOND CLUB PRODUCTION</span>
+      {casaNizuc ? (
+        // The page has its own banner; only the Casa Nizuc email and Instagram go above the form.
+        <ContactDetails variant="casanizuc" />
+      ) : (
+        <>
+        <div style={{ textAlign: "center", marginBottom: 32 }}>
+          <div className="dcv-kicker" style={{ marginBottom: 8 }}>
+            <span data-hide-on="guettaway">DIAMOND CLUB VACATIONS</span>
+            <span className="dcv-only-guettaway">GUETTAWAY A DIAMOND CLUB PRODUCTION</span>
+          </div>
+          <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", margin: "0 0 10px", fontFamily: "var(--dcv-serif)" }}>
+            Contact Us
+          </h1>
+          <p style={{ color: "#666", maxWidth: 540, margin: "0 auto", fontSize: 15 }}>
+            Have questions about our programs, destinations, or bespoke services? Send us a message and our team will get back to you promptly.
+          </p>
         </div>
-        <h1 style={{ fontSize: "clamp(28px, 4vw, 42px)", margin: "0 0 10px", fontFamily: "var(--dcv-serif)" }}>
-          Contact Us
-        </h1>
-        <p style={{ color: "#666", maxWidth: 540, margin: "0 auto", fontSize: 15 }}>
-          Have questions about our programs, destinations, or bespoke services? Send us a message and our team will get back to you promptly.
-        </p>
-      </div>
 
-      {/* guettaways.com shows Guettaway's own contact details instead of Diamond Club's (CSS, keyed on <html data-site>). */}
-      <div data-hide-on="guettaway">
-        <ContactDetails />
-      </div>
-      <div className="dcv-only-guettaway dcv-only-guettaway--block">
-        <ContactDetails variant="guettaway" />
-      </div>
+        {/* guettaways.com shows Guettaway's own contact details instead of Diamond Club's (CSS, keyed on <html data-site>). */}
+        <div data-hide-on="guettaway">
+          <ContactDetails />
+        </div>
+        <div className="dcv-only-guettaway dcv-only-guettaway--block">
+          <ContactDetails variant="guettaway" />
+        </div>
+
+        </>
+      )}
 
       <form onSubmit={onSubmit} noValidate style={{ maxWidth: 720, margin: "0 auto" }}>
         <div className="dcv-formgrid">
@@ -128,10 +139,16 @@ export function ContactForm() {
             Experience
             <div className="dcv-locked-experience">
               <span className="dcv-locked-text">
-                <span data-hide-on="guettaway">{CONTACT_EXPERIENCE}</span>
-                <span className="dcv-only-guettaway">{CONTACT_EXPERIENCE_GUETTAWAY}</span>
+                {casaNizuc ? (
+                  CONTACT_EXPERIENCE_CASA_NIZUC
+                ) : (
+                  <>
+                    <span data-hide-on="guettaway">{CONTACT_EXPERIENCE}</span>
+                    <span className="dcv-only-guettaway">{CONTACT_EXPERIENCE_GUETTAWAY}</span>
+                  </>
+                )}
               </span>
-              <input type="hidden" name="experience" value={CONTACT_EXPERIENCE} />
+              <input type="hidden" name="experience" value={casaNizuc ? CONTACT_EXPERIENCE_CASA_NIZUC : CONTACT_EXPERIENCE} />
             </div>
           </label>
 

@@ -10,7 +10,7 @@ import { getMealsForVenue, type DiningVenue } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CasaNizucMenuButton } from "./CasaNizucMenuModal";
 import { CasaNizucOuSupervision, SHOW_OU_SUPERVISION } from "./CasaNizucOuSupervision";
-import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
+import { CASA_NIZUC_CONTACT_HREF, CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
 
 /** Client 2026-12-07: the reservation form came off the restaurant pages (text centred). Set to true to bring it back. */
 const SHOW_RESERVATION_FORM = false;
@@ -44,7 +44,7 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
                   Book your table
                 </a>
               ) : (
-                <Link className="dcv-btn" href="/contact">
+                <Link className="dcv-btn" href={CASA_NIZUC_CONTACT_HREF}>
                   Book your table
                 </Link>
               )
@@ -208,8 +208,8 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
                     Book your table
                   </a>
                 ) : (
-                  /* No reservation platform link from the client yet: goes to the contact page until `reservationUrl` is set */
-                  <Link className="dcv-btn" href="/contact">
+                  /* No reservation platform link from the client yet: goes to the Casa Nizuc contact page until `reservationUrl` is set */
+                  <Link className="dcv-btn" href={CASA_NIZUC_CONTACT_HREF}>
                     Book your table
                   </Link>
                 ))}

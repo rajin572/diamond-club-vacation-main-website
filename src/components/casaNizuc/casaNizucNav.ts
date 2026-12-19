@@ -4,6 +4,9 @@ import { CASA_NIZUC_HREF, WEDDINGS_HREF } from "@/lib/routes";
 /** The About page of the year-round Casa Nizuc: the "About" links of the header and footer lead here on the Casa Nizuc pages (client 2026-11-30). */
 export const CASA_NIZUC_ABOUT_HREF = `${CASA_NIZUC_HREF}/about`;
 
+/** The Casa Nizuc Contact Us page: the "Contact" link of the footer and the restaurants' booking buttons lead here on the Casa Nizuc pages. It has the Casa Nizuc header (logo and Marriott Bonvoy), email and Instagram. */
+export const CASA_NIZUC_CONTACT_HREF = `${CASA_NIZUC_HREF}/contact`;
+
 /** "Book Your Stay" opens Casa Nizuc's official Marriott page (URL from the client, 2026-11-22). */
 export const BOOK_STAY_HREF = "https://www.marriott.com/en-us/hotels/cunan-casa-nizuc-a-tribute-portfolio-resort/overview/";
 

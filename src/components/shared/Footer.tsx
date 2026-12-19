@@ -2,6 +2,7 @@ import Link from "next/link";
 import { TERMS_FOOTER_HREF } from "@/lib/routes";
 import FooterCasaNizucMark from "./FooterCasaNizucMark";
 import FooterAboutLink from "./FooterAboutLink";
+import FooterContactLink from "./FooterContactLink";
 import FooterSocial from "./FooterSocial";
 import { FOOTER_BLURB, FOOTER_COLUMNS } from "./nav.data";
 import TermsFooterLink from "./TermsFooterLink";
@@ -37,6 +38,8 @@ export function Footer() {
                 <span key={`${column.title}-${link.label}-${link.href}`} className="dcv-only-guettaway dcv-only-guettaway--block">
                   <Link href={link.href}>{link.label}</Link>
                 </span>
+              ) : link.href === "/contact" && link.label === "Contact" ? (
+                <FooterContactLink key={`${column.title}-${link.label}`} label={link.label} hiddenOn={link.hiddenOn?.join(" ")} />
               ) : link.href === "/about" ? (
                 <FooterAboutLink key={`${column.title}-${link.label}`} label={link.label} hiddenOn={link.hiddenOn?.join(" ")} />
               ) : (
