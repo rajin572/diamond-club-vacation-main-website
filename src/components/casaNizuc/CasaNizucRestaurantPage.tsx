@@ -6,7 +6,8 @@ import { CASA_NIZUC_MENUS } from "@/data/pages/casa-nizuc-menus.data";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucReservationForm } from "./CasaNizucReservationForm";
-import { getMealsForVenue, type DiningVenue } from "./casaNizucDining";
+import { CasaNizucReserveButton } from "./CasaNizucReserveButton";
+import { getMealsForVenue, OPENTABLE_RIDS, type DiningVenue } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CasaNizucMenuButton } from "./CasaNizucMenuModal";
 import { CasaNizucOuSupervision, SHOW_OU_SUPERVISION } from "./CasaNizucOuSupervision";
@@ -24,6 +25,18 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
   const ofek = venue.slug === "ofek" ? CASA_NIZUC_PAGE.gkde.ofek : null;
   // A restaurant with its menu on the site opens it in a pop-up with tabs (client 2026-12-10); the others keep the plain menu section.
   const menu = CASA_NIZUC_MENUS[venue.slug];
+  // "Book your table": the restaurant's OpenTable booking in a pop-up (client 2026-12-22); without an OpenTable id, the Casa Nizuc contact page.
+  const rid = OPENTABLE_RIDS[venue.slug];
+  const bookTable = (className: string) =>
+    rid ? (
+      <CasaNizucReserveButton rid={rid} restaurant={venue.title} className={className}>
+        Book your table
+      </CasaNizucReserveButton>
+    ) : (
+      <Link className={className} href={CASA_NIZUC_CONTACT_HREF}>
+        Book your table
+      </Link>
+    );
 
   return (
     <>
@@ -39,14 +52,8 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
                 <a className="dcv-btn" href="#reserve">
                   Book your table
                 </a>
-              ) : venue.reservationUrl ? (
-                <a className="dcv-btn" href={venue.reservationUrl} target="_blank" rel="noopener noreferrer">
-                  Book your table
-                </a>
               ) : (
-                <Link className="dcv-btn" href={CASA_NIZUC_CONTACT_HREF}>
-                  Book your table
-                </Link>
+                bookTable("dcv-btn")
               )
             ) : (
               <a className="dcv-btn" href="#hours">
@@ -202,18 +209,8 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
                 Choose your date, time and number of guests, add any special requests, and our team will confirm your table by email.
               </p>
               {/* "Book your stay" became "Book your table" and the "hotel accommodations are separate" line was removed (client 2026-12-07) */}
-              {!SHOW_RESERVATION_FORM &&
-                (venue.reservationUrl ? (
-                  <a className="dcv-btn" href={venue.reservationUrl} target="_blank" rel="noopener noreferrer">
-                    Book your table
-                  </a>
-                ) : (
-                  /* No reservation platform link from the client yet: goes to the Casa Nizuc contact page until `reservationUrl` is set */
-                  <Link className="dcv-btn" href={CASA_NIZUC_CONTACT_HREF}>
-                    Book your table
-                  </Link>
-                ))}
-              {SHOW_RESERVATION_FORM && !venue.reservationUrl && (
+              {!SHOW_RESERVATION_FORM && bookTable("dcv-btn")}
+              {SHOW_RESERVATION_FORM && !rid && (
                 <a className="dcv-btn dcv-btn--ghost" href="#reserve-form">
                   Book your table
                 </a>
@@ -221,13 +218,7 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
             </div>
             {SHOW_RESERVATION_FORM && (
               <div id="reserve-form">
-                {venue.reservationUrl ? (
-                  <a className="dcv-btn" href={venue.reservationUrl} target="_blank" rel="noopener noreferrer">
-                    Book your table
-                  </a>
-                ) : (
-                  <CasaNizucReservationForm restaurant={venue.title} />
-                )}
+                {rid ? bookTable("dcv-btn") : <CasaNizucReservationForm restaurant={venue.title} />}
               </div>
             )}
           </div>

@@ -7381,6 +7381,95 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
     padding: 0 0 34px;
   }
 }
+/* "Book your table" pop-up (CasaNizucReserveButton): the OpenTable widget in a frame, under a gold-lined heading. */
+.dcv-reserve-modal {
+  max-width: 440px;
+  height: auto;
+  background: #faf7f1;
+  border-color: rgba(228, 189, 96, 0.45);
+  border-radius: 22px;
+}
+.dcv-reserve-head {
+  padding: 30px 64px 20px 30px;
+  background: linear-gradient(180deg, #f3e8cf 0%, #ead9b3 100%);
+  border-bottom: 1px solid rgba(184, 129, 36, 0.35);
+}
+.dcv-reserve-head p {
+  margin: 0 0 6px;
+  font: 600 11px / 1 var(--menu-sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a5d12;
+}
+.dcv-reserve-head h2 {
+  margin: 0;
+  font: 500 32px / 1.05 var(--menu-serif);
+  color: #3a2e1a;
+}
+.dcv-reserve-head span {
+  display: block;
+  margin-top: 8px;
+  font: 400 13px / 1.4 var(--menu-sans);
+  color: #6b5a3a;
+}
+.dcv-reserve-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  background: #fff;
+}
+.dcv-reserve-loading {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 13px / 1 var(--menu-sans);
+  letter-spacing: 0.08em;
+  color: #8a7a5a;
+}
+.dcv-reserve-frame {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(100%, 280px);
+  height: 270px;
+  margin: 8px auto 12px;
+  border: 0;
+  background: transparent;
+}
+/* The whole OpenTable booking page in the frame (FRAME_BOOKING_PAGE): a wide, tall pop-up. */
+.dcv-reserve-modal--booking {
+  max-width: 760px;
+  height: min(92vh, 780px);
+}
+.dcv-reserve-modal--booking .dcv-reserve-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.dcv-reserve-foot {
+  margin: 0;
+  padding: 12px 24px 14px;
+  text-align: center;
+  font: 400 12px / 1.4 var(--menu-sans);
+  color: #6b5a3a;
+  border-top: 1px solid rgba(184, 129, 36, 0.25);
+}
+.dcv-reserve-foot a {
+  color: #8a5d12;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .dcv-reserve-head {
+    padding: 24px 60px 16px 22px;
+  }
+  .dcv-reserve-head h2 {
+    font-size: 28px;
+  }
+}
 /* The menu pop-up sits in the page's body, outside .dcv-site, so it brings the fonts and sizing it needs. */
 .dcv-menu-portal {
   --dcv-serif: Georgia, "Times New Roman", serif;

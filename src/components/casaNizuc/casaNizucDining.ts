@@ -3,6 +3,16 @@ import { CASA_NIZUC_HREF } from "@/lib/routes";
 
 /** One restaurant of the Dining page. `menuUrl` (a menu PDF) and `reservationUrl` (the restaurant's reservation platform) are filled in when the client sends them. */
 export type DiningVenue = (typeof CASA_NIZUC_PAGE.dining.venues)[number] & { menuUrl?: string; reservationUrl?: string };
+/**
+ * OpenTable restaurant ids by restaurant slug (client 2026-12-22). "Book your table" opens that restaurant's OpenTable booking in a pop-up;
+ * a restaurant without an id sends the guest to the Casa Nizuc contact page. Ashan's id (1561087) is assumed from the OpenTable menus the
+ * client sent, Zait's (1561099) the client named. Add the other restaurants' ids here when they send them.
+ */
+export const OPENTABLE_RIDS: Record<string, string> = {
+  ashan: "1561087",
+  zait: "1561099",
+};
+
 export type DiningMeal = (typeof CASA_NIZUC_PAGE.dining.meals)[number];
 
 /**
