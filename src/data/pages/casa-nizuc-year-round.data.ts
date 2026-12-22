@@ -130,7 +130,12 @@ export const CASA_NIZUC_PAGE = {
         tagline: "An Immersive Steakhouse Experience.",
         text: "Discover an extraordinary steakhouse where sophisticated cuisine meets a futuristic dining environment. Featuring exceptional cuts, inspired presentations, and a distinctive atmosphere, Ashan introduces an exciting new dimension to the steakhouse experience.",
         image: AllImages.casaNizucDiningAshan,
-        gallery: [AllImages.casaNizucDiningAshan, AllImages.casaNizucAshanRender],
+        // The client's Ashan photos (2026-12-22) after the dining room; the render stays last.
+        gallery: [
+          AllImages.casaNizucDiningAshan, AllImages.casaNizucAshanDiningRoom, AllImages.casaNizucAshanSign, AllImages.casaNizucAshanTuna,
+          AllImages.casaNizucAshanTable, AllImages.casaNizucAshanDessert, AllImages.casaNizucAshanLamps, AllImages.casaNizucAshanSculpture,
+          AllImages.casaNizucAshanRender,
+        ],
         kosherInfo: "Kosher · Glatt Kosher, Beit Yosef",
         kosherBadge: "Glatt Kosher",
         location: "Inside Casa Nizuc Resort & Spa, Aldea Nizuc, Cancún.",

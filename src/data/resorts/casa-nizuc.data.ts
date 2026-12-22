@@ -879,7 +879,11 @@ const CASA_NIZUC_RAW: ResortData = {
         image: AllImages.casaNizucDiningAshan,
         description: "The Temple of Taste. Experience premium steaks with perfect texture and smoky flavors in a natural Eden. Nature and cuisine intertwine here for an unforgettable sensory journey. Enjoy to the last bite!",
         stats: [{ label: "Serves", value: "Lunch and dinner" }, { label: "Dress Code", value: "Formal" }],
-        gallery: [AllImages.casaNizucDiningAshan],
+        // The client's Ashan photos (2026-12-22): the room only, the dishes are from the year-round menu.
+        gallery: [
+          AllImages.casaNizucDiningAshan, AllImages.casaNizucAshanDiningRoom, AllImages.casaNizucAshanSign,
+          AllImages.casaNizucAshanTable, AllImages.casaNizucAshanLamps, AllImages.casaNizucAshanSculpture,
+        ],
       },
       {
         id: "zait",

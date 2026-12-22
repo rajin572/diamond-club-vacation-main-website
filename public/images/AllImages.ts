@@ -647,6 +647,13 @@ import casaNizucTowerNight from "./mainDesign/casa-nizuc-tower-night.webp";
 import casaNizucTowerDay from "./mainDesign/casa-nizuc-tower-day.webp";
 import casaNizucHeroWide from "./mainDesign/casa-nizuc-hero-wide.webp";
 import casaNizucAshanRender from "./mainDesign/casa-nizuc-ashan-render.webp";
+import casaNizucAshanDiningRoom from "./mainDesign/casa-nizuc-ashan-dining-room.webp";
+import casaNizucAshanSign from "./mainDesign/casa-nizuc-ashan-sign.webp";
+import casaNizucAshanTuna from "./mainDesign/casa-nizuc-ashan-tuna.webp";
+import casaNizucAshanTable from "./mainDesign/casa-nizuc-ashan-table.webp";
+import casaNizucAshanDessert from "./mainDesign/casa-nizuc-ashan-dessert.webp";
+import casaNizucAshanLamps from "./mainDesign/casa-nizuc-ashan-lamps.webp";
+import casaNizucAshanSculpture from "./mainDesign/casa-nizuc-ashan-sculpture.webp";
 import casaNizucMayimBuffet from "./mainDesign/casa-nizuc-mayim-buffet.webp";
 import casaNizucGkdeDining from "./mainDesign/casa-nizuc-gkde-dining.webp";
 import casaNizucOfekRooftop from "./mainDesign/casa-nizuc-ofek-rooftop.webp";
@@ -1575,6 +1582,13 @@ export const AllImages = {
   casaNizucTowerDay,
   casaNizucHeroWide,
   casaNizucAshanRender,
+  casaNizucAshanDiningRoom,
+  casaNizucAshanSign,
+  casaNizucAshanTuna,
+  casaNizucAshanTable,
+  casaNizucAshanDessert,
+  casaNizucAshanLamps,
+  casaNizucAshanSculpture,
   casaNizucMayimBuffet,
   casaNizucGkdeDining,
   casaNizucOfekRooftop,
