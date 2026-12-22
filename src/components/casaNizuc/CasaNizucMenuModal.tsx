@@ -17,6 +17,7 @@ interface MenuButtonProps {
 /**
  * "View menu": opens the restaurant's menu in a pop-up like the kosher supervision one, with a tab for each part of the menu (sushi, grill,
  * desserts...) instead of a PDF (client 2026-12-10). Mouse and keyboard: arrows, Home and End move between the tabs, Escape closes.
+ * It opens in English and has an English / Español switch (client 2026-12-22); what the menu has no Spanish for stays in English.
  */
 export function CasaNizucMenuButton({
   menu,
@@ -27,6 +28,7 @@ export function CasaNizucMenuButton({
   const id = useId();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState(0);
+  const [lang, setLang] = useState<"en" | "es">("en");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const body = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -72,6 +74,9 @@ export function CasaNizucMenuButton({
   };
 
   const current = menu.tabs[tab];
+  const es = lang === "es";
+  // The Spanish text when the switch is on Español and the menu has it, else the English.
+  const t = (en: string, spanish?: string) => (es && spanish ? spanish : en);
 
   return (
     <>
@@ -79,7 +84,10 @@ export function CasaNizucMenuButton({
         type="button"
         ref={opener}
         className={className}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setLang("en");
+          setOpen(true);
+        }}
         aria-haspopup="dialog"
       >
         {children}
@@ -104,7 +112,7 @@ export function CasaNizucMenuButton({
                   type="button"
                   className="dcv-brochure-close"
                   onClick={() => setOpen(false)}
-                  aria-label="Close menu"
+                  aria-label={es ? "Cerrar menú" : "Close menu"}
                 >
                   <X size={20} />
                 </button>
@@ -112,7 +120,15 @@ export function CasaNizucMenuButton({
                 <aside className="dcv-menu-side">
                   <header className="dcv-menu-head">
                     <h2 id={`${id}-title`}>{menu.title}</h2>
-                    <p>{menu.subtitle}</p>
+                    <p>{t(menu.subtitle, menu.subtitleEs)}</p>
+                    <div className="dcv-menu-lang" role="group" aria-label="Language / Idioma">
+                      <button type="button" lang="en" aria-pressed={!es} onClick={() => setLang("en")}>
+                        English
+                      </button>
+                      <button type="button" lang="es" aria-pressed={es} onClick={() => setLang("es")}>
+                        Español
+                      </button>
+                    </div>
                   </header>
 
                   <div
@@ -139,7 +155,7 @@ export function CasaNizucMenuButton({
                         <small aria-hidden="true">
                           {String(index + 1).padStart(2, "0")}
                         </small>
-                        {item.label}
+                        {t(item.label, item.labelEs)}
                       </button>
                     ))}
                   </div>
@@ -147,7 +163,9 @@ export function CasaNizucMenuButton({
                   <footer className="dcv-menu-foot">
                     {showSupervision && (
                       <p>
-                        Under the strict supervision of the Orthodox Union (OU)
+                        {es
+                          ? "Bajo la estricta supervisión de la Orthodox Union (OU)"
+                          : "Under the strict supervision of the Orthodox Union (OU)"}
                       </p>
                     )}
                     <p>{menu.footer}</p>
@@ -159,27 +177,21 @@ export function CasaNizucMenuButton({
                   role="tabpanel"
                   id={`${id}-panel`}
                   aria-labelledby={`${id}-tab-${tab}`}
+                  lang={lang}
                   ref={body}
                   data-lenis-prevent
                 >
                   <p className="dcv-menu-mark">
                     <strong>{menu.wordmark ?? menu.title.toUpperCase()}</strong>
-                    <span>at Casa Nizuc</span>
+                    <span>{es ? "en Casa Nizuc" : "at Casa Nizuc"}</span>
                   </p>
+                  {menu.kicker && <p className="dcv-menu-kicker">{t(menu.kicker, menu.kickerEs)}</p>}
                   {current.sections.map((section) => (
                     <section key={section.title} className="dcv-menu-section">
-                      <h3>{section.title}</h3>
-                      {section.titleEs && (
-                        <p className="dcv-menu-es">{section.titleEs}</p>
-                      )}
+                      <h3>{t(section.title, section.titleEs)}</h3>
                       <span className="dcv-menu-rule" aria-hidden="true" />
                       {section.intro && (
-                        <p className="dcv-menu-text">{section.intro}</p>
-                      )}
-                      {section.introEs && (
-                        <p className="dcv-menu-es dcv-menu-es--text">
-                          {section.introEs}
-                        </p>
+                        <p className="dcv-menu-text">{t(section.intro, section.introEs)}</p>
                       )}
                       {section.items.length > 0 && (
                         <ul
@@ -191,24 +203,26 @@ export function CasaNizucMenuButton({
                         >
                           {section.items.map((item) => (
                             <li key={item.name}>
-                              <h4>{item.name}</h4>
-                              {item.nameEs && (
-                                <p className="dcv-menu-es">{item.nameEs}</p>
-                              )}
+                              <div className="dcv-menu-row">
+                                <h4>{t(item.name, item.nameEs)}</h4>
+                                {item.price && <span className="dcv-menu-price">{item.price}</span>}
+                              </div>
                               {item.text && (
-                                <p className="dcv-menu-text">{item.text}</p>
-                              )}
-                              {item.textEs && (
-                                <p className="dcv-menu-es dcv-menu-es--text">
-                                  {item.textEs}
+                                <p className="dcv-menu-text">
+                                  {t(item.text, item.textEs)}
+                                  {item.sup && <span className="dcv-menu-sup"> Sup. {item.sup}</span>}
                                 </p>
                               )}
+                              {item.tag && <p className="dcv-menu-tag">{t(item.tag, item.tagEs)}</p>}
                             </li>
                           ))}
                         </ul>
                       )}
                     </section>
                   ))}
+                  {menu.priceNote && (
+                    <p className="dcv-menu-pricenote">{t(menu.priceNote, menu.priceNoteEs)}</p>
+                  )}
                 </div>
               </div>
             </div>

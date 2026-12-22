@@ -1,7 +1,8 @@
 /**
  * The restaurant menus of the year-round Casa Nizuc, shown in a pop-up with a tab for each part of the menu (client 2026-12-10: "not like a
  * PDF, more like the website"). Keyed by the restaurant's slug; a restaurant without an entry here keeps the plain menu section.
- * No prices (the client's "NO PRICES" menu). The text is the client's menu, in English with the Spanish line under it, word for word.
+ * The text is the client's menu, word for word, in English and in Spanish: the pop-up shows English first and has an English / Español switch
+ * (client 2026-12-22). Ashan has the prices of the client's Soft Opening dinner menu (MXN); Zait and Noam have none yet.
  */
 
 export interface MenuItem {
@@ -10,6 +11,13 @@ export interface MenuItem {
   nameEs?: string;
   text?: string;
   textEs?: string;
+  /** The price as printed, e.g. "MX$ 120.00" (a dish without one on the client's menu has none). */
+  price?: string;
+  /** The supplement line printed after the description, e.g. "MX$280" (shown as "Sup. MX$280"). */
+  sup?: string;
+  /** A small gold line under the description (the coffees: "Hot · Kosher Pareve"). */
+  tag?: string;
+  tagEs?: string;
 }
 
 export interface MenuSection {
@@ -26,6 +34,7 @@ export interface MenuSection {
 export interface MenuTab {
   /** The tab's label. */
   label: string;
+  labelEs?: string;
   sections: MenuSection[];
 }
 
@@ -34,37 +43,75 @@ export interface VenueMenu {
   /** The restaurant's name as its logo writes it (Ashan's tildes), shown above the menu; the title in capitals when missing. */
   wordmark?: string;
   subtitle: string;
+  subtitleEs?: string;
+  /** A small line above the sections ("Soft Opening Menu · Dinner Menu"). */
+  kicker?: string;
+  kickerEs?: string;
+  /** The line under the menu about the prices. */
+  priceNote?: string;
+  priceNoteEs?: string;
   tabs: MenuTab[];
   /** The line under the menu, as on the client's printed menu. */
   footer: string;
 }
 
+// The client's Soft Opening dinner menu (OpenTable PDFs, 2026-12-22), English and Spanish, with its prices. The Sushi tab is from the earlier menu (no prices): the new dinner menu has no sushi.
 const ASHAN: VenueMenu = {
   title: "Ashan",
   wordmark: "ÃSHÃN",
   subtitle: "Steak House at Casa Nizuc",
+  subtitleEs: "Steak House en Casa Nizuc",
+  kicker: "Soft Opening Menu · Dinner Menu",
+  kickerEs: "Menú de Soft Opening · Menú de cena",
+  priceNote: "All prices are in Mexican pesos (MXN) and include 16% VAT.",
+  priceNoteEs: "Todos los precios están en pesos mexicanos (MXN) e incluyen 16% de IVA.",
   footer: "F&B by Diamond Club Vacations",
   tabs: [
     {
       label: "To Begin",
+      labelEs: "Para comenzar",
       sections: [
         {
           title: "To Begin",
           titleEs: "Para comenzar",
           items: [
-            { name: "Bluefin Tuna", nameEs: "Atún aleta azul", text: "Fresh bluefin tuna with puffed rice and crispy seaweed.", textEs: "Atún fresco aleta azul con arroz inflado y algas crujientes." },
-            { name: "Beef Carpaccio", nameEs: "Carpaccio de Res", text: "Thinly sliced beef with olive oil, capers, garlic confit.", textEs: "Láminas finas de res con aceite de oliva, alcaparras, ajo confitado." },
+            {
+              name: "Bread with Dips",
+              nameEs: "Pan con dips",
+              text: "Cauliflower dip, chimichurri and Casa Nizuc chiles. Vegan.",
+              textEs: "Dip de coliflor, chimichurri y chiles Casa Nizuc. Vegano.",
+              price: "MX$ 120.00",
+            },
+            {
+              name: "Bluefin Tuna",
+              nameEs: "Atún aleta azul",
+              text: "Fresh bluefin tuna, puffed rice and crispy fried seaweed, balancing freshness with delicate marine aromas. Contains soy.",
+              textEs: "Atún fresco aleta azul, arroz inflado y algas fritas; un juego de frescura y aromas marinos. Contiene soya.",
+              price: "MX$ 690.00",
+              sup: "MX$280",
+            },
+            {
+              name: "Beef Carpaccio",
+              nameEs: "Carpaccio de res",
+              text: "Thinly sliced beef with olive oil, capers and garlic confit. Gluten free.",
+              textEs: "Láminas finas de res con aceite de oliva, alcaparras y ajo confitado. Sin gluten.",
+              price: "MX$ 580.00",
+              sup: "MX$180",
+            },
             {
               name: "Crispy Rice",
               nameEs: "Arroz crujiente",
               text: "Golden crispy rice, avocado and braised short rib, with pickled red onion and toasted sesame seeds.",
               textEs: "Arroz dorado y crujiente, aguacate y short rib braseado, con cebolla morada y ajonjolí tostado.",
+              price: "MX$ 490.00",
             },
             {
               name: "Smoked Brisket Tacos",
               nameEs: "Tacos de brisket ahumado",
               text: "Slow-smoked beef brisket served with avocado cream and fresh cilantro.",
               textEs: "Brisket de res ahumado lentamente, acompañado de crema de aguacate y cilantro fresco.",
+              price: "MX$ 580.00",
+              sup: "MX$180",
             },
           ],
         },
@@ -72,28 +119,32 @@ const ASHAN: VenueMenu = {
     },
     {
       label: "Salads",
+      labelEs: "Ensaladas",
       sections: [
         {
           title: "Salads",
           titleEs: "Ensaladas",
           items: [
             {
-              name: "Caesar Salad",
-              nameEs: "Ensalada César",
-              text: "Fresh, crisp lettuce, house-made Caesar dressing, and croutons with garlic confit.",
-              textEs: "Lechugas frescas y crujientes, aderezo César de la casa y crutones con ajo confitado.",
+              name: "Ashan Salad",
+              nameEs: "Ensalada Ashan",
+              text: "Fresh, crisp lettuce, house-made Caesar dressing and croutons with garlic confit. Vegan; gluten free.",
+              textEs: "Lechugas frescas y crujientes, aderezo César de la casa y crutones con ajo confitado. Vegano; sin gluten.",
+              price: "MX$ 410.00",
             },
             {
               name: "Heirloom Tomato Salad",
               nameEs: "Ensalada de betabel y tomates heirloom",
-              text: "Heirloom tomatoes with fresh herbs, extra-virgin olive oil, vinegar, and vegan feta.",
-              textEs: "Tomates heirloom, hierbas frescas, aceite de oliva extra virgen, vinagre y feta vegano.",
+              text: "Heirloom tomatoes with fresh herbs, extra-virgin olive oil, vinegar and vegan feta. Gluten free; vegan.",
+              textEs: "Tomates heirloom, hierbas frescas, aceite de oliva extra virgen, vinagre y feta vegano. Sin gluten; vegano.",
+              price: "MX$ 410.00",
             },
             {
               name: "Leek & Potato Velouté",
               nameEs: "Crema de poro y papa",
-              text: "Leek and potato velouté simmered in vegetable broth, with extra virgin olive oil and fresh chives.",
-              textEs: "Crema de poro y papa cocinada en fondo de vegetales, con aceite de oliva extra virgen y cebollín fresco.",
+              text: "Leek and potato velouté simmered in vegetable broth, with extra-virgin olive oil and fresh chives. Gluten free; vegan.",
+              textEs: "Crema de poro y papa cocinada en fondo de vegetales, con aceite de oliva extra virgen y cebollín fresco. Sin gluten; vegano.",
+              price: "MX$ 310.00",
             },
           ],
         },
@@ -101,6 +152,7 @@ const ASHAN: VenueMenu = {
     },
     {
       label: "Sushi",
+      labelEs: "Sushi",
       sections: [
         {
           title: "Sushi Rolls",
@@ -167,22 +219,25 @@ const ASHAN: VenueMenu = {
     },
     {
       label: "From the Sea",
+      labelEs: "Del mar",
       sections: [
         {
           title: "From the Sea",
-          titleEs: "Del Mar",
+          titleEs: "Del mar",
           items: [
             {
               name: "Fire-Grilled Zarandeado Fish",
               nameEs: "Pescado zarandeado",
-              text: "Fresh salmon, avocado, cucumber and Mediterranean herbs, with olive oil, lemon and za’atar.",
-              textEs: "Salmón fresco, aguacate, pepino y hierbas mediterráneas, con aceite de oliva, limón y za’atar.",
+              text: "Fresh fish marinated with spices and citrus, grilled over glowing embers until delicately charred and smoky outside while remaining succulent within. Gluten free.",
+              textEs: "Pescado fresco marinado con especias y cítricos, terminado sobre la brasa hasta lograr una piel delicadamente ahumada y una carne jugosa. Sin gluten.",
+              price: "MX$ 1,290.00",
             },
             {
               name: "Ember-Grilled Hamachi",
               nameEs: "Hamachi a la brasa",
-              text: "Fresh hamachi grilled over embers and served with olive oil, lemon, and aromatic herbs.",
-              textEs: "Hamachi fresco cocinado sobre brasas, acompañado de aceite de oliva, limón y hierbas aromáticas.",
+              text: "Fresh hamachi grilled over embers and served with olive oil, lemon and aromatic herbs. Gluten free.",
+              textEs: "Hamachi fresco cocinado sobre brasas, acompañado de aceite de oliva, limón y hierbas aromáticas. Sin gluten.",
+              price: "MX$ 980.00",
             },
           ],
         },
@@ -190,56 +245,90 @@ const ASHAN: VenueMenu = {
     },
     {
       label: "From the Grill",
+      labelEs: "De la parrilla",
       sections: [
         {
           title: "From the Grill",
-          titleEs: "De la Parrilla",
+          titleEs: "De la parrilla",
           items: [
-            { name: "Tomahawk", text: "Beef cut grilled and finished over glowing embers.", textEs: "Corte de res a la parrilla, terminado sobre brasas." },
-            { name: "Rib Eye", text: "A flavorful beef cut grilled over embers, with a satisfying texture.", textEs: "Corte de res asado a la brasa, de textura firme y sabor profundo." },
-            { name: "Petit Filet", nameEs: "Teres Major", text: "Tender beef cut, cooked to your preferred doneness.", textEs: "Corte tierno de res, cocinado al punto deseado." },
-            { name: "Lamb Chops", nameEs: "Chuletas de Cordero", text: "Lamb chops seared over glowing embers.", textEs: "Chuletas de cordero selladas a la brasa." },
+            {
+              name: "Rib Eye",
+              text: "A flavorful beef cut grilled over embers, with a satisfying texture. Gluten free.",
+              textEs: "Corte de res asado a la brasa, de textura firme y sabor profundo. Sin gluten.",
+              price: "MX$ 1,350.00",
+            },
+            {
+              name: "Teres Major/Petit Filet",
+              text: "Tender beef cut, cooked to your preferred doneness. Gluten free.",
+              textEs: "Corte tierno de res, cocinado al punto deseado. Sin gluten.",
+              price: "MX$ 990.00",
+            },
+            {
+              name: "Lamb Chops",
+              nameEs: "Chuletas de cordero",
+              text: "Lamb chops seared over glowing embers. Gluten free.",
+              textEs: "Chuletas de cordero selladas a la brasa. Sin gluten.",
+              price: "MX$ 1,900.00",
+              sup: "MX$650",
+            },
+            {
+              name: "Cowboy",
+              text: "Premium bone-in ribeye cut grilled over glowing embers. Gluten free.",
+              textEs: "Corte premium de res asado a las brasas. Sin gluten.",
+              price: "MX$ 1,650.00",
+              sup: "MX$350",
+            },
           ],
         },
       ],
     },
     {
       label: "Vegetables",
+      labelEs: "Vegetales",
       sections: [
         {
           title: "Vegetables Transformed by Fire",
           titleEs: "Vegetales transformados por el fuego",
           items: [
-            { name: "French Fries" },
+            {
+              name: "French Fries",
+              nameEs: "Papas fritas",
+              price: "MX$ 240.00",
+            },
             {
               name: "Ember-Grilled Asparagus",
               nameEs: "Espárragos a la brasa",
-              text: "Fresh asparagus finished over the embers, with an extra-virgin olive oil emulsion and crisp garlic chips.",
-              textEs: "Espárragos frescos terminados sobre la brasa, con emulsión de aceite de oliva extra virgen y chips de ajo.",
-            },
-            {
-              name: "Confit Artichoke Hearts",
-              nameEs: "Corazones de alcachofa confitados",
-              text: "Tender artichoke hearts slowly confited in coconut oil and infused with lemongrass.",
-              textEs: "Tiernos corazones de alcachofa confitados lentamente en aceite de coco y aromatizados con zacate limón.",
-            },
-            {
-              name: "Truffle-Scented Mashed Potatoes",
-              nameEs: "Puré de papa con aroma de trufa",
-              text: "Creamy mashed potatoes delicately infused with truffle.",
-              textEs: "Puré de papa cremoso, delicadamente perfumado con trufa.",
-            },
-            {
-              name: "Glazed Carrots",
-              nameEs: "Zanahorias glaseadas",
-              text: "Slow-roasted carrots finished with a balsamic glaze and aromatic pixtle.",
-              textEs: "Zanahorias asadas lentamente, terminadas con glaseado de vinagre balsámico y un toque aromático de pixtle.",
+              text: "Fresh asparagus finished over the embers, with an extra-virgin olive oil emulsion and crisp garlic chips. Gluten free; vegan.",
+              textEs: "Espárragos frescos terminados sobre la brasa, con emulsión de aceite de oliva extra virgen y chips de ajo. Sin gluten; vegano.",
+              price: "MX$ 240.00",
             },
             {
               name: "Smoked Green Beans",
               nameEs: "Ejotes ahumados",
-              text: "Lightly smoked, fire-grilled green beans with black garlic and hazelnut mousse.",
-              textEs: "Terminados sobre el fuego y ligeramente ahumados, acompañado de ajo negro y una delicada mousse de avellana.",
+              text: "Lightly smoked, fire-grilled green beans with black garlic and hazelnut mousse. Gluten free; vegan.",
+              textEs: "Terminados sobre el fuego y ligeramente ahumados, acompañados de ajo negro y una delicada mousse de avellana. Sin gluten; vegano.",
+              price: "MX$ 220.00",
+            },
+            {
+              name: "Truffle-Scented Mashed Potatoes",
+              nameEs: "Puré de papa con aroma de trufa",
+              text: "Creamy mashed potatoes delicately infused with truffle. Gluten free; vegan.",
+              textEs: "Puré de papa cremoso, delicadamente perfumado con trufa. Sin gluten; vegano.",
+              price: "MX$ 240.00",
+            },
+            {
+              name: "Glazed Carrots",
+              nameEs: "Zanahorias glaseadas",
+              text: "Slow-roasted carrots finished with a balsamic glaze and aromatic pixtle. Gluten free; vegan.",
+              textEs: "Zanahorias asadas lentamente, terminadas con glaseado de vinagre balsámico y un toque aromático de pixtle. Sin gluten; vegano.",
+              price: "MX$ 220.00",
+            },
+            {
+              name: "Confit Artichoke Hearts",
+              nameEs: "Corazones de alcachofa confitados",
+              text: "Tender artichoke hearts slowly confited in coconut oil and infused with lemongrass. Gluten free; vegan.",
+              textEs: "Tiernos corazones de alcachofa confitados lentamente en aceite de coco y aromatizados con zacate limón. Sin gluten; vegano.",
+              price: "MX$ 240.00",
             },
           ],
         },
@@ -247,6 +336,7 @@ const ASHAN: VenueMenu = {
     },
     {
       label: "Signature Dishes",
+      labelEs: "Especialidades",
       sections: [
         {
           title: "Ashan Signature Dishes",
@@ -255,20 +345,23 @@ const ASHAN: VenueMenu = {
             {
               name: "Chicken Thighs with Aromatic Rice",
               nameEs: "Muslos de pollo con arroz aromático",
-              text: "Marinated, slow-cooked chicken thighs served with aromatic rice and fresh herbs.",
-              textEs: "Muslos de pollo marinados y cocinados lentamente, acompañados de arroz aromático y hierbas frescas.",
+              text: "Marinated, slow-cooked chicken thighs served with aromatic rice and fresh herbs. Gluten free.",
+              textEs: "Muslos de pollo marinados y cocinados lentamente, acompañados de arroz aromático y hierbas frescas. Sin gluten.",
+              price: "MX$ 650.00",
             },
             {
               name: "Chef’s Burger",
               nameEs: "Hamburguesa del chef",
-              text: "Juicy beef topped with onion jam, beef bacon, and truffle honey.",
-              textEs: "Jugosa carne de res, mermelada de cebolla, tocino de res y miel de trufa.",
+              text: "Juicy beef topped with onion jam, beef bacon and truffle honey, served with potatoes.",
+              textEs: "Jugosa carne de res, mermelada de cebolla, tocino de res y miel de trufa, servida con papas.",
+              price: "MX$ 580.00",
             },
             {
-              name: "Beef Marrow Bones",
-              nameEs: "Tuétanos de res",
-              text: "Marrow bones roasted in a charcoal oven, served with house-made tortillas and Mexican-style refried beans.",
-              textEs: "Tuétanos horneados en horno de brasa, servidos con tortillas hechas en casa y frijoles refritos al estilo mexicano.",
+              name: "Beef Marrow Bones with Rib Eye Cubes",
+              nameEs: "Tuétanos de res con cubitos de Rib Eye",
+              text: "Marrow bones roasted in a charcoal oven, served with house-made tortillas and Mexican-style refried beans. Gluten free.",
+              textEs: "Tuétanos horneados en horno de brasa, servidos con tortillas hechas en casa y frijoles refritos al estilo mexicano. Sin gluten.",
+              price: "MX$ 740.00",
             },
           ],
         },
@@ -276,6 +369,7 @@ const ASHAN: VenueMenu = {
     },
     {
       label: "Desserts",
+      labelEs: "Postres",
       sections: [
         {
           title: "Ashan Desserts",
@@ -284,18 +378,83 @@ const ASHAN: VenueMenu = {
             {
               name: "Cocoa Fondant",
               nameEs: "Fondant de cacao",
-              text: "Warm chocolate cake with a molten center, cocoa crumble, and vanilla ice cream.",
-              textEs: "Bizcocho de chocolate caliente con centro líquido, crumble de cacao y helado de vainilla.",
+              text: "Warm chocolate cake with a molten center, cocoa crumble and vanilla ice cream. Gluten free; vegan.",
+              textEs: "Bizcocho de chocolate caliente con centro líquido, crumble de cacao y helado de vainilla. Sin gluten; vegano.",
+              price: "MX$ 360.00",
             },
             {
               name: "Amarena Velvet",
-              text: "A creamy espresso dessert with Amarena cherries and marinated blueberries.",
-              textEs: "Textura cremosa de café espresso, cerezas Amarena y arándanos marinados.",
+              text: "A creamy espresso dessert with Amarena cherries and marinated blueberries. Gluten free; vegan.",
+              textEs: "Textura cremosa de café espresso, cerezas Amarena y arándanos marinados. Sin gluten; vegano.",
+              price: "MX$ 360.00",
             },
             {
               name: "Crème Brûlée",
-              text: "Baked apples with cinnamon, a crisp caramelized walnut crumble, and caramel ice cream.",
-              textEs: "Manzanas horneadas con canela, crumble crujiente de nueces caramelizadas y helado de caramelo.",
+              nameEs: "Crème brûlée",
+              price: "MX$ 360.00",
+            },
+            {
+              name: "Apple and Walnut Crumble with Vanilla Ice Cream",
+              nameEs: "Crumble de manzana y nuez con helado de vainilla",
+              text: "Vegan; contains nuts.",
+              textEs: "Vegano; contiene nueces.",
+              price: "MX$ 360.00",
+            },
+            {
+              name: "Assorted Ice Creams",
+              nameEs: "Helados variados",
+              text: "Dulce de leche, cookies & cream or cotton candy. Gluten free; vegan.",
+              textEs: "Dulce de leche, galletas con crema o algodón de azúcar. Sin gluten; vegano.",
+              price: "MX$ 290.00",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Coffee & Espresso",
+      labelEs: "Café y espresso",
+      sections: [
+        {
+          title: "Specialty Coffee & Espresso",
+          titleEs: "Café de especialidad y espresso",
+          items: [
+            {
+              name: "Americano Zaj",
+              text: "A fragrant hot Americano infused with kosher elderflower syrup and star anise.",
+              textEs: "Aromático espresso americano caliente, infusionado con jarabe de flor de saúco kosher y anís estrella.",
+              price: "MX$ 390.00",
+              tag: "Hot · Kosher Pareve",
+              tagEs: "Caliente · Kosher Parve",
+            },
+            {
+              name: "Tonic Kfar",
+              text: "Bright tonic water and grapefruit juice paired with a short espresso.",
+              textEs: "Refrescante agua tónica y jugo de toronja, acompañados de un espresso corto.",
+              price: "MX$ 390.00",
+            },
+            {
+              name: "Affogato Eilat",
+              text: "Pareve mango ice cream finished with a double espresso and fresh mint.",
+              textEs: "Helado de mango parve terminado con doble espresso y menta fresca.",
+              tag: "Iced · Kosher Pareve",
+              tagEs: "Frío · Kosher Parve",
+            },
+            {
+              name: "Tonic Hermon",
+              text: "Tonic water and coconut water with a few drops of kosher vanilla syrup and a shot of espresso, served cold.",
+              textEs: "Agua tónica y agua de coco con unas gotas de jarabe de vainilla kosher y un espresso, servido frío.",
+              price: "MX$ 390.00",
+              tag: "Iced · Kosher Pareve",
+              tagEs: "Frío · Kosher Parve",
+            },
+            {
+              name: "Americano Jerico",
+              text: "A warming hot Americano with dehydrated guava and a cinnamon stick.",
+              textEs: "Reconfortante espresso americano caliente con guayaba deshidratada y canela en rama.",
+              price: "MX$ 390.00",
+              tag: "Hot · Kosher Pareve",
+              tagEs: "Caliente · Kosher Parve",
             },
           ],
         },
@@ -307,10 +466,12 @@ const ASHAN: VenueMenu = {
 const ZAIT: VenueMenu = {
   title: "Zait",
   subtitle: "Mediterranean at Casa Nizuc",
+  subtitleEs: "Mediterráneo en Casa Nizuc",
   footer: "F&B by Diamond Club Vacations",
   tabs: [
     {
       label: "Mezze",
+      labelEs: "Mezze",
       sections: [
         {
           title: "Mezze",
@@ -369,6 +530,7 @@ const ZAIT: VenueMenu = {
     },
     {
       label: "Starters",
+      labelEs: "Entradas",
       sections: [
         {
           title: "Starters / Soups",
@@ -404,6 +566,7 @@ const ZAIT: VenueMenu = {
     },
     {
       label: "Salads",
+      labelEs: "Ensaladas",
       sections: [
         {
           title: "Salads",
@@ -427,6 +590,7 @@ const ZAIT: VenueMenu = {
     },
     {
       label: "Main Courses",
+      labelEs: "Platos fuertes",
       sections: [
         {
           title: "Main Courses",
@@ -462,6 +626,7 @@ const ZAIT: VenueMenu = {
     },
     {
       label: "Pasta",
+      labelEs: "Pastas",
       sections: [
         {
           title: "Pasta & Specialties",
@@ -491,6 +656,7 @@ const ZAIT: VenueMenu = {
     },
     {
       label: "Desserts",
+      labelEs: "Postres",
       sections: [
         {
           title: "Desserts",
@@ -533,10 +699,12 @@ const ZAIT: VenueMenu = {
 const NOAM: VenueMenu = {
   title: "Noam",
   subtitle: "Cafe Coffee Menu at Casa Nizuc",
+  subtitleEs: "Menú de café en Casa Nizuc",
   footer: "F&B by Diamond Club Vacations",
   tabs: [
     {
       label: "Fine Pastries",
+      labelEs: "Pastelería fina",
       sections: [
         {
           title: "Morning Selection",
@@ -573,6 +741,7 @@ const NOAM: VenueMenu = {
     },
     {
       label: "Cookies",
+      labelEs: "Galletas",
       sections: [
         {
           title: "Soft-Baked Cookies",
@@ -599,6 +768,7 @@ const NOAM: VenueMenu = {
     // Grab & Go, one tab for each display (client 2026-12-12: "separate tabs", one dairy, one meat, one fruit)
     {
       label: "Grab & Go Dairy",
+      labelEs: "Para llevar · Lácteos",
       sections: [
         {
           title: "Grab & Go",
@@ -641,6 +811,7 @@ const NOAM: VenueMenu = {
     },
     {
       label: "Grab & Go Meat",
+      labelEs: "Para llevar · Carne",
       sections: [
         {
           title: "Grab & Go",
@@ -677,6 +848,7 @@ const NOAM: VenueMenu = {
     },
     {
       label: "Grab & Go Fruit",
+      labelEs: "Para llevar · Fruta",
       sections: [
         {
           title: "Grab & Go",
