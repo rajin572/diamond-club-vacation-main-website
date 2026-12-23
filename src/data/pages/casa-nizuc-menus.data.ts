@@ -55,6 +55,9 @@ export interface VenueMenu {
   footer: string;
 }
 
+/** Client 2026-12-23: the Sushi tab of Ashan (the Zait, Rainbow... rolls) is off for now. Set to true to bring it back. */
+const SHOW_ASHAN_SUSHI = false;
+
 // The client's Soft Opening dinner menu (OpenTable PDFs, 2026-12-22), English and Spanish, with its prices. The Sushi tab is from the earlier menu (no prices): the new dinner menu has no sushi.
 const ASHAN: VenueMenu = {
   title: "Ashan",
@@ -696,12 +699,148 @@ const ZAIT: VenueMenu = {
   ],
 };
 
+// The first three tabs are the client's NOAM Coffee & Lounge menu (PDF, 2026-12-23), with its prices (MXN, taxes included); the others are the earlier pastry and grab-and-go menu.
 const NOAM: VenueMenu = {
   title: "Noam",
   subtitle: "Cafe Coffee Menu at Casa Nizuc",
   subtitleEs: "Menú de café en Casa Nizuc",
+  kicker: "Coffee & Lounge",
+  kickerEs: "Cafetería",
+  priceNote: "Prices in Mexican Pesos (MXN), taxes included.",
+  priceNoteEs: "Precios expresados en Pesos Mexicanos (MXN), incluyen IVA.",
   footer: "F&B by Diamond Club Vacations",
   tabs: [
+    {
+      label: "Hot Coffees",
+      labelEs: "Cafés calientes",
+      sections: [
+        {
+          title: "Hot Coffees",
+          titleEs: "Cafés Calientes",
+          items: [
+            { name: "Single Espresso", nameEs: "Espresso Sencillo", price: "$70" },
+            { name: "Double Espresso", nameEs: "Espresso Doble", price: "$85" },
+            { name: "Lungo Espresso", nameEs: "Lungo", price: "$95" },
+            { name: "Americano Coffee", nameEs: "Espresso Americano", price: "$105" },
+            { name: "Caffè Latte", nameEs: "Latte", price: "$130" },
+            { name: "Cappuccino", nameEs: "Capuchino", price: "$130" },
+            { name: "Caffè Mocha", nameEs: "Mocachino", price: "$145" },
+          ],
+        },
+        {
+          title: "Artisanal Syrups",
+          titleEs: "Jarabes Artesanales",
+          intro: "Add a splash of flavor · $30",
+          introEs: "Agrega un toque de sabor · $30",
+          compact: true,
+          items: [
+            { name: "Vanilla", nameEs: "Vainilla" },
+            { name: "Cinnamon", nameEs: "Canela" },
+            { name: "Hazelnut", nameEs: "Avellana" },
+            { name: "Almond", nameEs: "Almendra" },
+            { name: "Irish Cream", nameEs: "Crema Irlandesa" },
+            { name: "Dark Chocolate", nameEs: "Chocolate Oscuro" },
+            { name: "Elderflower" },
+            { name: "Chai Tea", nameEs: "Té Chai" },
+            { name: "Raspberry", nameEs: "Frambuesa" },
+            { name: "Lychee", nameEs: "Lichi" },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Coffee Mixology",
+      labelEs: "Mixología con café",
+      sections: [
+        {
+          title: "Coffee Mixology",
+          titleEs: "Mixología con Café",
+          items: [
+            {
+              name: "Nahi",
+              text: "Orange juice, sparkling water & espresso",
+              textEs: "Jugo de naranja, agua mineral y espresso",
+              tag: "Citrus Espresso Tonic",
+              price: "$150",
+            },
+            {
+              name: "Tamar",
+              text: "Raspberry syrup, tonic water & espresso",
+              textEs: "Jarabe de frambuesa, agua tónica y espresso",
+              tag: "Raspberry Espresso Tonic",
+              price: "$150",
+            },
+            {
+              name: "Chai Style",
+              text: "Chai tea syrup, ginger syrup & milk",
+              textEs: "Jarabe de té chai, jarabe de jengibre y leche",
+              tag: "Spiced Chai Latte",
+              price: "$150",
+            },
+            {
+              name: "Simja",
+              text: "Elderflower syrup, tonic water & espresso",
+              textEs: "Jarabe de elderflower, agua tónica y espresso",
+              tag: "Floral Espresso Tonic",
+              price: "$150",
+            },
+            {
+              name: "Shira",
+              text: "Fresh mint, lime juice, simple syrup & espresso",
+              textEs: "Menta fresca, jugo de limón, jarabe natural y espresso",
+              tag: "Mint Citrus Espresso",
+              price: "$150",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Cold Drinks",
+      labelEs: "Bebidas frías",
+      sections: [
+        {
+          title: "Soft Drinks & Juices",
+          titleEs: "Refrescos y Jugos",
+          items: [
+            { name: "Pepsi", text: "355 ml", price: "$85" },
+            { name: "Pepsi Black", text: "237 ml", price: "$65" },
+            { name: "Squirt Grapefruit", nameEs: "Squirt", text: "237 ml", price: "$65" },
+            { name: "Squirt Light", text: "237 ml", price: "$65" },
+            { name: "Apple Soda", nameEs: "Manzanita", text: "237 ml", price: "$65" },
+            { name: "7 Up Lemon-Lime", nameEs: "7 Up", text: "237 ml", price: "$65" },
+            { name: "Schweppes Tonic Water", nameEs: "Agua Quina Schweppes", text: "296 ml", price: "$85" },
+            { name: "Jumex Orange Juice", nameEs: "Jugo Jumex Naranja", text: "335 ml", price: "$55" },
+          ],
+        },
+        {
+          title: "Sparkling Waters",
+          titleEs: "Aguas Minerales",
+          items: [
+            { name: "Sparkling Water", nameEs: "Agua Mineral", text: "300 ml", price: "$65" },
+            { name: "Topo Chico", nameEs: "Topo Chico Mineral", text: "600 ml", price: "$90" },
+            { name: "Perrier Can", nameEs: "Perrier Lata", text: "330 ml", price: "$120" },
+            { name: "S.Pellegrino", text: "750 ml", price: "$170" },
+            { name: "Perrier Bottle", nameEs: "Perrier", text: "750 ml", price: "$180" },
+          ],
+        },
+        {
+          title: "Energy Drinks",
+          titleEs: "Bebidas Energéticas",
+          items: [
+            { name: "Red Bull", text: "250 ml", price: "$150" },
+            { name: "Red Bull Sugar Free", text: "250 ml", price: "$150" },
+          ],
+        },
+        {
+          title: "NOAM Experience",
+          titleEs: "Experiencia NOAM",
+          intro: "Crafted with selected beans & dedicated barista service in a serene atmosphere.",
+          introEs: "Cafés elaborados con granos seleccionados y servicio de barista en un ambiente sereno.",
+          items: [],
+        },
+      ],
+    },
     {
       label: "Fine Pastries",
       labelEs: "Pastelería fina",
@@ -898,8 +1037,388 @@ const NOAM: VenueMenu = {
   ],
 };
 
+/** A row of short names without descriptions, with the Spanish names in the same order. */
+const names = (en: string[], es: string[]): MenuItem[] => en.map((name, index) => ({ name, nameEs: es[index] }));
+
+/** The six rotating salads of the Shabbat dinner and lunch. */
+const SHABBAT_SALADS: MenuItem[] = [
+  {
+    name: "Roasted Beetroot Salad",
+    nameEs: "Ensalada de Betabel Rostizado",
+    text: "Orange segments, pistachios, pomegranate, fresh mint and citrus vinaigrette.",
+    textEs: "Gajos de naranja, pistaches, granada, menta fresca y vinagreta cítrica.",
+  },
+  {
+    name: "Heirloom Tomato Salad",
+    nameEs: "Ensalada de Tomates Heirloom",
+    text: "Pickled shallots, basil, za’atar, aged balsamic and extra virgin olive oil.",
+    textEs: "Chalotes encurtidos, albahaca, za’atar, balsámico añejado y aceite de oliva extra virgen.",
+  },
+  {
+    name: "Roasted Cauliflower",
+    nameEs: "Coliflor Rostizada",
+    text: "Green tahini, toasted almonds, pickled red onion and preserved lemon.",
+    textEs: "Tahina verde, almendras tostadas, cebolla morada encurtida y limón en conserva.",
+  },
+  {
+    name: "Crunchy Cabbage Salad",
+    nameEs: "Ensalada Crujiente de Col",
+    text: "Red and white cabbage, fresh herbs, toasted pistachios and citrus-sesame vinaigrette.",
+    textEs: "Col morada y blanca, hierbas frescas, pistaches tostados y vinagreta cítrica de ajonjolí.",
+  },
+  {
+    name: "Broccoli Salad",
+    nameEs: "Ensalada de Brócoli",
+    text: "Dried cranberries, red onion, toasted sunflower seeds and honey-Dijon vinaigrette.",
+    textEs: "Arándanos deshidratados, cebolla morada, semillas de girasol tostadas y vinagreta de miel y Dijon.",
+  },
+  {
+    name: "French Carrot Salad",
+    nameEs: "Ensalada Francesa de Zanahoria",
+    text: "Finely julienned carrots, black raisins, fresh parsley and orange-lemon vinaigrette.",
+    textEs: "Zanahoria en juliana fina, pasas negras, perejil fresco y vinagreta de naranja y limón.",
+  },
+];
+
+const GARDEN_SALAD = {
+  title: "Fresh Garden Salad",
+  titleEs: "Ensalada Fresca del Huerto",
+  intro: "Mixed leafy greens, radishes, tomatoes, cucumber, red onion and citrus dressing.",
+  introEs: "Mezcla de hojas verdes, rábanos, tomates, pepino, cebolla morada y aderezo cítrico.",
+  items: [],
+};
+
+// The client's "The Shabbat Experience" menu (PDFs, 2026-12-23), English and Spanish: Friday night dinner, Shabbat breakfast, Shabbat lunch and Seudah Shlishit.
+// Shown from the Shabbat page. It has no prices (the package is booked on the site).
+const SHABBAT: VenueMenu = {
+  title: "Shabbat",
+  wordmark: "SHABBAT",
+  subtitle: "A curated culinary package from Friday evening through Havdalah",
+  subtitleEs: "Un paquete culinario curado desde el viernes por la noche hasta Havdalá",
+  kicker: "The Shabbat Experience",
+  kickerEs: "La Experiencia de Shabat",
+  // The closing line of the client's last page, under the Seudah Shlishit menu.
+  priceNote: "Shabbat Shalom from Casa Nizuc",
+  priceNoteEs: "Shabat Shalom de parte de Casa Nizuc",
+  footer: "Casa Nizuc by Diamond Club Vacations",
+  tabs: [
+    {
+      label: "Friday Night Dinner",
+      labelEs: "Cena de Shabat",
+      sections: [
+        {
+          title: "Shabbat Table",
+          titleEs: "Mesa de Shabat",
+          compact: true,
+          items: names(["Grape Juice", "Individual Crown Challah", "Salt"], ["Jugo de uva", "Jalá individual en corona", "Sal"]),
+        },
+        {
+          title: "Dips & Mediterranean Mezze",
+          titleEs: "Dips y Mezze Mediterráneo",
+          compact: true,
+          items: names(
+            [
+              "Hummus with olive oil, za’atar and whole chickpeas",
+              "Moroccan Matbucha",
+              "Baba Ganoush",
+              "Charred Eggplant Carpaccio with Tehina",
+              "Charred Hot Peppers & Green Picante Schug",
+              "Traditional Gefilte Fish with Red Horseradish",
+              "Pickles & Olives",
+            ],
+            [
+              "Hummus con aceite de oliva, za’atar y garbanzos enteros",
+              "Matbucha marroquí",
+              "Baba ganoush",
+              "Carpaccio de berenjena tatemada con tahina",
+              "Chiles tatemados y schug verde picante",
+              "Gefilte fish tradicional con rábano picante rojo",
+              "Pepinillos y aceitunas",
+            ],
+          ),
+        },
+        GARDEN_SALAD,
+        {
+          title: "Rotating Salad Selection",
+          titleEs: "Selección Rotativa de Ensaladas",
+          intro: "Chef’s Selection of Two Salads",
+          introEs: "Selección del chef de dos ensaladas",
+          items: SHABBAT_SALADS,
+        },
+        {
+          title: "First Course | Fish",
+          titleEs: "Primer Tiempo | Pescado",
+          items: [
+            {
+              name: "Moroccan-Style Salmon",
+              nameEs: "Salmón al Estilo Marroquí",
+              text: "Braised in a fragrant sauce of tomatoes, peppers, garlic and Moroccan spices.",
+              textEs: "Estofado en una aromática salsa de tomates, pimientos, ajo y especias marroquíes.",
+            },
+          ],
+        },
+        {
+          title: "Second Course | Soup",
+          titleEs: "Segundo Tiempo | Sopa",
+          items: [{ name: "Traditional Chicken Soup with Matzah Balls", nameEs: "Sopa Tradicional de Pollo con Bolitas de Matzá" }],
+        },
+        {
+          title: "Main Course",
+          titleEs: "Plato Fuerte",
+          items: [
+            {
+              name: "Slow-Braised Boneless Beef Short Rib",
+              nameEs: "Costilla Corta de Res sin Hueso Braseada a Fuego Lento",
+              text: "Classic Bordelaise sauce.",
+              textEs: "Salsa bordelesa clásica.",
+            },
+            {
+              name: "Chicken Thighs with Spinach & Exotic Mushrooms",
+              nameEs: "Muslos de Pollo con Espinaca y Hongos Exóticos",
+              text: "Boneless chicken thighs filled with baby spinach and exotic mushrooms, finished with a black pepper and red wine jus.",
+              textEs: "Muslos de pollo deshuesados rellenos de espinaca baby y hongos exóticos, terminados con jus de pimienta negra y vino tinto.",
+            },
+          ],
+        },
+        {
+          title: "Accompaniments",
+          titleEs: "Guarniciones",
+          compact: true,
+          items: names(["Silky Potato Purée", "Fire-Charred Root Vegetables"], ["Puré sedoso de papa", "Vegetales de raíz tatemados al fuego"]),
+        },
+        {
+          title: "Children’s Menu",
+          titleEs: "Menú Infantil",
+          compact: true,
+          items: names(["Golden Crispy Chicken Schnitzel", "Mashed Potatoes"], ["Schnitzel crujiente y dorado de pollo", "Puré de papa"]),
+        },
+        {
+          title: "Dessert",
+          titleEs: "Postres",
+          items: [
+            {
+              name: "Apple Crumble",
+              nameEs: "Crumble de Manzana",
+              text: "Cinnamon-spiced apples with a golden crumble, served with parve vanilla gelato.",
+              textEs: "Manzanas especiadas con canela y crumble dorado, servido con gelato parve de vainilla.",
+            },
+            {
+              name: "Seasonal Fresh Fruit",
+              nameEs: "Fruta Fresca de Temporada",
+              text: "A selection of beautifully presented seasonal fruits.",
+              textEs: "Selección de frutas de temporada delicadamente presentadas.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Shabbat Breakfast",
+      labelEs: "Desayuno de Shabat",
+      sections: [
+        {
+          title: "Beverages",
+          titleEs: "Bebidas",
+          compact: true,
+          items: names(
+            ["Coffee & Tea", "Orange Juice or Green Juice", "Grape Juice Available"],
+            ["Café y té", "Jugo de naranja o jugo verde", "Jugo de uva disponible"],
+          ),
+        },
+        {
+          title: "Breakfast Selection",
+          titleEs: "Selección de Desayuno",
+          compact: true,
+          items: names(["Cereal & Milk", "Yogurts"], ["Cereal y leche", "Yogures"]),
+        },
+        {
+          title: "Salads & Savory Selections",
+          titleEs: "Ensaladas y Selección Salada",
+          compact: true,
+          items: names(
+            [
+              "Crudité Platter & Dips",
+              "Israeli Salad",
+              "Egg Salad",
+              "Hard-Boiled Eggs",
+              "Two Additional Salads – Chef’s Choice",
+              "Olives",
+              "Nuts",
+              "Sliced Cheese",
+              "Mini Challah Rolls",
+            ],
+            [
+              "Tabla de crudités y dips",
+              "Ensalada israelí",
+              "Ensalada de huevo",
+              "Huevos duros",
+              "Dos ensaladas adicionales a elección del chef",
+              "Aceitunas",
+              "Frutos secos",
+              "Queso rebanado",
+              "Mini bollos de jalá",
+            ],
+          ),
+        },
+        {
+          title: "Fruit, Cakes & Pastries",
+          titleEs: "Fruta, Pasteles y Repostería",
+          items: [
+            { name: "Assorted Fruit Platter", nameEs: "Tabla de frutas de temporada" },
+            {
+              name: "Assorted Cake & Pastry Platter",
+              nameEs: "Tabla surtida de pasteles y repostería",
+              text: "Chocolate Kokosh Cake & Cheesecake · Chocolate & Cinnamon Rugelach",
+              textEs: "Pastel kokosh de chocolate y cheesecake · Rugelach de chocolate y canela",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Shabbat Lunch",
+      labelEs: "Almuerzo de Shabat",
+      sections: [
+        {
+          title: "Shabbat Table",
+          titleEs: "Mesa de Shabat",
+          compact: true,
+          items: names(["Grape Juice", "Challah", "Salt"], ["Jugo de uva", "Jalá", "Sal"]),
+        },
+        {
+          title: "Dips & Mediterranean Mezze",
+          titleEs: "Dips y Mezze Mediterráneo",
+          compact: true,
+          items: names(
+            [
+              "Hummus with tehina, olive oil, za’atar and whole chickpeas",
+              "Moroccan Matbucha",
+              "Baba Ganoush",
+              "Charred Hot Peppers & Green Picante Schug",
+              "Traditional Gefilte Fish with Red Horseradish",
+              "Pickles & Olives",
+            ],
+            [
+              "Hummus con tahina, aceite de oliva, za’atar y garbanzos enteros",
+              "Matbucha marroquí",
+              "Baba ganoush",
+              "Chiles tatemados y schug verde picante",
+              "Gefilte fish tradicional con rábano picante rojo",
+              "Pepinillos y aceitunas",
+            ],
+          ),
+        },
+        GARDEN_SALAD,
+        {
+          title: "Rotating Salad Selection",
+          titleEs: "Selección Rotativa de Ensaladas",
+          intro: "Chef’s Selection of Two Salads (distinct from Friday night)",
+          introEs: "Selección del chef de dos ensaladas (distintas a las del viernes por la noche)",
+          items: SHABBAT_SALADS,
+        },
+        {
+          title: "First Course | Fish",
+          titleEs: "Primer Tiempo | Pescado",
+          items: [
+            {
+              name: "Honey-Dijon Crusted Salmon",
+              nameEs: "Salmón con Costra de Miel y Mostaza Dijon",
+              text: "Finished with a golden, crispy panko crust.",
+              textEs: "Terminado con una crujiente costra dorada de panko.",
+            },
+          ],
+        },
+        {
+          title: "Main Course",
+          titleEs: "Plato Fuerte",
+          intro: "All main course components served together on one individual plate.",
+          introEs: "Todos los componentes del plato fuerte se sirven juntos en un solo plato individual.",
+          items: [
+            {
+              name: "Slow-Cooked Beef Cholent",
+              nameEs: "Cholent de Res a Fuego Lento",
+              text: "A traditional Shabbat stew, slowly simmered until rich and tender.",
+              textEs: "Estofado tradicional de Shabat, cocinado lentamente hasta quedar suave y lleno de sabor.",
+            },
+            {
+              name: "Potato Kugel",
+              nameEs: "Kugel de Papa",
+              text: "Classic baked potato kugel with a golden crust and tender center.",
+              textEs: "Kugel clásico de papa horneado con costra dorada y centro suave.",
+            },
+            {
+              name: "Grilled Pargiot & Crispy Chicken Schnitzel",
+              nameEs: "Pargiot a la Parrilla y Schnitzel Crujiente de Pollo",
+              text: "Juicy, flame-grilled boneless chicken thighs and golden, crispy chicken schnitzel.",
+              textEs: "Jugosos muslos de pollo deshuesados a la parrilla y schnitzel dorado y crujiente.",
+            },
+            {
+              name: "Sliced Pastrami",
+              nameEs: "Pastrami Rebanado",
+              text: "Delicately sliced, richly seasoned pastrami.",
+              textEs: "Pastrami delicadamente rebanado y exquisitamente sazonado.",
+            },
+          ],
+        },
+        {
+          title: "Dessert",
+          titleEs: "Postre",
+          items: [
+            {
+              name: "Pavlova Meringue",
+              nameEs: "Merengue Pavlova",
+              text: "A delicate, crisp meringue with a soft, cloud-like center.",
+              textEs: "Merengue delicado y crujiente con centro suave y ligero.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      label: "Seudah Shlishit",
+      labelEs: "Seudá Shlishit",
+      sections: [
+        {
+          title: "Grab & Go Pickup",
+          titleEs: "Para Llevar",
+          intro: "Available at Café NOAM · 3:00 – 5:00 PM. Each sandwich is served on a challah roll and includes a fresh fruit, a snack, and a soft drink.",
+          introEs:
+            "Disponible para recoger en Café NOAM · 3:00 – 5:00 PM. Cada sándwich se sirve en pan jalá e incluye una fruta fresca, un snack y un refresco.",
+          items: [],
+        },
+        {
+          title: "Sandwich Selection",
+          titleEs: "Selección de Sándwiches",
+          items: [
+            {
+              name: "Tuna Sandwich",
+              nameEs: "Sándwich de Atún",
+              text: "Tuna, lettuce, tomato and cucumber.",
+              textEs: "Atún, lechuga, tomate y pepino.",
+            },
+            {
+              name: "Sabich Sandwich",
+              nameEs: "Sándwich Sabich",
+              text: "Tehina, grilled eggplant, pickles, tomato, shredded lettuce and hard-boiled egg.",
+              textEs: "Tahina, berenjena a la parrilla, pepinillos, tomate, lechuga rallada y huevo duro.",
+            },
+            {
+              name: "Egg Salad Sandwich",
+              nameEs: "Sándwich de Ensalada de Huevo",
+              text: "Egg salad, lettuce and tomato.",
+              textEs: "Ensalada de huevo, lechuga y tomate.",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 export const CASA_NIZUC_MENUS: Record<string, VenueMenu> = {
-  ashan: ASHAN,
+  ashan: SHOW_ASHAN_SUSHI ? ASHAN : { ...ASHAN, tabs: ASHAN.tabs.filter((tab) => tab.label !== "Sushi") },
   zait: ZAIT,
   noam: NOAM,
+  // Not a restaurant: the Shabbat page opens it ("The Shabbat Experience").
+  shabbat: SHABBAT,
 };

@@ -7,6 +7,9 @@ import { AllImages } from "../../../public/images/AllImages";
  * hechsher's name and logo, the GKDE stay dates, the Ofek Saturday-night menu, age limit and prices, the DCV phone / WhatsApp) are not shown.
  * The Mikvah is "coming soon". The packet's photos of the Barawa pool bar show swimwear, so the aerial pool photo is used for it and for Summer.
  */
+/** Client 2026-12-23: the Casa Nizuc render (with the Marriott logo) is off the Ashan gallery for now. Set to true to bring it back. */
+const SHOW_ASHAN_RENDER = false;
+
 export const CASA_NIZUC_PAGE = {
   hero: {
     kicker: "A New Standard in Luxury Kosher Hospitality",
@@ -130,11 +133,11 @@ export const CASA_NIZUC_PAGE = {
         tagline: "An Immersive Steakhouse Experience.",
         text: "Discover an extraordinary steakhouse where sophisticated cuisine meets a futuristic dining environment. Featuring exceptional cuts, inspired presentations, and a distinctive atmosphere, Ashan introduces an exciting new dimension to the steakhouse experience.",
         image: AllImages.casaNizucDiningAshan,
-        // The client's Ashan photos (2026-12-22) after the dining room; the render stays last.
+        // The client's Ashan photos (2026-12-22) after the dining room; the render (SHOW_ASHAN_RENDER) stays last.
         gallery: [
           AllImages.casaNizucDiningAshan, AllImages.casaNizucAshanDiningRoom, AllImages.casaNizucAshanSign, AllImages.casaNizucAshanTuna,
           AllImages.casaNizucAshanTable, AllImages.casaNizucAshanDessert, AllImages.casaNizucAshanLamps, AllImages.casaNizucAshanSculpture,
-          AllImages.casaNizucAshanRender,
+          ...(SHOW_ASHAN_RENDER ? [AllImages.casaNizucAshanRender] : []),
         ],
         kosherInfo: "Kosher · Glatt Kosher, Beit Yosef",
         kosherBadge: "Glatt Kosher",

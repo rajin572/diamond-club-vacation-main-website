@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SubNav } from "@/components/shared/design";
+import { CASA_NIZUC_MENUS } from "@/data/pages/casa-nizuc-menus.data";
 import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_RESORT_PAGE, CASA_NIZUC_SHABBAT_PAGE } from "@/data/pages/casa-nizuc-site.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucBookButton, CasaNizucBookFloat, CasaNizucFaq, CasaNizucPhotoCard, CasaNizucSoftOpeningOffer, SHOW_SOFT_OPENING_SPECIAL } from "./CasaNizucBlocks";
 import { CasaNizucHero } from "./CasaNizucHero";
-import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
+import { CasaNizucMenuButton } from "./CasaNizucMenuModal";
+import { CasaNizucOuSupervision, SHOW_OU_SUPERVISION } from "./CasaNizucOuSupervision";
 import { CasaNizucShabbatIcon } from "./CasaNizucShabbatIcons";
 import { CasaNizucShabbatTimes } from "./CasaNizucShabbatTimes";
 import { restaurantHref } from "./casaNizucDining";
@@ -30,7 +32,12 @@ export function CasaNizucShabbatPage() {
         title={page.title}
         subtitle={page.lead}
         actions={
-          <CasaNizucBookButton href={SHABBAT_BOOKING_HREF}>{page.cta}</CasaNizucBookButton>
+          <>
+            <CasaNizucBookButton href={SHABBAT_BOOKING_HREF}>{page.cta}</CasaNizucBookButton>
+            <CasaNizucMenuButton menu={CASA_NIZUC_MENUS.shabbat} className="dcv-btn dcv-btn--light" showSupervision={SHOW_OU_SUPERVISION}>
+              View Shabbat menu
+            </CasaNizucMenuButton>
+          </>
         }
         note={page.note}
       />
@@ -74,6 +81,12 @@ export function CasaNizucShabbatPage() {
         <div className="dcv-lp-inner">
           <div className="dcv-lp-center" style={{ marginBottom: 44 }}>
             <h2 className="dcv-lp-title">{page.mealsTitle}</h2>
+            {/* The client's "The Shabbat Experience" menu (2026-12-23), English / Español, in the same pop-up as the restaurant menus */}
+            <div style={{ marginTop: 24 }}>
+              <CasaNizucMenuButton menu={CASA_NIZUC_MENUS.shabbat} showSupervision={SHOW_OU_SUPERVISION}>
+                View Shabbat menu
+              </CasaNizucMenuButton>
+            </div>
           </div>
           <div className="dcv-lp-mealgrid">
             {meals.map((meal) => (

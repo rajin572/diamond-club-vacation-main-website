@@ -7438,6 +7438,15 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   min-height: 330px;
   padding: 12px 16px 16px;
 }
+.dcv-reserve-note {
+  margin: 0;
+  padding: 10px 22px;
+  text-align: center;
+  font: 400 12px / 1.45 var(--menu-sans);
+  color: #6b4a12;
+  background: #fff6df;
+  border-top: 1px solid rgba(184, 129, 36, 0.3);
+}
 .dcv-reserve-foot {
   margin: 0;
   padding: 12px 24px 14px;

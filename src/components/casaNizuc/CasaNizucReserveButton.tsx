@@ -122,9 +122,20 @@ export function CasaNizucReserveButton({ rid, restaurant, className = "dcv-btn",
   const id = useId();
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  // OpenTable's script tells the page whether its booking overlay can open here; it cannot when the browser blocks third-party cookies.
+  const [blocked, setBlocked] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   // Stable, so the script is added once per opening and not again when the pop-up re-renders.
   const markReady = useCallback(() => setReady(true), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === "OT_IS_MODAL_OVERLAY_SUPPORTED") setBlocked(event.data.value === false);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -149,6 +160,7 @@ export function CasaNizucReserveButton({ rid, restaurant, className = "dcv-btn",
         className={className}
         onClick={() => {
           setReady(false);
+          setBlocked(false);
           setOpen(true);
         }}
         aria-haspopup="dialog"
@@ -177,6 +189,12 @@ export function CasaNizucReserveButton({ rid, restaurant, className = "dcv-btn",
                   )}
                   <OpenTableWidget rid={rid} onReady={markReady} />
                 </div>
+                {blocked && (
+                  <p className="dcv-reserve-note" role="status">
+                    Your browser blocks third-party cookies, so &ldquo;Find a Table&rdquo; opens the booking on OpenTable in a new tab. To book inside this
+                    window, allow third-party cookies for this site.
+                  </p>
+                )}
                 <p className="dcv-reserve-foot">
                   Questions? <Link href={CASA_NIZUC_CONTACT_HREF}>Contact Casa Nizuc</Link>
                 </p>
