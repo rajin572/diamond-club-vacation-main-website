@@ -7309,6 +7309,7 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
     display: flex;
     flex-direction: column;
     height: 94vh;
+    height: 94dvh;
     border-radius: 18px;
   }
   .dcv-menu-side {
@@ -7384,6 +7385,33 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   }
   .dcv-menu-items li {
     padding: 0 0 34px;
+  }
+  /* Phone (client 2026-12-23: "the menus are messed up"): the section titles are smaller and less spaced so long ones fit,
+     and the small gold-edged labels keep their own padding (the rule above gave them a 34px bottom padding, so their text sat at the top). */
+  .dcv-menu-section h3 {
+    font-size: 24px;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em;
+    overflow-wrap: anywhere;
+  }
+  .dcv-menu-section + .dcv-menu-section {
+    margin-top: 34px;
+    padding-top: 30px;
+  }
+  .dcv-menu-rule {
+    margin: 16px auto 24px;
+  }
+  .dcv-menu-items--compact {
+    gap: 10px;
+  }
+  .dcv-menu-items--compact li {
+    max-width: 100%;
+    padding: 10px 18px;
+    border-radius: 22px;
+  }
+  .dcv-menu-items--compact h4 {
+    font-size: 18px;
+    line-height: 1.25;
   }
 }
 /* "Book your table" pop-up (CasaNizucReserveButton): the OpenTable widget in a frame, under a gold-lined heading. */
