@@ -7,7 +7,7 @@ import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucReservationForm } from "./CasaNizucReservationForm";
 import { CasaNizucReserveButton } from "./CasaNizucReserveButton";
-import { getMealsForVenue, OPENTABLE_RIDS, type DiningVenue } from "./casaNizucDining";
+import { getMealsForVenue, HOURS_DAYS, OPENTABLE_RIDS, type DiningVenue } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CasaNizucMenuButton } from "./CasaNizucMenuModal";
 import { CasaNizucOuSupervision, SHOW_OU_SUPERVISION } from "./CasaNizucOuSupervision";
@@ -168,6 +168,7 @@ export function CasaNizucRestaurantPage({ venue }: { venue: DiningVenue }) {
               <Clock size={22} aria-hidden="true" />
             </span>
             <h3>Hours of operation</h3>
+            {HOURS_DAYS[venue.slug] && meals.length > 0 && <p className="dcv-lp-hours-days">{HOURS_DAYS[venue.slug]}</p>}
             {meals.length > 0 ? (
               <ul className="dcv-lp-hours">
                 {meals.map((meal) => (

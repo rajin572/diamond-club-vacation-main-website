@@ -13,6 +13,11 @@ export const OPENTABLE_RIDS: Record<string, string> = {
   zait: "1561099",
 };
 
+/** The days a restaurant's hours of operation apply to, shown above the hours (client 2026-12-23: Ashan, Sunday - Thursday). A restaurant without an entry shows no days. */
+export const HOURS_DAYS: Record<string, string> = {
+  ashan: "Sunday – Thursday",
+};
+
 export type DiningMeal = (typeof CASA_NIZUC_PAGE.dining.meals)[number];
 
 /**
