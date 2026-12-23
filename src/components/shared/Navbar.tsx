@@ -10,7 +10,7 @@ import { getExperiencesHref, getInquireContext } from "@/lib/inquire-context";
 import { NavLinkItem } from "./NavLinkItem";
 import { isGuettawayPage, isInquirePath, isLoginPath } from "./guettaway-page";
 import { CASA_NIZUC_HREF, GUETTAWAY_LOGIN_HREF, LOGIN_HREF, inquireHref } from "@/lib/routes";
-import { BOOK_STAY_HREF, CASA_NIZUC_ABOUT_HREF } from "../casaNizuc/casaNizucNav";
+import { BOOK_STAY_HREF, CASA_NIZUC_ABOUT_HREF, CASA_NIZUC_NEWS_HREF } from "../casaNizuc/casaNizucNav";
 import { MAIN_SITE_URL } from "@/lib/site-hosts";
 import { AllImages } from "../../../public/images/AllImages";
 
@@ -70,6 +70,11 @@ export function Navbar() {
   const navLinks = PRIMARY_NAV.filter((link) => !(isCasaNizuc && link.href === "/experiences")).map((link) =>
     link.href === "/experiences" ? { ...link, href: experiencesHref } : link.href === "/about" && isCasaNizuc ? { ...link, label: "About Casa Nizuc", href: CASA_NIZUC_ABOUT_HREF } : link
   );
+  // The News Feed link of the Casa Nizuc pages (client 2026-12-23) sits right after "About Casa Nizuc", before the "Book Your Stay" button.
+  if (isCasaNizuc) {
+    const aboutAt = navLinks.findIndex((link) => link.href === CASA_NIZUC_ABOUT_HREF);
+    navLinks.splice(aboutAt < 0 ? navLinks.length : aboutAt + 1, 0, { label: "News Feed", href: CASA_NIZUC_NEWS_HREF, hiddenOn: ["guettaway"] });
+  }
   const onInquirePage = isInquirePath(pathname);
   const onLoginPage = isLoginPath(pathname);
   // Guettaway pages (its own domain, or the program and its hotels on the other sites) swap the main brand for the Guettaway one (client 2026-10-26).

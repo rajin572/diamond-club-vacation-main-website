@@ -5,7 +5,8 @@ import { CASA_NIZUC_PAGE } from "@/data/pages/casa-nizuc-year-round.data";
 import { AllImages } from "../../../public/images/AllImages";
 import { CASA_NIZUC_HREF } from "@/lib/routes";
 import { CasaNizucDiningVenues } from "./CasaNizucDiningVenues";
-import { DINING_VENUES } from "./casaNizucDining";
+import { CasaNizucReserveList, type ReserveListVenue } from "./CasaNizucReserveList";
+import { DINING_VENUES, OPENTABLE_RIDS } from "./casaNizucDining";
 import { CasaNizucHero } from "./CasaNizucHero";
 import { CasaNizucOuSupervision } from "./CasaNizucOuSupervision";
 import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
@@ -17,6 +18,15 @@ import { CASA_NIZUC_SUB_NAV } from "./casaNizucNav";
  */
 export function CasaNizucDiningPage() {
   const { dining } = CASA_NIZUC_PAGE;
+  // "Book your table" opens a list of all the restaurants; each one opens its own OpenTable booking, and one without an OpenTable id yet goes to
+  // the Casa Nizuc contact page (client 2026-12-23: Ashan, Zait, Mayim, Ofek and Noam).
+  const reservable: ReserveListVenue[] = DINING_VENUES.map((venue) => ({
+    slug: venue.slug,
+    title: venue.title,
+    concept: venue.concept,
+    image: venue.image,
+    rid: OPENTABLE_RIDS[venue.slug],
+  }));
 
   return (
     <>
@@ -26,9 +36,7 @@ export function CasaNizucDiningPage() {
         title={dining.heading}
         subtitle={dining.tagline}
         actions={
-          <a className="dcv-btn" href="#restaurants">
-            Book your table
-          </a>
+          <CasaNizucReserveList venues={reservable}>Book your table</CasaNizucReserveList>
         }
       />
       <SubNav items={CASA_NIZUC_SUB_NAV} label="Casa Nizuc sections" />
@@ -60,9 +68,7 @@ export function CasaNizucDiningPage() {
         <Image src={AllImages.casaNizucDiningZaitTerrace} alt="" fill sizes="100vw" />
         <div className="dcv-lp-inner">
           <h2>Casa Nizuc A World of Flavors Awaits</h2>
-          <a className="dcv-btn" href="#restaurants">
-            Book your table
-          </a>
+          <CasaNizucReserveList venues={reservable}>Book your table</CasaNizucReserveList>
         </div>
       </section>
       <p style={{ textAlign: "center", margin: "18px 0 28px" }}>
