@@ -3630,6 +3630,29 @@ html[data-site="guettaway"] .dcv-only-guettaway--block {
   justify-content: center;
   margin-top: 22px;
 }
+/* Two buttons in a banner (Book Your Shabbat Experience + View Shabbat menu, Book your table + View menu) are the same size (client 2026-12-23: "one is bigger and one is smaller"). */
+.dcv-hero-actions:has(> .dcv-btn ~ .dcv-btn) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: min(100%, 620px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.dcv-hero-actions:has(> .dcv-btn ~ .dcv-btn) > .dcv-btn {
+  padding: 8px 16px;
+  line-height: 1.25;
+  text-align: center;
+}
+/* On phones the two buttons are one under the other, the same width, clear of the booking tab fixed to the right edge of the screen. */
+@media (max-width: 640px) {
+  .dcv-hero-actions:has(> .dcv-btn ~ .dcv-btn) {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    width: calc(100% - 76px);
+  }
+}
 .dcv-brochure-btn {
   display: inline-flex;
   align-items: center;
