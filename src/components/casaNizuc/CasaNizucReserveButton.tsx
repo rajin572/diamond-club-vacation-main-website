@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { CASA_NIZUC_CONTACT_HREF } from "./casaNizucNav";
 
 interface ReserveButtonProps {
-  /** The restaurant's OpenTable id (the `rid` of the widget the client sent). */
+  /** The restaurant's OpenTable id (the `rid` of the script the client sent). */
   rid: string;
   /** The restaurant's name, for the pop-up title. */
   restaurant: string;
@@ -17,38 +17,114 @@ interface ReserveButtonProps {
 }
 
 /**
- * false: the pop-up shows OpenTable's reservation widget (the one the client sent), which always loads. "Find a Table" then continues on OpenTable.
- * true: the pop-up shows OpenTable's whole booking page in the frame, so the guest never leaves the site, but OpenTable's bot protection
- * answers "Access Denied" to this frame in many browsers (2026-12-22); switch it on only once OpenTable lets dcvacations.com frame it.
+ * The client's OpenTable script (2026-12-23), as they sent it (`newtab=false`): it puts the booking widget where the script tag is, and
+ * "Find a Table" then continues in OpenTable's own overlay on this page, up to the confirmation, without opening another site.
  */
-const FRAME_BOOKING_PAGE = false;
+const loaderUrl = (rid: string) =>
+  `https://www.opentable.com.mx/widget/reservation/loader?rid=${encodeURIComponent(rid)}&type=standard&theme=standard&color=1&dark=false&iframe=true&domain=commx&lang=en-US&newtab=false&ot_source=Restaurant%20website&cfe=true`;
 
-/** The widget (date, time, guests, "Find a Table"): the same page the client's loader script puts in a frame. */
-const widgetUrl = (rid: string) =>
-  `https://www.opentable.com.mx/widget/reservation/canvas?rid=${encodeURIComponent(rid)}&type=standard&theme=standard&color=1&dark=false&iframe=true&domain=commx&lang=en-US&newtab=false&ot_source=Restaurant%20website&cfe=true`;
+const OT_ORIGIN = "https://www.opentable.com.mx";
 
-const pad = (value: number) => String(value).padStart(2, "0");
+/** Tells OpenTable's script its overlay was closed: the same "APP_CLOSED" message the overlay's own close button sends. */
+function closeOpenTableOverlay(dialog: HTMLElement) {
+  const frame = dialog.querySelector("iframe");
+  window.dispatchEvent(new MessageEvent("message", { data: { type: "APP_CLOSED" }, origin: OT_ORIGIN, source: frame?.contentWindow ?? null }));
+}
 
 /**
- * OpenTable's own booking page of the restaurant (date, time and guests, then the guest's details and the confirmation): the page their
- * widget opens in a new tab, shown inside the pop-up instead. It starts on today at 7:00 PM for 2 guests, as the widget does.
+ * OpenTable's booking overlay (<dialog id="ot-cfe-modal">, added to the page by their script when "Find a Table" is pressed) is OpenTable's
+ * page in a frame. It is placed exactly over the body of this pop-up (between its header and its footer), so the date, time, guests and the
+ * booking steps read as part of the pop-up. A click outside the card (the dialog is modal) closes the overlay and the pop-up, and so does
+ * closing the pop-up; Escape does too. Closing sends OpenTable's own "APP_CLOSED" message so its script tidies up after itself.
  */
-const bookingUrl = (rid: string) => {
-  const now = new Date();
-  const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-  return `https://www.opentable.com.mx/booking/restref/availability?rid=${encodeURIComponent(rid)}&restref=${encodeURIComponent(rid)}&lang=en-US&color=1&r3uid=cfe&dark=false&partysize=2&datetime=${encodeURIComponent(`${date}T19:00`)}&ot_source=Restaurant%20website`;
-};
+function useOpenTableOverlayInPopup() {
+  useEffect(() => {
+    const cleanups: (() => void)[] = [];
+    const attach = (dialog: HTMLElement) => {
+      if (dialog.dataset.dcvPlaced) return;
+      dialog.dataset.dcvPlaced = "1";
+      const place = () => {
+        const body = document.querySelector(".dcv-reserve-body");
+        if (!body) return;
+        const rect = body.getBoundingClientRect();
+        const set = (name: string, value: string) => dialog.style.setProperty(name, value, "important");
+        set("position", "fixed");
+        set("inset", "auto");
+        set("margin", "0");
+        set("left", `${rect.left}px`);
+        set("top", `${rect.top}px`);
+        set("width", `${rect.width}px`);
+        set("height", `${rect.height}px`);
+      };
+      place();
+      const body = document.querySelector(".dcv-reserve-body");
+      const resizer = new ResizeObserver(place);
+      if (body) resizer.observe(body);
+      window.addEventListener("resize", place);
+      cleanups.push(() => {
+        resizer.disconnect();
+        window.removeEventListener("resize", place);
+      });
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        closeOpenTableOverlay(dialog);
+        document.querySelector<HTMLButtonElement>(".dcv-reserve-modal .dcv-brochure-close")?.click();
+      });
+    };
+    const check = () => {
+      const dialog = document.getElementById("ot-cfe-modal");
+      if (dialog) attach(dialog);
+    };
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      cleanups.forEach((fn) => fn());
+      const dialog = document.getElementById("ot-cfe-modal");
+      if (dialog) closeOpenTableOverlay(dialog);
+    };
+  }, []);
+}
+
+/** Adds OpenTable's script inside the pop-up; it removes the script (and what it added in the pop-up) when the pop-up closes. */
+function OpenTableWidget({ rid, onReady }: { rid: string; onReady: () => void }) {
+  const host = useRef<HTMLDivElement>(null);
+  useOpenTableOverlayInPopup();
+
+  useEffect(() => {
+    const container = host.current;
+    if (!container) return;
+    // Added one tick later and cancelled on cleanup, so a development double-run adds OpenTable's script (and its widget) only once.
+    const timer = window.setTimeout(() => {
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src = loaderUrl(rid);
+      script.async = true;
+      script.onload = onReady;
+      script.onerror = onReady;
+      container.appendChild(script);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      container.replaceChildren();
+    };
+  }, [rid, onReady]);
+
+  return <div ref={host} className="dcv-reserve-host" />;
+}
 
 /**
- * "Book your table": the restaurant's OpenTable booking in a pop-up on the site (client 2026-12-22); see FRAME_BOOKING_PAGE for how far it goes.
+ * "Book your table": the restaurant's OpenTable booking in a pop-up on the site (client 2026-12-22), so nobody is sent to another website.
  * Escape, the close button and a click outside close it.
  */
 export function CasaNizucReserveButton({ rid, restaurant, className = "dcv-btn", children }: ReserveButtonProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [src, setSrc] = useState("");
+  const [ready, setReady] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
+  // Stable, so the script is added once per opening and not again when the pop-up re-renders.
+  const markReady = useCallback(() => setReady(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -72,8 +148,7 @@ export function CasaNizucReserveButton({ rid, restaurant, className = "dcv-btn",
         ref={opener}
         className={className}
         onClick={() => {
-          setSrc(FRAME_BOOKING_PAGE ? bookingUrl(rid) : widgetUrl(rid));
-          setLoaded(false);
+          setReady(false);
           setOpen(true);
         }}
         aria-haspopup="dialog"
@@ -85,33 +160,24 @@ export function CasaNizucReserveButton({ rid, restaurant, className = "dcv-btn",
         createPortal(
           <div className="dcv-menu-portal">
             <div className="dcv-brochure-overlay" role="dialog" aria-modal="true" aria-labelledby={`${id}-title`} onClick={() => setOpen(false)}>
-              <div className={`dcv-brochure-modal dcv-reserve-modal${FRAME_BOOKING_PAGE ? " dcv-reserve-modal--booking" : ""}`} onClick={(event) => event.stopPropagation()}>
+              <div className="dcv-brochure-modal dcv-reserve-modal" onClick={(event) => event.stopPropagation()}>
                 <button type="button" className="dcv-brochure-close" onClick={() => setOpen(false)} aria-label="Close">
                   <X size={20} />
                 </button>
                 <header className="dcv-reserve-head">
                   <p>Reservations</p>
                   <h2 id={`${id}-title`}>{restaurant}</h2>
-                  <span>{FRAME_BOOKING_PAGE ? "Choose your date, time and number of guests, then confirm your table." : "Choose your date, time and number of guests."}</span>
+                  <span>Choose your date, time and number of guests.</span>
                 </header>
-                <div className="dcv-reserve-body" data-lenis-prevent>
-                  {!loaded && (
+                <div className="dcv-reserve-body">
+                  {!ready && (
                     <p className="dcv-reserve-loading" aria-hidden="true">
                       Loading availability…
                     </p>
                   )}
-                  <iframe className="dcv-reserve-frame" src={src} title={`Book a table at ${restaurant}`} onLoad={() => setLoaded(true)} />
+                  <OpenTableWidget rid={rid} onReady={markReady} />
                 </div>
                 <p className="dcv-reserve-foot">
-                  {FRAME_BOOKING_PAGE && (
-                    <>
-                      Not loading?{" "}
-                      <a href={src} target="_blank" rel="noopener noreferrer">
-                        Open on OpenTable
-                      </a>{" "}
-                      ·{" "}
-                    </>
-                  )}
                   Questions? <Link href={CASA_NIZUC_CONTACT_HREF}>Contact Casa Nizuc</Link>
                 </p>
               </div>

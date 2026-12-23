@@ -7430,25 +7430,13 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   letter-spacing: 0.08em;
   color: #8a7a5a;
 }
-.dcv-reserve-frame {
+.dcv-reserve-host {
   position: relative;
-  flex: 0 0 auto;
-  width: min(100%, 280px);
-  height: 270px;
-  margin: 8px auto 12px;
-  border: 0;
-  background: transparent;
-}
-/* The whole OpenTable booking page in the frame (FRAME_BOOKING_PAGE): a wide, tall pop-up. */
-.dcv-reserve-modal--booking {
-  max-width: 760px;
-  height: min(92vh, 780px);
-}
-.dcv-reserve-modal--booking .dcv-reserve-frame {
   flex: 1 1 auto;
-  width: 100%;
-  height: auto;
-  margin: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 330px;
+  padding: 12px 16px 16px;
 }
 .dcv-reserve-foot {
   margin: 0;
@@ -7469,6 +7457,37 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   .dcv-reserve-head h2 {
     font-size: 28px;
   }
+}
+/*
+ * OpenTable's own booking overlay (their script adds <dialog id="ot-cfe-modal"> to the page when "Find a Table" is pressed; the booking itself
+ * is OpenTable's page inside it). CasaNizucReserveButton places it over the body of the "Book your table" pop-up, between its gold header and
+ * its footer: here the pop-up grows to fit it, the small widget it replaces is hidden, and the dialog has no backdrop of its own (the pop-up's
+ * own dark overlay stays behind). The size and position of the dialog are set by that component.
+ */
+#ot-cfe-modal {
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+#ot-cfe-modal::backdrop {
+  background: transparent;
+}
+#ot-cfe-modal iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+body:has(#ot-cfe-modal[open]) .dcv-reserve-modal {
+  max-width: 760px;
+  height: min(94vh, 860px);
+  height: min(94dvh, 860px);
+}
+body:has(#ot-cfe-modal[open]) .dcv-reserve-host {
+  visibility: hidden;
 }
 /* The menu pop-up sits in the page's body, outside .dcv-site, so it brings the fonts and sizing it needs. */
 .dcv-menu-portal {
