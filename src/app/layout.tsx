@@ -1,28 +1,32 @@
 import type { Metadata } from "next";
-import { Outfit, Cormorant_Garamond, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
-const outfit = Outfit({
-  subsets: ["latin"],
+// The fonts are files in this project (variable fonts, latin subset), not next/font/google: that one asks Google during every build, and the
+// build on the server failed when Google answered with a font address Next.js cannot read.
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
   variable: "--font-outfit",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
   display: "swap",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
+const cormorantGaramond = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-latin.woff2", weight: "300 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-italic.woff2", weight: "300 700", style: "italic" },
+  ],
   variable: "--font-cormorant",
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 // The descriptions of the restaurant menu pop-up (client's menu design); only that pop-up uses it, so it is not preloaded.
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin.woff2",
   variable: "--font-montserrat",
-  weight: ["400", "500", "600"],
+  weight: "400 600",
   display: "swap",
   preload: false,
 });
