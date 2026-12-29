@@ -155,7 +155,7 @@ export const CASA_NIZUC_PAGE = {
         kosherBadge: "Glatt Kosher",
         location: "On the 23rd floor of Casa Nizuc Resort & Spa, Aldea Nizuc, Cancún.",
         reservations: true,
-        info: ["Lunch and dinner, reservations recommended for dinner.", "Home to Casa Nizuc's private Wine Cave.", "Included in the Gourmet Kosher Dining Experience (GKDE)."],
+        info: ["Dinner service, reservations recommended.", "Home to Casa Nizuc's private Wine Cave.", "Included in the Gourmet Kosher Dining Experience (GKDE)."],
       },
       {
         name: "Mayim", slug: "mayim", title: "Mayim Dairy", concept: "Dairy Restaurant", kosher: true,
@@ -220,7 +220,7 @@ export const CASA_NIZUC_PAGE = {
     ],
     meals: [
       { meal: "Breakfast", hours: "7:00 – 11:00", where: "Mayim, Noam", what: "International dairy buffet with show cooking at Mayim; coffee, pastries and grab-and-go at Noam." },
-      { meal: "Lunch", hours: "12:00 – 4:00", where: "Mayim, Zait, Noam", what: "Fish, pastas and salads at Mayim; Mediterranean lunch with a view at Zait; light bites at Noam." },
+      { meal: "Lunch", hours: "12:00 – 4:00", where: "Mayim, Noam", what: "Fish, pastas and salads at Mayim; light bites at Noam." },
       { meal: "Dinner", hours: "6:00 – 10:30", where: "Âshân, Zait, Mayim", what: "Steakhouse at Âshân, Mediterranean at Zait, dairy dinner at Mayim. Reservations recommended." },
       { meal: "Evening", hours: "", where: "Ofek (adults only)", what: "Premium rooftop: live DJs, weekend events, hookah lounge, cocktails and kosher bites. Lounge access is included in GKDE." },
       { meal: "In-room dining", hours: "", where: "Your room", what: "Kosher in-room dining, delivered sealed." },
