@@ -1,6 +1,7 @@
 import { resolveDetailedExperience } from "@/components/inquire/inquire.data";
 import { getInquireContext } from "@/lib/inquire-context";
-import { GUETTAWAY_PROGRAM_ID } from "@/lib/routes";
+import { FORGOT_PASSWORD_HREF, SET_PASSWORD_HREF, SIGN_UP_HREF } from "@/lib/member-area";
+import { GUETTAWAY_PROGRAM_ID, LOGIN_HREF } from "@/lib/routes";
 
 /** The Inquire and Request a Quote pages (no action button in the header, and the program comes from `?destination=`). */
 export function isInquirePath(pathname: string | null): boolean {
@@ -13,8 +14,11 @@ export function isInquirePath(pathname: string | null): boolean {
   );
 }
 
+/** The login page and the pages it links to (sign-up and the password pages). */
+const LOGIN_PATHS = [LOGIN_HREF, SIGN_UP_HREF, FORGOT_PASSWORD_HREF, SET_PASSWORD_HREF];
+
 export function isLoginPath(pathname: string | null): boolean {
-  return pathname === "/login" || (pathname ? pathname.startsWith("/login/") : false);
+  return LOGIN_PATHS.some((path) => pathname === path || pathname?.startsWith(`${path}/`));
 }
 
 /**

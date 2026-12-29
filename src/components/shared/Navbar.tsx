@@ -9,6 +9,7 @@ import { MobileMenu } from "./MobileMenu";
 import { getExperiencesHref, getInquireContext } from "@/lib/inquire-context";
 import { NavLinkItem } from "./NavLinkItem";
 import { isGuettawayPage, isInquirePath, isLoginPath } from "./guettaway-page";
+import { DASHBOARD_HREF, isDashboardPath } from "@/lib/member-area";
 import { CASA_NIZUC_HREF, GUETTAWAY_LOGIN_HREF, LOGIN_HREF, inquireHref } from "@/lib/routes";
 import { BOOK_STAY_HREF, CASA_NIZUC_ABOUT_HREF, CASA_NIZUC_NEWS_HREF } from "../casaNizuc/casaNizucNav";
 import { MAIN_SITE_URL } from "@/lib/site-hosts";
@@ -80,7 +81,10 @@ export function Navbar() {
   // Guettaway pages (its own domain, or the program and its hotels on the other sites) swap the main brand for the Guettaway one (client 2026-10-26).
   const onGuettawayPage = isGuettawayPage(pathname, search);
   // Login button after Inquire (client 2026-10-29): design only; it opens the login page with the brand of the site the visitor is on.
-  const loginHref = onGuettawayPage ? GUETTAWAY_LOGIN_HREF : LOGIN_HREF;
+  // Inside the member area it is "MY ACCOUNT".
+  const login = isDashboardPath(pathname)
+    ? { label: "MY ACCOUNT", href: DASHBOARD_HREF }
+    : { label: "LOGIN", href: onGuettawayPage ? GUETTAWAY_LOGIN_HREF : LOGIN_HREF };
 
   return (
     <>
@@ -145,8 +149,8 @@ export function Navbar() {
                 </Link>
               ))}
             {!onLoginPage && (
-              <Link className="dcv-btn dcv-btn--ghost" href={loginHref}>
-                LOGIN
+              <Link className="dcv-btn dcv-btn--ghost" href={login.href}>
+                {login.label}
               </Link>
             )}
           </nav>
@@ -156,7 +160,7 @@ export function Navbar() {
             inquire={{ label: actionLabel, href: actionHref, external: isCasaNizuc }}
             isPassoverPage={Boolean(inquiry)}
             hideAction={onInquirePage}
-            login={onLoginPage ? undefined : { label: "LOGIN", href: loginHref }}
+            login={onLoginPage ? undefined : login}
           />
         </div>
       </header>
