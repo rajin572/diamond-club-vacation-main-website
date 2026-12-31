@@ -87,8 +87,8 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
   const [payment, setPayment] = useState<PaymentState | null>(null);
   /** The guest saw another price than the server worked out: the team confirms it, so no total is shown. */
   const [isPriceToConfirm, setIsPriceToConfirm] = useState(false);
-  /** The guest says that the payment on Sola's page is done. We cannot see it, so the team checks it. */
-  const [isPaymentToCheck, setIsPaymentToCheck] = useState(false);
+  /** What the payment on the client's Sola page came to. "other-amount" is approved too, but the team has to look at it. */
+  const [sitePayment, setSitePayment] = useState<"approved" | "other-amount" | null>(null);
   const [pkg, setPkg] = useState<Experience>(initial);
   const [gkdeStart, setGkdeStart] = useState("");
   const [gkdeEnd, setGkdeEnd] = useState("");
@@ -174,7 +174,7 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
   };
 
   const startAgain = () => {
-    setIsPaymentToCheck(false);
+    setSitePayment(null);
     keepBookingToPay(null);
     setPayment(null);
     setIsPriceToConfirm(false);
@@ -206,8 +206,8 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
           <PaymentSiteStep
             booking={booking}
             siteUrl={paymentSite}
-            onEnd={() => {
-              setIsPaymentToCheck(true);
+            onApproved={(isFullAmount) => {
+              setSitePayment(isFullAmount ? "approved" : "other-amount");
               goTo(3);
             }}
             onStartAgain={startAgain}
@@ -337,7 +337,7 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
           {step === 3 && booking && (
             <>
               <p className="dcv-lp-eyebrow">Reservation Confirmation</p>
-              <h2 className="dcv-bk-title">{payment?.status === "paid" ? "Payment Received" : "Request Received"}</h2>
+              <h2 className="dcv-bk-title">{payment?.status === "paid" || sitePayment === "approved" ? "Payment Received" : "Request Received"}</h2>
               <p>
                 Booking reference: <strong>{booking.reference}</strong>
                 {booking.hotel && (
@@ -351,7 +351,8 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
                 Thank you{booking.name.split(/\s+/)[0] ? `, ${booking.name.split(/\s+/)[0]}` : ""}. A confirmation was sent to <strong>{booking.email}</strong>.
               </p>
               {payment?.message && <p role="status">{payment.message}</p>}
-              {isPaymentToCheck && <p>Our team will check your payment and confirm your booking.</p>}
+              {sitePayment === "approved" && <p>Your payment was received. Thank you.</p>}
+              {sitePayment === "other-amount" && <p>Our team will check your payment and confirm your booking.</p>}
               {isPriceToConfirm && <p>Our team will confirm the price with you before any payment.</p>}
             </>
           )}
