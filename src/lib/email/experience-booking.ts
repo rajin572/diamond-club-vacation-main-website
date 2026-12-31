@@ -49,6 +49,8 @@ export function readExperienceBooking(body: unknown) {
     ["Experience", EXPERIENCES[pkg].name],
     ["Dates", `${niceDate(start)} to ${niceDate(end)}`],
     ...(pkg === "gkde" ? ([["Dining days", String(price.units)]] as DetailRow[]) : []),
+    ["Booking date", niceDate(bookedOn)],
+    ["Number of guests", String(adults + kids + babies + infants)],
     ["Adults (13+)", String(adults)],
     ["Children (4 to 12)", String(kids)],
     ["Young children (1 to 3)", String(babies)],

@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   const paidOn = new Date().toLocaleString("en-US", { timeZone: "America/Cancun", dateStyle: "long", timeStyle: "short" });
   const rows: DetailRow[] = [
     ["Booking reference", reference],
-    ["Payment status", "Approved"],
+    ["Payment status", "Payment received"],
     ["Amount paid (USD)", money(amount)],
     ["Payment date", `${paidOn} (Cancún time)`],
     ["Payment reference (Sola)", solaReference],

@@ -278,19 +278,20 @@ export function guestEmail(kind: EmailKind, firstName: string, rows: DetailRow[]
   const what = { contact: "message", inquiry: "inquiry", quote: "quote request", reservation: "table reservation request", proposal: "event proposal request", booking: "experience booking request", "booking-unpaid": "experience booking request", "booking-paid": "experience booking" }[kind];
   const intro =
     kind === "booking-paid"
-      ? "Thank you for choosing Casa Nizuc. Your payment was approved and we have received your booking. The details are below."
+      ? // The texts the client asked for (2026-12-31)
+        "Your reservation has been confirmed. We have received your payment, thank you. Welcome to Casa Nizuc! We are delighted that you will be joining us, and our team is looking forward to making your kosher dining experience by the Caribbean Sea a special one."
       : kind === "booking"
         ? `Thank you for choosing Casa Nizuc. We have received your ${what}. Our team will contact you to arrange payment.`
         : `Thank you for reaching out to ${brandName(brand)}. We have received your ${what} and a member of our concierge team will be in touch with you shortly.`;
   const closing = kind.startsWith("booking") ? "We look forward to welcoming you to Casa Nizuc." : "We look forward to curating your extraordinary kosher luxury vacation.";
   return {
-    subject: kind === "booking-paid" ? `Payment confirmation: your ${what} | ${brandName(brand)}` : `We received your ${what} | ${brandName(brand)}`,
+    subject: kind === "booking-paid" ? `Your reservation has been confirmed | ${brandName(brand)}` : `We received your ${what} | ${brandName(brand)}`,
     html: layout({
-      preheader: kind === "booking-paid" ? "Your payment was approved." : `We have received your ${what}.`,
-      kicker: "Confirmation",
+      preheader: kind === "booking-paid" ? "We have received your payment. Welcome to Casa Nizuc!" : `We have received your ${what}.`,
+      kicker: kind === "booking-paid" ? "Reservation confirmed" : "Confirmation",
       title: firstName ? `Thank you, ${firstName}.` : "Thank you.",
       intro,
-      rowsHeading: `Your ${what}`,
+      rowsHeading: kind === "booking-paid" ? "Your reservation" : `Your ${what}`,
       rows,
       closing,
       brand,
