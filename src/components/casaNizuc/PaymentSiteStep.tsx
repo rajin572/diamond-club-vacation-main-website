@@ -6,13 +6,19 @@ import { EXPERIENCES, money, niceDate, type Booking } from "./casaNizucBookingRu
 /** A file in `public`, so nothing of our server runs for it: Sola adds its answer to the address, with parts of the card. Never store or log it. */
 const APPROVED_PATH = "/payment-approved.html";
 
+/** All that we use of Sola's answer: nothing of the card. */
+export interface SolaApproval {
+  amount: number;
+  solaReference: string;
+}
+
 interface PaymentSiteStepProps {
   /** Already sent to the team, so the reference on Sola's page leads to it. */
   booking: Booking;
   /** The client's own payment page at Sola (PaymentSITE), such as https://secure.cardknox.com/name. */
   siteUrl: string;
-  /** Sola approved the card. `isFullAmount` is false when it was another amount than the one of the booking. */
-  onApproved: (isFullAmount: boolean) => void;
+  /** Sola approved the card. */
+  onApproved: (approval: SolaApproval) => void;
   onStartAgain: () => void;
 }
 
@@ -39,7 +45,7 @@ export function PaymentSiteStep({ booking, siteUrl, onApproved, onStartAgain }: 
     }
     const answer = new URLSearchParams(address.search);
     if (answer.get("xResult") !== "A") return;
-    onApproved(Number(answer.get("xAuthAmount")) === booking.total);
+    onApproved({ amount: Number(answer.get("xAuthAmount")), solaReference: answer.get("xRefNum") ?? "" });
   };
 
   return (

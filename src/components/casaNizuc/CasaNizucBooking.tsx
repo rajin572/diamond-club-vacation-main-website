@@ -5,7 +5,7 @@ import type { CardPaymentSettings, PaymentState } from "@/service/PaymentService
 import { CardPaymentStep } from "./CardPaymentStep";
 import { CasaNizucDatePicker } from "./CasaNizucDatePicker";
 import { CasaNizucWeekendSelect } from "./CasaNizucWeekendSelect";
-import { PaymentSiteStep } from "./PaymentSiteStep";
+import { PaymentSiteStep, type SolaApproval } from "./PaymentSiteStep";
 import {
   EXPERIENCES,
   FRIDAY_FEE,
@@ -89,6 +89,8 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
   const [isPriceToConfirm, setIsPriceToConfirm] = useState(false);
   /** What the payment on the client's Sola page came to. "other-amount" is approved too, but the team has to look at it. */
   const [sitePayment, setSitePayment] = useState<"approved" | "other-amount" | null>(null);
+  /** The guest gets the confirmation email only after the payment (see /api/experience-booking). "waiting": not sent yet, or it failed. */
+  const [guestEmail, setGuestEmail] = useState<"sent" | "waiting">("sent");
   const [pkg, setPkg] = useState<Experience>(initial);
   const [gkdeStart, setGkdeStart] = useState("");
   const [gkdeEnd, setGkdeEnd] = useState("");
@@ -152,6 +154,7 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
       if (!response.ok || !body?.reference) throw new Error(body?.error ?? "We could not send your request. Please try again.");
       const saved: Booking = { ...selection, ...price, ...details, reference: body.reference };
       const hasOtherPrice = body.priceToConfirm === true;
+      setGuestEmail(body.emailsAfterPayment ? "waiting" : "sent");
       const canPayByCard = (cardPayment !== null || paymentSite !== null) && !hasOtherPrice;
       setBooking(saved);
       setIsPriceToConfirm(hasOtherPrice);
@@ -171,6 +174,27 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
     // An unclear payment stays, so a reload asks for its state again
     if (!state || state.status === "paid") keepBookingToPay(null);
     goTo(3);
+  };
+
+  /** The client's Sola page approved the card. */
+  const finishSitePayment = async (paid: Booking, { amount, solaReference }: SolaApproval) => {
+    const isFullAmount = amount === paid.total;
+    setSitePayment(isFullAmount ? "approved" : "other-amount");
+    goTo(3);
+    if (guestEmail === "sent" || !isFullAmount) return;
+    const { pkg, start, end, adults, kids, babies, infants, name, email, phone, hotel, reference } = paid;
+    try {
+      const response = await fetch("/api/experience-booking/paid", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pkg, start, end, bookedOn: today, adults, kids, babies, infants, name, email, phone, hotel, reference, amount, solaReference }),
+        // Goes on when the guest closes the page now
+        keepalive: true,
+      });
+      if ((await response.json()).ok) setGuestEmail("sent");
+    } catch {
+      // The payment is done and the team has the booking: the page only does not promise an email
+    }
   };
 
   const startAgain = () => {
@@ -206,10 +230,7 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
           <PaymentSiteStep
             booking={booking}
             siteUrl={paymentSite}
-            onApproved={(isFullAmount) => {
-              setSitePayment(isFullAmount ? "approved" : "other-amount");
-              goTo(3);
-            }}
+            onApproved={(approval) => void finishSitePayment(booking, approval)}
             onStartAgain={startAgain}
           />
         ) : step === 2 && cardPayment && booking ? (
@@ -348,7 +369,12 @@ function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }
                 )}
               </p>
               <p>
-                Thank you{booking.name.split(/\s+/)[0] ? `, ${booking.name.split(/\s+/)[0]}` : ""}. A confirmation was sent to <strong>{booking.email}</strong>.
+                Thank you{booking.name.split(/\s+/)[0] ? `, ${booking.name.split(/\s+/)[0]}` : ""}.{" "}
+                {guestEmail === "sent" && (
+                  <>
+                    A confirmation was sent to <strong>{booking.email}</strong>.
+                  </>
+                )}
               </p>
               {payment?.message && <p role="status">{payment.message}</p>}
               {sitePayment === "approved" && <p>Your payment was received. Thank you.</p>}

@@ -236,39 +236,57 @@ export interface EmailContent {
   text: string;
 }
 
+/**
+ * A Casa Nizuc experience booking: "booking" when the team arranges the payment; "booking-unpaid" (only to the team) and then "booking-paid" when the
+ * guest pays on the client's Sola page.
+ */
+type EmailKind = "contact" | "inquiry" | "quote" | "reservation" | "proposal" | "booking" | "booking-unpaid" | "booking-paid";
+
 /** Admin notification: every submitted answer, so the team can act without opening the site. */
-export function adminEmail(kind: "contact" | "inquiry" | "quote" | "reservation" | "proposal" | "booking", fullName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
-  const label = { contact: "Contact message", inquiry: "Vacation inquiry", quote: "Quote request", reservation: "Table reservation request", proposal: "Event proposal request", booking: "Experience booking request" }[kind];
+export function adminEmail(kind: EmailKind, fullName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
+  const label = { contact: "Contact message", inquiry: "Vacation inquiry", quote: "Quote request", reservation: "Table reservation request", proposal: "Event proposal request", booking: "Experience booking request", "booking-unpaid": "Experience booking", "booking-paid": "Experience booking" }[kind];
   const site = brand === "guettaway" ? "the Guettaway website" : "the website";
-  const intro = `${fullName} just submitted the ${label.toLowerCase()} form on ${site}. Reply to this email to answer them directly.`;
+  const intro =
+    kind === "booking-unpaid"
+      ? `${fullName} filled in the booking form on ${site} and is now on the payment page. This booking is not paid yet: you get a second email when the payment is approved. When that email does not come, look for the booking reference (it is the invoice number) in the Sola portal.`
+      : kind === "booking-paid"
+        ? `The payment of ${fullName} was approved on the Sola page. Please compare the Sola reference number and the amount with your Sola portal. Reply to this email to answer the guest directly.`
+        : `${fullName} just submitted the ${label.toLowerCase()} form on ${site}. Reply to this email to answer them directly.`;
+  const heading = kind === "booking-unpaid" ? "Experience booking, not paid yet" : kind === "booking-paid" ? "Paid experience booking" : `New ${label.toLowerCase()}`;
   return {
-    subject: `New ${brand === "guettaway" ? "Guettaway " : ""}${label.toLowerCase()} from ${fullName}`,
+    subject:
+      kind === "booking-unpaid"
+        ? `NOT PAID YET: experience booking from ${fullName}`
+        : kind === "booking-paid"
+          ? `PAID: experience booking from ${fullName}`
+          : `New ${brand === "guettaway" ? "Guettaway " : ""}${label.toLowerCase()} from ${fullName}`,
     html: layout({
       preheader: intro,
       kicker: "New submission",
-      title: `New ${label.toLowerCase()}`,
+      title: heading,
       intro,
       rowsHeading: "Submission details",
       rows,
       brand,
     }),
-    text: toText(`New ${label.toLowerCase()}`, intro, rows, brandName(brand)),
+    text: toText(heading, intro, rows, brandName(brand)),
   };
 }
 
 /** Confirmation sent to the guest with a copy of what they submitted. */
-export function guestEmail(kind: "contact" | "inquiry" | "quote" | "reservation" | "proposal" | "booking", firstName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
-  const what = { contact: "message", inquiry: "inquiry", quote: "quote request", reservation: "table reservation request", proposal: "event proposal request", booking: "experience booking request" }[kind];
-  // A Casa Nizuc experience booking: this email leaves before the guest pays on the client's Sola page (step 3), so it must not say that it is paid.
+export function guestEmail(kind: EmailKind, firstName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
+  const what = { contact: "message", inquiry: "inquiry", quote: "quote request", reservation: "table reservation request", proposal: "event proposal request", booking: "experience booking request", "booking-unpaid": "experience booking request", "booking-paid": "experience booking" }[kind];
   const intro =
-    kind === "booking"
-      ? `Thank you for choosing Casa Nizuc. We have received your ${what}. Our team will check your payment and contact you if anything is missing.`
-      : `Thank you for reaching out to ${brandName(brand)}. We have received your ${what} and a member of our concierge team will be in touch with you shortly.`;
-  const closing = kind === "booking" ? "We look forward to welcoming you to Casa Nizuc." : "We look forward to curating your extraordinary kosher luxury vacation.";
+    kind === "booking-paid"
+      ? "Thank you for choosing Casa Nizuc. Your payment was approved and we have received your booking. The details are below."
+      : kind === "booking"
+        ? `Thank you for choosing Casa Nizuc. We have received your ${what}. Our team will contact you to arrange payment.`
+        : `Thank you for reaching out to ${brandName(brand)}. We have received your ${what} and a member of our concierge team will be in touch with you shortly.`;
+  const closing = kind.startsWith("booking") ? "We look forward to welcoming you to Casa Nizuc." : "We look forward to curating your extraordinary kosher luxury vacation.";
   return {
-    subject: `We received your ${what} | ${brandName(brand)}`,
+    subject: kind === "booking-paid" ? `Payment confirmation: your ${what} | ${brandName(brand)}` : `We received your ${what} | ${brandName(brand)}`,
     html: layout({
-      preheader: `We have received your ${what}.`,
+      preheader: kind === "booking-paid" ? "Your payment was approved." : `We have received your ${what}.`,
       kicker: "Confirmation",
       title: firstName ? `Thank you, ${firstName}.` : "Thank you.",
       intro,
