@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, PageTitle, RequestCard } from "@/components/member/MemberBlocks";
-import { getMemberSite, getSampleRequests, newRequestHref, todayIso } from "@/components/member/member.data";
+import { newRequestHref } from "@/components/member/member.data";
+import { getMemberSite, getRequests } from "@/service/MemberService/MemberServiceApi";
 
 export const metadata: Metadata = { title: "My Requests" };
 
 export default async function MemberRequestsPage() {
-  const site = await getMemberSite();
-  const requests = getSampleRequests(site, todayIso());
+  const [site, requests] = await Promise.all([getMemberSite(), getRequests()]);
 
   return (
     <>

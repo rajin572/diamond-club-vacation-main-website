@@ -9,7 +9,7 @@ import { MobileMenu } from "./MobileMenu";
 import { getExperiencesHref, getInquireContext } from "@/lib/inquire-context";
 import { NavLinkItem } from "./NavLinkItem";
 import { isGuettawayPage, isInquirePath, isLoginPath } from "./guettaway-page";
-import { DASHBOARD_HREF, isDashboardPath } from "@/lib/member-area";
+import { DASHBOARD_HREF, hasSignedInCookie, isDashboardPath } from "@/lib/member-area";
 import { CASA_NIZUC_HREF, GUETTAWAY_LOGIN_HREF, LOGIN_HREF, inquireHref } from "@/lib/routes";
 import { BOOK_STAY_HREF, CASA_NIZUC_ABOUT_HREF, CASA_NIZUC_NEWS_HREF } from "../casaNizuc/casaNizucNav";
 import { MAIN_SITE_URL } from "@/lib/site-hosts";
@@ -50,6 +50,8 @@ export function Navbar() {
   const pathname = usePathname();
   // Read the query string without useSearchParams, which would force a Suspense boundary around the whole header.
   const search = useSyncExternalStore(subscribeToLocation, () => window.location.search, () => "");
+  // Read again at every render: a login or logout always opens another page.
+  const isSignedIn = useSyncExternalStore(subscribeToLocation, hasSignedInCookie, () => false);
 
   // Inquire inside a program or one of its hotels (locked to that program, and hotel when there is one);
   // "Book Your Stay" on regular Casa Nizuc (/casa-nizuc and /casa-nizuc/[section]), which opens Casa Nizuc on Marriott in a new tab (client 2026-11-29); Contact elsewhere.
@@ -80,9 +82,9 @@ export function Navbar() {
   const onLoginPage = isLoginPath(pathname);
   // Guettaway pages (its own domain, or the program and its hotels on the other sites) swap the main brand for the Guettaway one (client 2026-10-26).
   const onGuettawayPage = isGuettawayPage(pathname, search);
-  // Login button after Inquire (client 2026-10-29): design only; it opens the login page with the brand of the site the visitor is on.
-  // Inside the member area it is "MY ACCOUNT".
-  const login = isDashboardPath(pathname)
+  // Login button after Inquire (client 2026-10-29): it opens the login page with the brand of the site the visitor is on.
+  // For a signed-in member it is "MY ACCOUNT", on every page.
+  const login = isSignedIn || isDashboardPath(pathname)
     ? { label: "MY ACCOUNT", href: DASHBOARD_HREF }
     : { label: "LOGIN", href: onGuettawayPage ? GUETTAWAY_LOGIN_HREF : LOGIN_HREF };
 

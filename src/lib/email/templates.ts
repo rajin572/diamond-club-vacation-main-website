@@ -259,10 +259,10 @@ export function adminEmail(kind: "contact" | "inquiry" | "quote" | "reservation"
 /** Confirmation sent to the guest with a copy of what they submitted. */
 export function guestEmail(kind: "contact" | "inquiry" | "quote" | "reservation" | "proposal" | "booking", firstName: string, rows: DetailRow[], brand: EmailBrand = "dcv"): EmailContent {
   const what = { contact: "message", inquiry: "inquiry", quote: "quote request", reservation: "table reservation request", proposal: "event proposal request", booking: "experience booking request" }[kind];
-  // A Casa Nizuc experience booking: payment is taken by the team after the request (client 2026-12-09).
+  // A Casa Nizuc experience booking: this email leaves before the guest pays on the client's Sola page (step 3), so it must not say that it is paid.
   const intro =
     kind === "booking"
-      ? `Thank you for choosing Casa Nizuc. We have received your ${what}. Our team will contact you to arrange payment.`
+      ? `Thank you for choosing Casa Nizuc. We have received your ${what}. Our team will check your payment and contact you if anything is missing.`
       : `Thank you for reaching out to ${brandName(brand)}. We have received your ${what} and a member of our concierge team will be in touch with you shortly.`;
   const closing = kind === "booking" ? "We look forward to welcoming you to Casa Nizuc." : "We look forward to curating your extraordinary kosher luxury vacation.";
   return {

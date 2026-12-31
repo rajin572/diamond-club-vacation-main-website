@@ -47,6 +47,13 @@ export const CASA_NIZUC_SUB_NAV: DesignLink[] = [
 export const EXPERIENCE_BOOKING_LIVE = true;
 
 /**
+ * The client's own payment page at Sola (PaymentSITE), shown in step 3 of /casa-nizuc/book: the payment of the Shabbat and GKDE bookings (client
+ * 2026-12-31). It is LIVE everywhere, on a developer's computer too: a payment there charges a real card. Set to null to use our own card fields
+ * (CardPaymentStep), which need the backend.
+ */
+export const SOLA_PAYMENT_SITE_URL: string | null = "https://secure.cardknox.com/diamondclubdestinationsllc";
+
+/**
  * The "Book" and "Reserve" buttons and the floating tab on the right edge of the Shabbat and GKDE pages open the experience booking
  * (client 2026-12-08, the floating tabs 2026-12-10). The Inquire form is no longer used for them.
  */

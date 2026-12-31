@@ -1,3 +1,4 @@
 # Local notes: not part of the website, and they must not be sent with a deploy.
 /docs
 /client_message
+/api_docs

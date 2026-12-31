@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GKDE_BOOKING_HREF, SHABBAT_BOOKING_HREF } from "@/components/casaNizuc/casaNizucNav";
 import { BookingCard, ContactCard, EmptyState, PageTitle } from "@/components/member/MemberBlocks";
-import { CASA_NIZUC_TEAM, getMemberSite, getSampleBookings, todayIso } from "@/components/member/member.data";
+import { CASA_NIZUC_TEAM, todayIso } from "@/components/member/member.data";
+import { getBookings, getMemberSite } from "@/service/MemberService/MemberServiceApi";
 
 export const metadata: Metadata = { title: "My Bookings" };
 
@@ -12,8 +13,9 @@ export default async function MemberBookingsPage() {
   const site = await getMemberSite();
   if (site === "guettaway") notFound();
   const today = todayIso();
-  const bookings = getSampleBookings(site, today);
-  const upcoming = bookings.filter((booking) => booking.end >= today);
+  // The API sends the latest stay first; the upcoming ones start with the nearest
+  const bookings = await getBookings();
+  const upcoming = bookings.filter((booking) => booking.end >= today).reverse();
   const past = bookings.filter((booking) => booking.end < today);
 
   return (

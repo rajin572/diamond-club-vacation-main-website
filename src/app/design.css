@@ -1908,6 +1908,49 @@ html[data-site="guettaway"] .dcv-only-guettaway--block {
   outline: 2px solid rgba(200, 154, 59, 0.55);
   outline-offset: 1px;
 }
+.dcv-password {
+  position: relative;
+  display: block;
+  margin-top: 8px;
+}
+.dcv-field-label .dcv-password input {
+  margin-top: 0;
+  padding-right: 54px;
+}
+/* Edge has its own eye, two would be too many */
+.dcv-password input::-ms-reveal {
+  display: none;
+}
+.dcv-password button {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--dcv-muted);
+  cursor: pointer;
+}
+.dcv-password button:hover {
+  color: #161616;
+}
+.dcv-password button:focus-visible {
+  outline: 2px solid #b87f23;
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+.dcv-field-error {
+  display: block;
+  margin-top: 8px;
+  color: #b3261e;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .dcv-choice {
   display: flex;
   gap: 12px;
@@ -6577,6 +6620,53 @@ html[data-site="guettaway"] .dcv-footer-brandtext .dcv-logo--guettaway {
   color: #b3261e;
   font-size: 14px;
 }
+/* The card number and the CVV: iframes of Sola, drawn like the inputs beside them */
+.dcv-bk-cardframe {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  border: 1px solid #bbb;
+  border-radius: 14px;
+  background: #fff;
+}
+/* The client's payment page at Sola: as high as its form, and it scrolls inside when that grows */
+.dcv-bk-paymentsite {
+  display: block;
+  width: 100%;
+  height: 1900px;
+  margin: 18px 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+}
+@media (max-width: 760px) {
+  .dcv-bk-paymentsite {
+    height: 2100px;
+  }
+}
+.dcv-bk-terms {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dcv-bk-terms input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.dcv-bk-terms a {
+  text-decoration: underline;
+}
+.dcv-bk-actions button:disabled,
+.dcv-login-submit:disabled,
+.dcv-acc-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
 .dcv-bk-actions {
   display: flex;
   flex-wrap: wrap;
@@ -7768,17 +7858,26 @@ body:has(#ot-cfe-modal[open]) .dcv-reserve-host {
   border: 1px solid var(--dcv-line);
   border-radius: 20px;
 }
-.dcv-acc-nav a {
+.dcv-acc-nav a,
+.dcv-acc-nav button {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   min-height: 46px;
   padding: 0 14px;
   border-radius: 12px;
   font-size: 15px;
   white-space: nowrap;
 }
-.dcv-acc-nav a:hover {
+.dcv-acc-nav button {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.dcv-acc-nav a:hover,
+.dcv-acc-nav button:hover {
   background: var(--dcv-cream);
 }
 .dcv-acc-nav a[aria-current="page"] {
@@ -7988,7 +8087,8 @@ a.dcv-acc-next:hover {
   transform: rotate(-135deg);
 }
 .dcv-acc-item summary:focus-visible,
-.dcv-acc-nav a:focus-visible {
+.dcv-acc-nav a:focus-visible,
+.dcv-acc-nav button:focus-visible {
   outline: 2px solid #b87f23;
   outline-offset: 2px;
 }
@@ -8112,7 +8212,8 @@ a.dcv-acc-next:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     padding: 6px;
   }
-  .dcv-acc-nav a {
+  .dcv-acc-nav a,
+  .dcv-acc-nav button {
     flex-direction: column;
     justify-content: center;
     gap: 6px;

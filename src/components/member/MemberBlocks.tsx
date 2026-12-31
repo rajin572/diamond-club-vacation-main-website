@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import { Mail, Phone } from "lucide-react";
 import { EXPERIENCES, GUEST_TYPES, daysBetween, money, niceDate } from "@/components/casaNizuc/casaNizucBookingRules";
+import type { Selection } from "@/components/casaNizuc/casaNizucBookingRules";
+import { PRICE_TO_CONFIRM } from "./member.data";
 import type { BookingStatus, MemberBooking, MemberContact, MemberRequest, RequestStatus } from "./member.data";
 
 const STATUS_TONE: Record<BookingStatus | RequestStatus, string> = {
   Paid: "good",
   "Waiting for payment": "wait",
+  "Payment processing": "busy",
+  "Under review": "busy",
+  "Not confirmed": "off",
   Cancelled: "off",
   Received: "wait",
   "In progress": "busy",
@@ -61,7 +66,7 @@ export function ContactCard({ title, text, contact }: { title: string; text: str
   );
 }
 
-export const guestsText = (booking: MemberBooking) =>
+export const guestsText = (booking: Selection) =>
   GUEST_TYPES.filter(({ key }) => booking[key] > 0)
     .map(({ key, label }) => `${booking[key]} ${label.toLowerCase()}`)
     .join(", ");
@@ -75,10 +80,10 @@ export function daysToGo(today: string, start: string): string {
 export function BookingCard({ booking, open }: { booking: MemberBooking; open?: boolean }) {
   const experience = EXPERIENCES[booking.pkg];
   const lines = [
-    { label: booking.pkg === "gkde" ? `Guests, ${booking.units} days` : "Guests", amount: booking.base + booking.discount },
-    { label: "Soft opening discount", amount: -booking.discount },
-    { label: "Friday night dinner", amount: booking.fridayFee },
-    { label: "Last-minute supplement", amount: booking.lateFee },
+    { label: booking.pkg === "gkde" ? `Guests, ${booking.units} days` : "Guests", amount: (booking.base ?? 0) + (booking.discount ?? 0) },
+    { label: "Soft opening discount", amount: -(booking.discount ?? 0) },
+    { label: "Friday night dinner", amount: booking.fridayFee ?? 0 },
+    { label: "Last-minute supplement", amount: booking.lateFee ?? 0 },
   ].filter((line) => line.amount !== 0);
 
   return (
@@ -91,7 +96,7 @@ export function BookingCard({ booking, open }: { booking: MemberBooking; open?: 
           </span>
         </span>
         <StatusPill status={booking.status} />
-        <span className="dcv-acc-item-total">{money(booking.total)}</span>
+        <span className="dcv-acc-item-total">{booking.total !== null && money(booking.total)}</span>
       </summary>
       <div className="dcv-acc-item-body">
         <dl className="dcv-acc-facts">
@@ -114,22 +119,26 @@ export function BookingCard({ booking, open }: { booking: MemberBooking; open?: 
             </div>
           )}
         </dl>
-        <table className="dcv-acc-price">
-          <tbody>
-            {lines.map((line) => (
-              <tr key={line.label}>
-                <th scope="row">{line.label}</th>
-                <td>{money(line.amount)}</td>
+        {booking.total === null ? (
+          <p className="dcv-notice">{PRICE_TO_CONFIRM}</p>
+        ) : (
+          <table className="dcv-acc-price">
+            <tbody>
+              {lines.map((line) => (
+                <tr key={line.label}>
+                  <th scope="row">{line.label}</th>
+                  <td>{money(line.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total</th>
+                <td>{money(booking.total)}</td>
               </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Total</th>
-              <td>{money(booking.total)}</td>
-            </tr>
-          </tfoot>
-        </table>
+            </tfoot>
+          </table>
+        )}
         {booking.status === "Waiting for payment" && <p className="dcv-notice">Our team will contact you to arrange payment.</p>}
       </div>
     </details>

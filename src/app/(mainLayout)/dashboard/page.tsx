@@ -4,18 +4,10 @@ import { ArrowRight } from "lucide-react";
 import { EXPERIENCES, daysBetween, money, niceDate } from "@/components/casaNizuc/casaNizucBookingRules";
 import { GKDE_BOOKING_HREF, SHABBAT_BOOKING_HREF } from "@/components/casaNizuc/casaNizucNav";
 import { ContactCard, PageTitle, StatusPill, daysToGo, guestsText } from "@/components/member/MemberBlocks";
-import {
-  PASSOVER_2027_START,
-  getMember,
-  getMemberSite,
-  getSampleBookings,
-  getSampleRequests,
-  newRequestHref,
-  siteTeam,
-  todayIso,
-} from "@/components/member/member.data";
+import { PASSOVER_2027_START, PRICE_TO_CONFIRM, newRequestHref, siteTeam, todayIso } from "@/components/member/member.data";
 import { DASHBOARD_HREF } from "@/lib/member-area";
 import { GUETTAWAY_PROGRAM_ID, PASSOVER_OFFERING_ID, programHref } from "@/lib/routes";
+import { getMember, getMemberSite, getOverview } from "@/service/MemberService/MemberServiceApi";
 import { AllImages } from "../../../../public/images/AllImages";
 
 const BOOKINGS_HREF = `${DASHBOARD_HREF}/bookings`;
@@ -30,39 +22,32 @@ interface Stat {
 
 /** The member's home: counts first, then the next booking, the latest requests and the usual actions. guettaways.com shows Guettaway only. */
 export default async function MemberHomePage() {
-  const site = await getMemberSite();
+  const [member, site, overview] = await Promise.all([getMember(), getMemberSite(), getOverview()]);
   const guettaway = site === "guettaway";
-  const member = getMember(site);
   const today = todayIso();
-
-  const upcoming = getSampleBookings(site, today)
-    .filter((booking) => booking.end >= today && booking.status !== "Cancelled")
-    .sort((a, b) => a.start.localeCompare(b.start));
-  const next = upcoming[0];
-  const toPay = upcoming.filter((booking) => booking.status === "Waiting for payment");
-  const requests = getSampleRequests(site, today);
-  const open = requests.filter((request) => request.status !== "Closed");
-  const inProgress = open.filter((request) => request.status === "In progress").length;
+  const next = overview.nextBooking;
+  const { openRequests, requestsInProgress, waitingForPayment } = overview;
+  const received = openRequests - requestsInProgress;
 
   const openStat: Stat = {
     label: "Open requests",
-    value: String(open.length),
-    note: [inProgress && `${inProgress} in progress`, open.length - inProgress && `${open.length - inProgress} received`].filter(Boolean).join(", ") || "Nothing waiting",
+    value: String(openRequests),
+    note: [requestsInProgress && `${requestsInProgress} in progress`, received && `${received} received`].filter(Boolean).join(", ") || "Nothing waiting",
     href: REQUESTS_HREF,
   };
   const stats: Stat[] = guettaway
     ? [
         openStat,
-        { label: "Answered requests", value: String(requests.length - open.length), note: "See the answers in My requests", href: REQUESTS_HREF },
+        { label: "Answered requests", value: String(overview.answeredRequests), note: "See the answers in My requests", href: REQUESTS_HREF },
         { label: "Passover 2027", value: `${Math.max(0, daysBetween(today, PASSOVER_2027_START))} days`, note: `Begins the evening of ${niceDate(PASSOVER_2027_START)}` },
       ]
     : [
-        { label: "Upcoming bookings", value: String(upcoming.length), note: next ? `Next on ${niceDate(next.start)}` : "No booking yet", href: BOOKINGS_HREF },
+        { label: "Upcoming bookings", value: String(overview.upcomingBookings), note: next ? `Next on ${niceDate(next.start)}` : "No booking yet", href: BOOKINGS_HREF },
         openStat,
         {
           label: "Waiting for payment",
-          value: money(toPay.reduce((sum, booking) => sum + booking.total, 0)),
-          note: toPay.length ? `${toPay.length} booking${toPay.length > 1 ? "s" : ""}, our team will contact you` : "Everything is paid",
+          value: money(overview.waitingForPaymentTotal),
+          note: waitingForPayment ? `${waitingForPayment} booking${waitingForPayment > 1 ? "s" : ""}, our team will contact you` : "Nothing to pay",
           href: BOOKINGS_HREF,
         },
       ];
@@ -109,7 +94,7 @@ export default async function MemberHomePage() {
             </span>
             <span className="dcv-acc-next-side">
               <StatusPill status={next.status} />
-              <strong>{money(next.total)}</strong>
+              {next.total === null ? <small>{PRICE_TO_CONFIRM}</small> : <strong>{money(next.total)}</strong>}
             </span>
           </Link>
         </section>
@@ -121,8 +106,8 @@ export default async function MemberHomePage() {
           <Link className="dcv-link" href={REQUESTS_HREF}>All requests →</Link>
         </div>
         <div className="dcv-acc-card dcv-acc-rows">
-          {requests.length > 0 ? (
-            requests.slice(0, 3).map((request) => (
+          {overview.latestRequests.length > 0 ? (
+            overview.latestRequests.map((request) => (
               <Link key={request.code} href={REQUESTS_HREF}>
                 <span className="dcv-acc-item-main">
                   <strong>{request.title}</strong>

@@ -1,8 +1,11 @@
 "use client";
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
+import type { CardPaymentSettings, PaymentState } from "@/service/PaymentService/payment.types";
+import { CardPaymentStep } from "./CardPaymentStep";
 import { CasaNizucDatePicker } from "./CasaNizucDatePicker";
 import { CasaNizucWeekendSelect } from "./CasaNizucWeekendSelect";
+import { PaymentSiteStep } from "./PaymentSiteStep";
 import {
   EXPERIENCES,
   FRIDAY_FEE,
@@ -33,16 +36,59 @@ const NO_GUESTS = { adults: 1, kids: 0, babies: 0, infants: 0 };
 
 const subscribe = () => () => {};
 
+/** The saved booking that waits for its card payment, so a reload of the tab comes back to it. Never anything of the card. */
+const TO_PAY_KEY = "casa-nizuc-booking-to-pay";
+
+function readBookingToPay(): Booking | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(TO_PAY_KEY) ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+function keepBookingToPay(booking: Booking | null) {
+  try {
+    if (booking) sessionStorage.setItem(TO_PAY_KEY, JSON.stringify(booking));
+    else sessionStorage.removeItem(TO_PAY_KEY);
+  } catch {
+    // Storage is blocked in this browser: only the return after a reload is lost
+  }
+}
+
+interface CasaNizucBookingProps {
+  initial: Experience;
+  rates: Rates;
+  offer: boolean;
+  /** Null while card payment is off: the team arranges the payment. */
+  cardPayment: CardPaymentSettings | null;
+  /** The client's own payment page at Sola, shown in step 3 (SOLA_PAYMENT_SITE_URL). With null our own card fields are used. */
+  paymentSite: string | null;
+}
+
 /**
  * The four steps of the client's reservation design (2026-12-08): experience, guest details, payment and the confirmation, with the running
  * total beside them. Submitting sends the request to /api/experience-booking, which emails the Casa Nizuc team and the guest; the team
  * reaches out for the payment (client 2026-12-09). `initial` is the experience of the button the visitor came from; `rates` are the prices
  * of the Shabbat and GKDE pages and `offer` says whether their soft opening discount is on.
+ * The booking is sent at the end of step 2, and step 3 pays it: on the client's Sola page (`paymentSite`), or else with our own card fields
+ * (`cardPayment`). With neither, step 3 sends the booking and the team arranges the payment.
  */
-export function CasaNizucBooking({ initial, rates, offer }: { initial: Experience; rates: Rates; offer: boolean }) {
-  // The visitor's own date: empty on the server, so the dates are only drawn in the browser.
+export function CasaNizucBooking(props: CasaNizucBookingProps) {
+  // The visitor's own date: empty on the server, so the steps are only drawn in the browser.
   const today = useSyncExternalStore(subscribe, () => isoDate(new Date()), () => "");
-  const [step, setStep] = useState(0);
+  return today ? <BookingSteps {...props} today={today} /> : <div className="dcv-bk" aria-busy="true" />;
+}
+
+function BookingSteps({ initial, rates, offer, cardPayment, paymentSite, today }: CasaNizucBookingProps & { today: string }) {
+  const [booking, setBooking] = useState<Booking | null>(() => (cardPayment ? readBookingToPay() : null));
+  const [step, setStep] = useState(booking ? 2 : 0);
+  /** What the card payment came to, for the confirmation. */
+  const [payment, setPayment] = useState<PaymentState | null>(null);
+  /** The guest saw another price than the server worked out: the team confirms it, so no total is shown. */
+  const [isPriceToConfirm, setIsPriceToConfirm] = useState(false);
+  /** The guest says that the payment on Sola's page is done. We cannot see it, so the team checks it. */
+  const [isPaymentToCheck, setIsPaymentToCheck] = useState(false);
   const [pkg, setPkg] = useState<Experience>(initial);
   const [gkdeStart, setGkdeStart] = useState("");
   const [gkdeEnd, setGkdeEnd] = useState("");
@@ -50,12 +96,9 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
   const [counts, setCounts] = useState(NO_GUESTS);
   const [guest, setGuest] = useState<Guest>(EMPTY_GUEST);
   const [error, setError] = useState("");
-  const [booking, setBooking] = useState<Booking | null>(null);
   const [sending, setSending] = useState(false);
   // The calendar that is open: choosing the start date opens the end date's one.
   const [calendar, setCalendar] = useState<"start" | "end" | null>(null);
-
-  if (!today) return <div className="dcv-bk" aria-busy="true" />;
 
   const firstFriday = nextFriday(today);
   const start = pkg === "shabbat" ? friday || firstFriday : gkdeStart || firstFriday;
@@ -85,12 +128,14 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
     }
     if (step === 1) {
       if (!guest.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guest.email.trim())) return setError("Please enter a full name and a valid email address.");
+      // Only a saved booking can be paid by card
+      if (cardPayment || paymentSite) return void send();
       return goTo(2);
     }
     void send();
   };
 
-  /** Emails the request to the team and the guest; the confirmation shows the reference the server made. */
+  /** Sends the booking: the server emails the team and the guest, and makes the reference. */
   const send = async () => {
     if (sending) return;
     setSending(true);
@@ -100,12 +145,19 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
       const response = await fetch("/api/experience-booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pkg, start, end, bookedOn: today, ...counts, ...details }),
+        // `total` is what the guest saw: the server works out its own and compares
+        body: JSON.stringify({ pkg, start, end, bookedOn: today, ...counts, ...details, total: price.total }),
       });
       const body = await response.json().catch(() => null);
       if (!response.ok || !body?.reference) throw new Error(body?.error ?? "We could not send your request. Please try again.");
-      setBooking({ ...selection, ...price, ...details, reference: body.reference });
-      goTo(3);
+      const saved: Booking = { ...selection, ...price, ...details, reference: body.reference };
+      const hasOtherPrice = body.priceToConfirm === true;
+      const canPayByCard = (cardPayment !== null || paymentSite !== null) && !hasOtherPrice;
+      setBooking(saved);
+      setIsPriceToConfirm(hasOtherPrice);
+      // Sola's page would ask for the payment again after a reload, also when it is already paid
+      if (canPayByCard && !paymentSite) keepBookingToPay(saved);
+      goTo(canPayByCard ? 2 : 3);
     } catch (err) {
       setError(err instanceof Error ? err.message : "We could not send your request. Please try again.");
     } finally {
@@ -113,7 +165,19 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
     }
   };
 
+  /** The end of the card payment. `null`: it was switched off in the meantime, so the team arranges the payment. */
+  const finishPayment = (state: PaymentState | null) => {
+    setPayment(state);
+    // An unclear payment stays, so a reload asks for its state again
+    if (!state || state.status === "paid") keepBookingToPay(null);
+    goTo(3);
+  };
+
   const startAgain = () => {
+    setIsPaymentToCheck(false);
+    keepBookingToPay(null);
+    setPayment(null);
+    setIsPriceToConfirm(false);
     setCounts(NO_GUESTS);
     setGuest((now) => ({ ...now, hotel: "" }));
     setBooking(null);
@@ -138,6 +202,19 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
       </ol>
 
       <div className="dcv-bk-layout">
+        {step === 2 && paymentSite && booking ? (
+          <PaymentSiteStep
+            booking={booking}
+            siteUrl={paymentSite}
+            onEnd={() => {
+              setIsPaymentToCheck(true);
+              goTo(3);
+            }}
+            onStartAgain={startAgain}
+          />
+        ) : step === 2 && cardPayment && booking ? (
+          <CardPaymentStep booking={booking} settings={cardPayment} onEnd={finishPayment} onStartAgain={startAgain} />
+        ) : (
         <form className="dcv-lp-box" onSubmit={submit} noValidate>
           {step === 0 && (
             <>
@@ -260,7 +337,7 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
           {step === 3 && booking && (
             <>
               <p className="dcv-lp-eyebrow">Reservation Confirmation</p>
-              <h2 className="dcv-bk-title">Request Received</h2>
+              <h2 className="dcv-bk-title">{payment?.status === "paid" ? "Payment Received" : "Request Received"}</h2>
               <p>
                 Booking reference: <strong>{booking.reference}</strong>
                 {booking.hotel && (
@@ -273,6 +350,9 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
               <p>
                 Thank you{booking.name.split(/\s+/)[0] ? `, ${booking.name.split(/\s+/)[0]}` : ""}. A confirmation was sent to <strong>{booking.email}</strong>.
               </p>
+              {payment?.message && <p role="status">{payment.message}</p>}
+              {isPaymentToCheck && <p>Our team will check your payment and confirm your booking.</p>}
+              {isPriceToConfirm && <p>Our team will confirm the price with you before any payment.</p>}
             </>
           )}
 
@@ -308,8 +388,9 @@ export function CasaNizucBooking({ initial, rates, offer }: { initial: Experienc
             )}
           </div>
         </form>
+        )}
 
-        <Summary booking={booking ?? { ...selection, ...price }} rates={rates} offer={offer} />
+        <Summary booking={booking ?? { ...selection, ...price }} rates={rates} offer={offer} isPriceToConfirm={isPriceToConfirm} />
       </div>
     </div>
   );
@@ -329,7 +410,15 @@ function Price({ rate, offer, per }: { rate: { price: number; was: number }; off
   );
 }
 
-function Summary({ booking, rates, offer }: { booking: Omit<Booking, keyof Guest | "reference">; rates: Rates; offer: boolean }) {
+interface SummaryProps {
+  booking: Omit<Booking, keyof Guest | "reference">;
+  rates: Rates;
+  offer: boolean;
+  /** Leaves every amount out. */
+  isPriceToConfirm: boolean;
+}
+
+function Summary({ booking, rates, offer, isPriceToConfirm }: SummaryProps) {
   const experience = EXPERIENCES[booking.pkg];
   const gkde = booking.pkg === "gkde";
 
@@ -349,38 +438,42 @@ function Summary({ booking, rates, offer }: { booking: Omit<Booking, keyof Guest
               <dt>
                 {booking[key]} {label} ({ages.replace("Ages ", "")})
               </dt>
-              <dd>{key === "infants" ? "Complimentary" : money(booking[key] * (offer ? rates[booking.pkg][key as PricedGuest].was : rates[booking.pkg][key as PricedGuest].price) * booking.units)}</dd>
+              <dd>{isPriceToConfirm ? "" : key === "infants" ? "Complimentary" : money(booking[key] * (offer ? rates[booking.pkg][key as PricedGuest].was : rates[booking.pkg][key as PricedGuest].price) * booking.units)}</dd>
             </div>
           ))}
-          {(booking.discount ?? 0) > 0 && (
-            <div className="dcv-bk-discount">
-              <dt>Soft opening discount (15%)</dt>
-              <dd>−{money(booking.discount)}</dd>
-            </div>
+          {!isPriceToConfirm && (
+            <>
+              {(booking.discount ?? 0) > 0 && (
+                <div className="dcv-bk-discount">
+                  <dt>Soft opening discount (15%)</dt>
+                  <dd>−{money(booking.discount)}</dd>
+                </div>
+              )}
+              {booking.fridayFee > 0 && (
+                <div>
+                  <dt>Shabbat dinner supplement</dt>
+                  <dd>{money(booking.fridayFee)}</dd>
+                </div>
+              )}
+              {booking.lateFee > 0 && (
+                <div>
+                  <dt>Last-minute booking supplement (15%)</dt>
+                  <dd>{money(booking.lateFee)}</dd>
+                </div>
+              )}
+              <div className="dcv-bk-total">
+                <dt>Total (USD)</dt>
+                <dd>{money(booking.total)}</dd>
+              </div>
+            </>
           )}
-          {booking.fridayFee > 0 && (
-            <div>
-              <dt>Shabbat dinner supplement</dt>
-              <dd>{money(booking.fridayFee)}</dd>
-            </div>
-          )}
-          {booking.lateFee > 0 && (
-            <div>
-              <dt>Last-minute booking supplement (15%)</dt>
-              <dd>{money(booking.lateFee)}</dd>
-            </div>
-          )}
-          <div className="dcv-bk-total">
-            <dt>Total (USD)</dt>
-            <dd>{money(booking.total)}</dd>
-          </div>
         </dl>
         <p className="dcv-bk-fine">
           {gkde
             ? GKDE_OVER_SHABBAT
             : SHABBAT_INCLUDES}
         </p>
-        <p className="dcv-bk-notice">Price includes taxes and service fee</p>
+        {!isPriceToConfirm && <p className="dcv-bk-notice">Price includes taxes and service fee</p>}
       </div>
     </aside>
   );

@@ -1,24 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import Link from "next/link";
 import { LogIn } from "lucide-react";
+import { runAction } from "@/lib/api-result";
 import { FORGOT_PASSWORD_HREF, MEMBER_AREA_LIVE, SIGN_UP_HREF } from "@/lib/member-area";
+import { loginUser } from "@/service/AuthService/AuthServiceAPi";
 import { AuthCard } from "./AuthCard";
+import { PasswordInput } from "./PasswordInput";
 
 interface LoginViewProps {
   /** Show the Guettaway branding on any domain (the Guettaway domain itself is detected by CSS from <html data-site>). */
   forceGuettaway?: boolean;
+  /** Why the visitor was sent here: a key of NOTICES. */
+  notice?: string;
 }
 
-/**
- * Login page, design only (client 2026-10-29): nothing is sent anywhere yet. While the member area is being designed (`MEMBER_AREA_LIVE`) the button
- * does nothing; on the published sites it says that the login is coming soon.
- */
-export function LoginView({ forceGuettaway }: LoginViewProps) {
+const NOTICES: Record<string, string> = {
+  email: "Your email is confirmed. You can now log in.",
+  password: "Your password is changed. Please log in with the new one.",
+};
+
+/** Login page of the members. While the member area is off (`MEMBER_AREA_LIVE`) it only says that the login is coming soon. */
+export function LoginView({ forceGuettaway, notice: reason = "" }: LoginViewProps) {
   const [values, setValues] = useState({ username: "", password: "" });
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(NOTICES[reason] ?? "");
+  const [isSending, startSending] = useTransition();
   const brandQuery = forceGuettaway ? "?brand=guettaway" : "";
 
   const onField = (event: ChangeEvent<HTMLInputElement>) => {
@@ -28,8 +36,12 @@ export function LoginView({ forceGuettaway }: LoginViewProps) {
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
-    // While the member area is being designed the button does nothing (owner, 2026-12-29); open /dashboard by its address.
-    if (!MEMBER_AREA_LIVE) setNotice("Member login is coming soon.");
+    if (!MEMBER_AREA_LIVE) return setNotice("Member login is coming soon.");
+    startSending(async () => {
+      // When it works the action opens the member area
+      const result = await runAction(() => loginUser(values));
+      if (!result.success) setNotice(result.message);
+    });
   };
 
   return (
@@ -48,9 +60,8 @@ export function LoginView({ forceGuettaway }: LoginViewProps) {
           </label>
           <label className="dcv-field-label dcv-wide">
             Password
-            <input
+            <PasswordInput
               name="password"
-              type="password"
               autoComplete="current-password"
               placeholder="Enter your password"
               value={values.password}
@@ -65,7 +76,7 @@ export function LoginView({ forceGuettaway }: LoginViewProps) {
           </p>
         )}
 
-        <button type="submit" className="dcv-btn dcv-login-submit">
+        <button type="submit" className="dcv-btn dcv-login-submit" disabled={isSending}>
           <LogIn size={16} />
           <span>LOGIN</span>
         </button>

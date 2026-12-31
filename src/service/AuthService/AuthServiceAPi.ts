@@ -1,359 +1,75 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use server";
 
-import { fetchWithAuth } from "@/lib/fetchWraper";
-import { jwtDecode } from "jwt-decode";
-import { cookies } from "next/headers";
+import { refresh } from "next/cache";
+import { redirect } from "next/navigation";
+import type { ApiResult } from "@/lib/api-result";
+import { fetchApi, fetchWithAuth, readApi } from "@/lib/fetchWraper";
+import { deleteSession, saveSession } from "@/lib/getAuthToken";
+import { DASHBOARD_HREF } from "@/lib/member-area";
+import { LOGIN_HREF } from "@/lib/routes";
+import { isGuettawayHost, type Member } from "@/components/member/member.data";
 
-// Secure cookies only in production — dev runs over http, where a Secure cookie
-// would be rejected by the browser.
-const isProduction = process.env.NODE_ENV === "production";
+const send = (method: string, body: object, headers?: HeadersInit): RequestInit => ({ method, headers, body: JSON.stringify(body) });
 
-// Shared cookie options. Not httpOnly because the client reads the access token
-// via js-cookie (useGetUserData / SocketProvider).
-const cookieOptions = (expires: Date) => ({
-  path: "/",
-  expires,
-  secure: isProduction,
-  sameSite: "lax" as const,
-});
+/** The API answers the same for an email that has an account, so nobody can find out who has one. */
+export async function registerUser({ fullName, email, username, password }: { fullName: string; email: string; username: string; password: string }): Promise<ApiResult> {
+  const site = (await isGuettawayHost()) ? "guettaway" : "diamond-club";
+  return readApi(fetchApi("/users/create", send("POST", { fullName, email, username, password, site })));
+}
 
-type ResendOtpBody = {
-  purpose?: string;
-  [key: string]: any;
-};
+/** For the link of a sign-up and the one of a new email. `username` only when the chosen one was taken in the meantime. */
+export async function verifyEmail({ token, password, username }: { token: string; password: string; username?: string }): Promise<ApiResult> {
+  const result = await readApi(fetchApi("/users/verify-email", send("POST", { token, password, username })));
+  if (!result.success) return result;
+  redirect(`${LOGIN_HREF}?notice=email`);
+}
 
+export async function loginUser({ username, password }: { username: string; password: string }): Promise<ApiResult> {
+  const login = username.trim();
+  const who = login.includes("@") ? { email: login } : { username: login };
+  const result = await readApi<{ accessToken: string; user: { role: string } }>(fetchApi("/auth/login", send("POST", { ...who, password })));
+  if (!result.success) return result;
+  // This login is for guests only: the office has its own dashboard
+  if (result.data.user.role !== "user") return { success: false, status: 403, message: "Permission denied" };
 
-export const registerUser = async (
-  req = {
-    body: {},
-    params: {},
-  }
-) => {
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/users/create`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(req.body),
-      }
-    );
-    const result = await res.json();
+  await saveSession(result.data.accessToken);
+  redirect(DASHBOARD_HREF);
+}
 
-    if (result.success) {
-      (await cookies()).set(
-        "diamond_club_vacation_signup_token",
-        result.data,
-        cookieOptions(new Date(Date.now() + 1000 * 60 * 60)) // 1 hour
-      );
-    }
+export async function forgetPassword({ email }: { email: string }): Promise<ApiResult> {
+  const result = await readApi(fetchApi("/auth/forgot-password-otpByEmail", send("POST", { email })));
+  // The answer has a token for the code screen of the office, which must not reach the page
+  return result.success ? { ...result, data: null } : result;
+}
 
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
+/** `token` is the one of the emailed link. */
+export async function resetPassword({ token, newPassword, confirmPassword }: { token: string; newPassword: string; confirmPassword: string }): Promise<ApiResult> {
+  return readApi(fetchApi("/auth/forgot-password-reset", send("PATCH", { newPassword, confirmPassword }, { token })));
+}
 
-export const registerUserOtp = async (
-  req = {
-    body: {},
-    params: {},
-  }
-) => {
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/users/create-user-verify-otp`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          token: (await cookies()).get("diamond_club_vacation_signup_token")!.value,
-        },
-        body: JSON.stringify(req.body),
-      }
-    );
-    const result = await res.json();
+/** A new password ends every session, this one too. */
+export async function changeUserPassword(body: { oldPassword: string; newPassword: string; confirmPassword: string }): Promise<ApiResult> {
+  const result = await readApi(fetchWithAuth("/auth/change-password", send("PATCH", body)));
+  if (!result.success) return result;
+  await deleteSession();
+  redirect(`${LOGIN_HREF}?notice=password`);
+}
 
-    if (result.success) {
-      (await cookies()).delete("diamond_club_vacation_signup_token");
-    }
+/** Send only what changes: sending the old email again calls off a new one that waits for its link. */
+export async function updateMyDetails(changes: Partial<Pick<Member, "fullName" | "email" | "phone">>): Promise<ApiResult<Member>> {
+  const result = await readApi<Member>(fetchWithAuth("/member/me", send("PATCH", changes)));
+  if (result.success) refresh();
+  return result;
+}
 
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
+export async function deleteMyAccount({ password }: { password: string }): Promise<ApiResult> {
+  const result = await readApi(fetchWithAuth("/users/delete-my-account", send("DELETE", { password })));
+  if (!result.success) return result;
+  await deleteSession();
+  redirect("/");
+}
 
-export const resendOtp = async (
-  req: {
-    body: ResendOtpBody;
-    params?: any;
-  } = {
-      body: {},
-      params: {},
-    }
-) => {
-  try {
-    const queryString = new URLSearchParams(req.body as Record<string, string>).toString();
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/otp/resend-email-otp?${queryString}`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          token:
-            req?.body?.purpose === "create"
-              ? (await cookies()).get("diamond_club_vacation_signup_token")!.value
-              : (await cookies()).get("diamond_club_vacation_forget_token")!.value,
-        },
-      }
-    );
-    const result = await res.json();
-    // if (result.success) {
-    //   (await cookies()).set("diamond_club_vacation_signup_token", result.data, {
-    //     path: "/",
-    //     expires: new Date(Date.now() + 1000 * 60 * 60), // 1 hour
-    //   });
-    // }
-
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
-
-export const loginUser = async (
-  req = {
-    body: {},
-    params: {},
-  }
-) => {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_API}/auth/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(req.body),
-    });
-
-    const result = await res.json();
-
-    if (result?.success) {
-      // Only customers (role === "user") may sign in on this app. Any other
-      // role is rejected before any token is stored.
-      let role: string | undefined;
-      try {
-        const decoded: any = jwtDecode(result?.data?.accessToken);
-        role = decoded?.role;
-      } catch {
-        role = undefined;
-      }
-
-      if (role !== "user") {
-        return { success: false, message: "Permission denied" };
-      }
-
-      const threeMonths = 1000 * 60 * 60 * 24 * 30 * 3; // 3 months in milliseconds
-
-      (await cookies()).set(
-        "diamond_club_vacation_access_token",
-        result?.data?.accessToken,
-        cookieOptions(new Date(Date.now() + threeMonths))
-      );
-
-      (await cookies()).set(
-        "diamond_club_vacation_refresh_token",
-        result?.data?.refreshToken,
-        cookieOptions(new Date(Date.now() + threeMonths))
-      );
-    }
-
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
-
-export const forgetPassword = async (
-  req = {
-    body: {},
-    params: {},
-  }
-) => {
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/auth/forgot-password-otpByEmail`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(req.body),
-      }
-    );
-    const result = await res.json();
-
-    if (result.success) {
-      (await cookies()).set(
-        "diamond_club_vacation_forget_token",
-        result.data?.forgetToken,
-        cookieOptions(new Date(Date.now() + 1000 * 60 * 60)) // 1 hour
-      );
-    }
-
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
-
-export const forgetPasswordOtp = async (
-  req = {
-    body: {},
-    params: {},
-  }
-) => {
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/auth/forgot-password-otp-match`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          token: (await cookies()).get("diamond_club_vacation_forget_token")!.value,
-        },
-        body: JSON.stringify(req.body),
-      }
-    );
-    const result = await res.json();
-
-    if (result.success) {
-      (await cookies()).delete("diamond_club_vacation_forget_token");
-      (await cookies()).set(
-        "diamond_club_vacation_forgot_otp_match_token",
-        result.data,
-        cookieOptions(new Date(Date.now() + 1000 * 60 * 60)) // 1 hour
-      );
-    }
-
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
-export const changePassword = async (
-  req = {
-    body: {},
-    params: {},
-  }
-) => {
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/auth/forgot-password-reset`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          token: (await cookies()).get("diamond_club_vacation_forgot_otp_match_token")!.value,
-        },
-        body: JSON.stringify(req.body),
-      }
-    );
-    const result = await res.json();
-
-    if (result.success) {
-      (await cookies()).delete("diamond_club_vacation_forgot_otp_match_token");
-    }
-
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
-
-export const getCurrentUser = async () => {
-  const accessToken = (await cookies()).get("diamond_club_vacation_access_token")?.value;
-  let decodedData = null;
-
-  if (accessToken) {
-    decodedData = await jwtDecode(accessToken);
-    return decodedData;
-  } else {
-    return null;
-  }
-};
-
-export const logout = async () => {
-  (await cookies()).delete("diamond_club_vacation_access_token");
-  (await cookies()).delete("diamond_club_vacation_refresh_token");
-};
-
-export const getNewToken = async () => {
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_API}/auth/refresh-token`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: (await cookies()).get("diamond_club_vacation_refresh_token")!.value,
-        },
-      }
-    );
-
-    return res.json();
-  } catch (error: any) {
-    return Error(error);
-  }
-};
-
-export const changeUserPassword = async (
-  req = {
-    body: {},
-    params: {},
-  }
-) => {
-  try {
-    const res = await fetchWithAuth(`/auth/change-password`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(req.body),
-    });
-    const result = await res.json();
-
-    console.log(result)
-
-    if (result.success) {
-      (await cookies()).delete("diamond_club_vacation_access_token");
-      (await cookies()).delete("diamond_club_vacation_refresh_token");
-    }
-
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
-
-export const switchRole = async () => {
-  try {
-    const res = await fetchWithAuth(`/users/switch-role`, {
-      method: "PATCH",
-    });
-    const result = await res.json();
-
-    // if (result.success) {
-    //   (await cookies()).delete("diamond_club_vacation_access_token");
-    //   (await cookies()).delete("diamond_club_vacation_refresh_token");
-    // }
-
-    return result;
-  } catch (error: any) {
-    return Error(error);
-  }
-};
+export async function logout() {
+  await deleteSession();
+  redirect(LOGIN_HREF);
+}
