@@ -5,6 +5,8 @@
  * Used by the booking form and by /api/experience-booking, which works the price out again before it emails the hotel and the guest.
  */
 
+import { TEST_GKDE_ADULT_PRICE } from "./casaNizucOffer";
+
 export type Experience = "gkde" | "shabbat";
 export type GuestKey = "adults" | "kids" | "babies" | "infants";
 
@@ -40,7 +42,10 @@ export function ratesFromPages(shabbat: { price: string; was?: string }[], gkde:
     const [adults, kids, babies] = cards.map((card) => ({ price: parsePrice(card.price), was: parsePrice(card.was ?? card.price) }));
     return { adults, kids, babies };
   };
-  return { shabbat: toRates(shabbat), gkde: toRates(gkde) };
+  const rates = { shabbat: toRates(shabbat), gkde: toRates(gkde) };
+  // The list price is 15% higher, like the real one
+  if (TEST_GKDE_ADULT_PRICE !== null) rates.gkde.adults = { price: TEST_GKDE_ADULT_PRICE, was: TEST_GKDE_ADULT_PRICE * 1.15 };
+  return rates;
 }
 
 export const GUEST_TYPES: { key: GuestKey; label: string; ages: string }[] = [
